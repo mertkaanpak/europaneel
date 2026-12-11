@@ -23,13 +23,14 @@ for (const w of widths) {
     await page.goto(`http://127.0.0.1:${port}${p}`, { waitUntil: 'networkidle' });
     await page.evaluate(async () => { // Lazy-Bilder laden
       for (let y = 0; y < document.body.scrollHeight; y += 600) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 40)); }
+      await Promise.all([...document.images].map((i) => (i.complete ? 0 : new Promise((r) => { i.onload = i.onerror = r; setTimeout(r, 4000); }))));
       scrollTo(0, 0); await new Promise((r) => setTimeout(r, 250));
     });
     const name = (p.replace(/^\/|\/$/g, '').replace(/[\/#?=&.]+/g, '-') || 'start') + `-${w}.png`;
     if (full && segs) { // lange Seiten in Abschnitten (Chrome kachelt ab rund 8.000 px fehlerhaft)
-      const h = await page.evaluate(() => document.documentElement.scrollHeight); const step = segs * page.viewportSize().height;
-      await page.addStyleTag({ content: '.hdr{position:absolute!important}.mobile-contact,.wa-float{display:none!important}' });
-      for (let y = 0, i = 1; y < h; y += step, i++) { const n = name.replace('.png', '-' + String(i).padStart(2, '0') + '.png'); await page.screenshot({ path: path.join(outDir, n), fullPage: true, clip: { x: 0, y, width: w, height: Math.min(step, h - y) } }); console.log(n); }
+      await page.addStyleTag({ content: '.hdr{position:absolute!important;left:0;right:0}.mobile-contact,.wa-float{display:none!important}' });
+      const h = await page.evaluate(() => document.documentElement.scrollHeight) - 2; const step = segs * page.viewportSize().height;
+            for (let y = 0, i = 1; y < h; y += step, i++) { const n = name.replace('.png', '-' + String(i).padStart(2, '0') + '.png'); await page.screenshot({ path: path.join(outDir, n), fullPage: true, clip: { x: 0, y, width: w, height: Math.min(step, h - y) } }); console.log(n); }
     } else { await page.screenshot({ path: path.join(outDir, name), fullPage: full }); console.log(name); }
   }
   await ctx.close();

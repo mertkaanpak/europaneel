@@ -75,8 +75,8 @@ export default {
     <p>Der Richtpreis im Konfigurator bezieht sich auf 100 mm. Für 80 mm bzw. 120 mm kann sich der Preis ändern, das Angebot erstellen wir nach Prüfung.</p>
     <div class="btn-row">${linkArrow('Ratgeber Paneelstärke', '/ratgeber/paneelstaerke-kuehlzelle/')}${linkArrow('Sandwichpaneele im Überblick', '/sandwichpaneele/')}</div>` })}
   <div class="grid g-2 mt-xl">
-    <article class="card" data-reveal><span class="card__icon">${icon('door-open')}</span><p class="sol__tag">Entscheidung 3</p><h3>Drehtür oder Schiebetür</h3><p>Drehtüren eignen sich für kleinere Zellen und Personenverkehr. Für breite Öffnungen, Rollwagen und Hubwagen ist eine Schiebetür oft die bessere Wahl. Wir führen beide Bauarten in gängigen Formaten ab Lager, mit Anschlag links oder rechts, mit oder ohne Schwelle.</p>${linkArrow('Kühlhaustüren', '/kuehlhaustueren/')}</article>
-    <article class="card" data-reveal data-reveal-d="1"><span class="card__icon">${icon('fan')}</span><p class="sol__tag">Entscheidung 4</p><h3>Huckepack, Monoblock oder Split</h3><p>Steckerfertige Aggregate geben ihre Abwärme an den Aufstellraum ab und sind schnell in Betrieb. Bei großem Kältebedarf oder warmen Räumen kann eine Split-Lösung mit außen aufgestelltem Verflüssigungssatz sinnvoller sein.</p>${linkArrow('Kälteaggregate', '/kaelteaggregate/')}</article>
+    <article class="card" data-reveal><span class="card__icon">${icon('door-open')}</span><p class="sol__tag">Entscheidung 3</p><h3>Drehtür oder Schiebetür</h3><p>Drehtüren eignen sich für kleinere Zellen und Personenverkehr. Für breite Öffnungen, Rollwagen und Hubwagen ist eine Schiebetür oft die bessere Wahl. Wir führen beide Bauarten in gängigen Formaten ab Lager, mit Anschlag links oder rechts, mit oder ohne Schwelle.</p><div class="btn-row">${linkArrow('Kühlhaustüren', '/kuehlhaustueren/')}${linkArrow('Ratgeber: Tür planen', '/ratgeber/kuehlraumtuer-planen/')}</div></article>
+    <article class="card" data-reveal data-reveal-d="1"><span class="card__icon">${icon('fan')}</span><p class="sol__tag">Entscheidung 4</p><h3>Huckepack, Monoblock oder Split</h3><p>Steckerfertige Aggregate geben ihre Abwärme an den Aufstellraum ab und sind schnell in Betrieb. Bei großem Kältebedarf oder warmen Räumen kann eine Split-Lösung mit außen aufgestelltem Verflüssigungssatz sinnvoller sein.</p><div class="btn-row">${linkArrow('Kälteaggregate', '/kaelteaggregate/')}${linkArrow('Ratgeber: Monoblock oder Split', '/ratgeber/monoblock-oder-split/')}</div></article>
   </div>
   <div class="mt-l" data-reveal>${note('Zubehör auf Anfrage', '<p>Im Konfigurator können Sie zusätzlich Streifenvorhang, Zusatzbeleuchtung, Temperaturüberwachung, Druckausgleichsventil und Regale vormerken. Diese Positionen nennen wir im Angebot.</p>', '', 'clipboard-list')}</div>
 </div></section>
@@ -127,7 +127,7 @@ ${konfigBand({ title: 'Ihre Kühlzelle in Minuten geplant.', href: '/kalkulator.
         'Aufstellort des Aggregats und Abführung der Abwärme',
         'Stromanschluss und Zugangsweg für die Paneele',
       ])}</div>
-      <p class="mt-m">${linkArrow('Ausführliche Planungs-Checkliste', '/ratgeber/kuehlzelle-planen/')}</p>
+      <div class="btn-row mt-m">${linkArrow('Ausführliche Planungs-Checkliste', '/ratgeber/kuehlzelle-planen/')}${linkArrow('Häufige Fehler vermeiden', '/ratgeber/kuehlzelle-fehler-vermeiden/')}</div>
     </div>
     <div data-reveal data-reveal-d="1">
       <h3 class="eyebrow" id="ablauf-t">Kühlzelle kaufen: So läuft es ab</h3>

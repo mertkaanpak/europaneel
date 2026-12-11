@@ -1,4 +1,4 @@
-import { icon, fig, pageHero, secHead, points, spec, related, ctaBand } from '../lib.mjs';
+import { icon, fig, pageHero, secHead, points, spec, related, ctaBand , serviceHero} from '../lib.mjs';
 import { SITE } from '../site.config.mjs';
 
 // CONTENT_REQUIRED (intern): Gründungsjahr, Geschichte, Teamgröße, Fertigungstiefe, Zertifikate,
@@ -8,29 +8,33 @@ const confirmed = Object.values(SITE.facts).filter((f) => f.confirmed);
 export default {
   path: '/unternehmen/',
   title: 'Über uns: Europaneel GmbH, Kühlraumbau in Bottrop',
-  description: 'Europaneel aus Bottrop plant, liefert und montiert Kühlzellen, Kühlhäuser, Isoliertüren und Paneele – mit Lager und Werkstatt am Rhein-Herne-Kanal.',
-  updated: '2026-10-05',
+  description: 'Europaneel aus Bottrop plant, liefert und montiert Kühlzellen, Kühlhäuser, Isoliertüren und Paneele, mit Lager und Werkstatt am Rhein-Herne-Kanal.',
+  updated: '2026-12-11',
   pageType: 'AboutPage',
   crumbs: [['Unternehmen', '/unternehmen/']],
   ogPhoto: 'europaneel-standort-bottrop',
   render() {
-    return `${pageHero({
+    return `${serviceHero({
       eyebrow: 'Unternehmen',
-      title: 'Europaneel – Isoliertüren und Kühlraumbau aus Bottrop',
-      lead: 'Wir planen, liefern und montieren Kühlzellen, Tiefkühlzellen und Kühlhäuser für Gewerbe und Industrie. Unser Standort am Rhein-Herne-Kanal vereint Lager, Werkstatt und Beratung – und ist Ausgangspunkt für Projekte in ganz Deutschland.',
+      title: 'Europaneel: Isoliertüren und Kühlraumbau aus Bottrop',
+      lead: 'Wir planen, liefern und montieren Kühlzellen, Tiefkühlzellen und Kühlhäuser für Gewerbe und Industrie. Unser Standort am Rhein-Herne-Kanal vereint Lager, Werkstatt und Beratung und ist Ausgangspunkt für Projekte in ganz Deutschland.',
       photo: 'europaneel-standort-bottrop', cap: 'Firmengelände der Europaneel GmbH in Bottrop',
-      ctas: { lead: 'secondary' },
+      lead2nd: true,
+      facts: [
+        ['Erfahrung', 'Kühlraumbau <b>seit 2009</b>'],
+        ['Montiert', '<b data-count="1000" data-suffix="+">1.000+</b> Kühlzellen'],
+        ['Lieferung &amp; Montage', 'in der Regel <b>1–2</b> Wochen'],
+        ['Einsatzgebiet', '<b>bundesweit</b>'],
+      ],
     })}
-
-${confirmed.length ? `<section class="sec--facts" aria-label="Kennzahlen"><div class="container"><div class="stats">${confirmed.map((f) => `<div class="stat"><b>${f.value.replace('+', '<span>+</span>')}</b><small>${f.label}</small></div>`).join('')}</div></div></section>` : ''}
 
 <section class="sec" aria-labelledby="wer-t">
   <div class="container split">
-    <div>${secHead({ eyebrow: 'Wer wir sind', id: 'wer-t', title: 'Ein Fachbetrieb für alles, was kalt bleiben muss', stack: true, text: 'Unser Logo trägt den Zusatz „Isoliertüren & Kühlraumbau“ – und genau das ist unser Kern: die gedämmte Hülle, die Tür und die Technik, die sie kalt hält.' })}</div>
+    <div>${secHead({ eyebrow: 'Wer wir sind', id: 'wer-t', title: 'Ein Fachbetrieb für alles, was kalt bleiben muss', stack: true, text: 'Unser Logo trägt den Zusatz „Isoliertüren & Kühlraumbau“. Genau das ist unser Kern: die gedämmte Hülle, die Tür und die Technik, die sie kalt hält.' })}</div>
     <div data-reveal>${points([
-      ['Kühlzellen und Kühlhäuser', 'Von der einzelnen Zelle bis zur mehrzelligen Anlage – geplant nach Maß, montiert durch unser Team.'],
+      ['Kühlzellen und Kühlhäuser', 'Von der einzelnen Zelle bis zur mehrzelligen Anlage, geplant nach Maß, montiert durch unser Team.'],
       ['Isoliertüren', 'Dreh- und Schiebetüren für Kühl- und Tiefkühlräume, in gängigen Formaten ab Lager.'],
-      ['Sandwichpaneele', 'Viele Stärken, Formate und Oberflächen kurzfristig verfügbar – für Projekte oder zur Abholung.'],
+      ['Sandwichpaneele', 'Viele Stärken, Formate und Oberflächen kurzfristig verfügbar, für Projekte oder zur Abholung.'],
       ['Kältetechnik', 'Aggregate als Huckepack-, Monoblock- oder Split-Lösung, abgestimmt auf die Zelle.'],
     ])}</div>
   </div>
@@ -38,7 +42,7 @@ ${confirmed.length ? `<section class="sec--facts" aria-label="Kennzahlen"><div c
 
 <section class="sec sec--surface" aria-labelledby="ort-t">
   <div class="container">
-    ${secHead({ eyebrow: 'Standort', id: 'ort-t', title: 'Lager, Werkstatt und Beratung an einem Ort', text: 'Kurze Wege zwischen Material, Bearbeitung und Auslieferung – und die Möglichkeit, Ware direkt abzuholen.' })}
+    ${secHead({ eyebrow: 'Standort', id: 'ort-t', title: 'Lager, Werkstatt und Beratung an einem Ort', text: 'Kurze Wege zwischen Material, Bearbeitung und Auslieferung und die Möglichkeit, Ware direkt abzuholen.' })}
     <div class="grid g-3">
       ${fig('europaneel-lager-bottrop', { n: 2, cap: 'Lagerhalle mit Sandwichpaneelen', ratio: '34', reveal: true, sizes: '(min-width: 1024px) 400px, 100vw' })}
       ${fig('europaneel-werkstatt-bottrop', { n: 3, cap: 'Werkstatthalle am Standort', ratio: '34', reveal: true, sizes: '(min-width: 1024px) 400px, 100vw' })}
@@ -51,7 +55,7 @@ ${confirmed.length ? `<section class="sec--facts" aria-label="Kennzahlen"><div c
   <div class="container split split--rev">
     <div>${secHead({ eyebrow: 'Arbeitsweise', id: 'arbeit-t', title: 'Woran Sie die Zusammenarbeit erkennen', stack: true })}</div>
     <div data-reveal>${points([
-      ['Preise, bevor Sie fragen müssen', 'Unser Kalkulator zeigt einen Netto-Richtpreis ohne Registrierung. Das schriftliche Angebot listet alle Positionen einzeln auf.'],
+      ['Preise, bevor Sie fragen müssen', 'Unser Konfigurator zeigt einen Netto-Richtpreis ohne Registrierung. Das schriftliche Angebot listet alle Positionen einzeln auf.'],
       ['Ein fester Ansprechpartner', 'Von der ersten Frage bis zur Übergabe sprechen Sie mit denselben Menschen.'],
       ['Ehrliche Beratung', 'Ob eine Erweiterung, ein Boden oder ein größeres Aggregat sinnvoll ist, sagen wir Ihnen auch dann, wenn die Antwort „nein“ lautet.'],
     ])}</div>

@@ -16,7 +16,7 @@ export default {
     return `${pageHero({
       eyebrow: 'Kontakt',
       title: 'Projekt anfragen',
-      lead: 'Beschreiben Sie Ihr Vorhaben – je mehr wir wissen, desto genauer wird unser Angebot. Lieber direkt sprechen? Wir sind Montag bis Freitag von 9 bis 17 Uhr erreichbar.',
+      lead: 'Beschreiben Sie Ihr Vorhaben. Je mehr wir wissen, desto genauer wird unser Angebot. Lieber direkt sprechen? Wir sind Montag bis Freitag von 9 bis 17 Uhr erreichbar.',
       ctas: false,
       after: `<p class="mt-m"><a class="tel-line" href="${SITE.phone.href}" data-track-pos="kontakt-hero">${icon('phone')}${SITE.phone.display}</a></p>`,
     })}
@@ -60,7 +60,7 @@ export default {
         <div class="mt-m">${field('f-msg', 'Ihre Nachricht', `<textarea class="textarea" id="f-msg" name="Nachricht" required aria-required="true" aria-describedby="f-msg-h f-msg-e" placeholder="Was soll gekühlt werden, wo steht die Zelle, gibt es Besonderheiten?"></textarea>`, { req: true, full: true, hint: 'Grundriss, Fotos oder eine Skizze senden Sie uns gern im Anschluss per E-Mail oder WhatsApp.' })}</div>
 
         <div class="form-foot">
-          <p class="form-legal">Mit dem Absenden werden Ihre Angaben zur Bearbeitung der Anfrage verarbeitet – siehe <a href="/datenschutz/">Datenschutzerklärung</a>.</p>
+          <p class="form-legal">Mit dem Absenden werden Ihre Angaben zur Bearbeitung der Anfrage verarbeitet, siehe <a href="/datenschutz/">Datenschutzerklärung</a>.</p>
           <button class="btn btn--primary" type="submit">Anfrage senden${icon('send')}</button>
         </div>
       </form>
@@ -78,9 +78,9 @@ export default {
       <div class="next-steps">
         <h3>So geht es nach dem Absenden weiter</h3>
         <ol>
-          <li><b>Sichtung</b>Wir prüfen Ihre Angaben und melden uns persönlich – bei offenen Punkten mit kurzen Rückfragen.</li>
+          <li><b>Sichtung</b>Wir prüfen Ihre Angaben und melden uns persönlich, bei offenen Punkten mit kurzen Rückfragen.</li>
           <li><b>Klärung &amp; Aufmaß</b>Temperatur, Boden, Tür und Kältetechnik stimmen wir mit Ihnen ab; Maße nehmen wir vor Ort oder anhand Ihrer Unterlagen auf.</li>
-          <li><b>Schriftliches Angebot</b>Mit allen Positionen – Zelle, Tür, Kältetechnik, Lieferung und Montage.</li>
+          <li><b>Schriftliches Angebot</b>Mit allen Positionen: Zelle, Tür, Kältetechnik, Lieferung und Montage.</li>
         </ol>
       </div>
     </aside>
@@ -101,8 +101,8 @@ export default {
   <div class="container split">
     <div>${secHead({ eyebrow: 'FAQ', id: 'faq-t', title: 'Gut zu wissen', stack: true })}</div>
     ${faq([
-      { q: 'Wie schnell erhalte ich ein Angebot?', a: 'Wir melden uns nach Eingang Ihrer Anfrage persönlich. Je vollständiger Ihre Angaben sind – Maße, Temperatur, Standort –, desto schneller können wir ein schriftliches Angebot erstellen.' },
-      { q: 'Kann ich vorab einen Richtpreis sehen?', a: '<p>Ja. Mit unserem <a href="/kalkulator.html">Kühlzellen-Kalkulator</a> sehen Sie in wenigen Schritten einen Netto-Richtpreis für Paneele und Tür – ohne Registrierung.</p>' },
+      { q: 'Wie schnell erhalte ich ein Angebot?', a: 'Wir melden uns nach Eingang Ihrer Anfrage persönlich. Je vollständiger Ihre Angaben zu Maßen, Temperatur und Standort sind, desto schneller können wir ein schriftliches Angebot erstellen.' },
+      { q: 'Kann ich vorab einen Richtpreis sehen?', a: '<p>Ja. Mit unserem <a href="/kalkulator.html">Kühlzellen-Konfigurator</a> sehen Sie in wenigen Schritten einen Netto-Richtpreis für Paneele und Tür, ohne Registrierung.</p>' },
       { q: 'Arbeitet Europaneel auch für Privatkunden?', a: 'Unser Angebot richtet sich an Gewerbekunden, also Unternehmer im Sinne des § 14 BGB.' },
     ])}
   </div>

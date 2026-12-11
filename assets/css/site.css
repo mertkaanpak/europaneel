@@ -1046,7 +1046,7 @@ html:not(.js) :is(.kp__seg,.kp__ctl){display:none}
 .draw .d-fill{fill:var(--surface-2);stroke:none}
 .draw .d-core{fill:#f1e7c9;stroke:none}
 .draw .d-frost{fill:var(--frost-50);stroke:none}
-.draw text{font-family:var(--font-body);font-size:13px;fill:var(--steel-700)}
+.draw text{font-family:var(--font-body);font-size:17px;fill:var(--steel-700)}
 .draw text.d-b{font-family:var(--font-head);font-weight:700;fill:var(--ink)}
 .draw text.d-r{fill:var(--red-700);font-weight:600}
 @media (prefers-reduced-motion:no-preference){
@@ -1083,6 +1083,8 @@ html:not(.js) :is(.kp__seg,.kp__ctl){display:none}
 .sec--dark .feature__text>p:not(.eyebrow){color:var(--on-dark-2)}
 .sec--dark .feature .fig__img{box-shadow:var(--shadow-deep)}
 .feature+.feature{margin-top:clamp(56px,7vw,104px)}
+.feature__text>:is(ul,ol,div,table):not(.btn-row,.chip-row){margin-top:1.25rem}
+.feature__text .points h3,.feature__text .checks h3{font-size:1.1rem;font-weight:700;letter-spacing:0;line-height:1.35}
 .sec-head+.feature{margin-top:0}
 
 /* 12 · Startseite ---------------------------------------------------------- */
@@ -1227,7 +1229,30 @@ html.js .rv{opacity:0;transform:translateY(20px)}
   .phero__grid>div:first-child>:nth-child(2){animation-delay:.06s}.phero__grid>div:first-child>:nth-child(3){animation-delay:.12s}
   .phero__grid>div:first-child>:nth-child(n+4){animation-delay:.18s}
   dialog.dlg[open]{animation:dlgIn .25s var(--ease)}
+  /* Leistungs-Hero: gestaffelter Text, Foto fährt leicht aus der Vergrößerung zurück (wird nie ausgeblendet: LCP) */
+  .shero__text>*{animation:rvIn .6s var(--ease-out) backwards}
+  .shero__text>:nth-child(2){animation-delay:.06s}.shero__text>:nth-child(3){animation-delay:.12s}
+  .shero__text>:nth-child(4){animation-delay:.18s}.shero__text>:nth-child(5){animation-delay:.24s}
+  .shero__media img{animation:heroZoom 1.6s var(--ease-out) backwards}
+  .shero__facts .proof>div{animation:rvIn .6s var(--ease-out) .3s backwards}
+  .shero__facts .proof>div:nth-child(2){animation-delay:.36s}.shero__facts .proof>div:nth-child(3){animation-delay:.42s}.shero__facts .proof>div:nth-child(4){animation-delay:.48s}
+  /* Vorteile und Technik-Raster: rote Maßlinie läuft beim Einblenden ein */
+  .why li.rv::before,.tech li.rv::before{transform:scaleX(0)}
+  .why li::before,.tech li::before{transform-origin:left}
+  .why li.rv-in::before,.tech li.rv-in::before{animation:lineIn .9s var(--ease-out) .25s backwards}
+  /* Abbildungen: Foto zieht beim Einblenden sanft auf */
+  .fig.rv-in .fig__img img,.ztile.rv-in img{animation:heroZoom 1.2s var(--ease-out) backwards}
+  /* Lightbox und Bildwechsel */
+  dialog.lightbox[open]{animation:fadeIn .2s ease}
+  dialog.lightbox[open] .lightbox__stage img{animation:lbIn .3s var(--ease-out)}
+  /* Seitenwechsel: weiche Überblendung zwischen Seiten (Browser ohne Unterstützung wechseln wie gewohnt) */
+  @view-transition{navigation:auto}
+  ::view-transition-old(root){animation:vtOut .18s ease both}
+  ::view-transition-new(root){animation:vtIn .28s ease both}
 }
+@keyframes lbIn{from{opacity:0;transform:scale(.985)}}
+@keyframes vtOut{to{opacity:0}}
+@keyframes vtIn{from{opacity:0}}
 @keyframes rvIn{from{opacity:0;transform:translateY(20px)}}
 @keyframes lineIn{from{transform:scaleX(0)}}
 @keyframes heroZoom{from{transform:scale(1.045)}}

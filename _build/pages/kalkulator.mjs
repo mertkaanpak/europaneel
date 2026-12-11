@@ -48,8 +48,8 @@ export default {
         ${SCHRITTE.map((s, n) => `<li${s.modi.includes('zelle') ? '' : ' hidden'}><button type="button" class="kstep${n === 0 ? ' is-aktiv' : ''}" data-schritt="${s.id}"><span class="kstep__n">${n + 1}</span><span class="kstep__l">${s.label}</span></button></li>`).join('')}
       </ol><div class="kfg__fort" aria-hidden="true"><i></i></div><p class="kfg__jetzt" aria-hidden="true" data-text="schrittJetzt"></p></nav>
       <div class="kfg__tools">
-        <button type="button" class="ktool" data-akt="link">${icon('link')}<span>Link kopieren</span></button>
-        <button type="button" class="ktool" data-akt="reset">${icon('rotate-ccw')}<span>Zurücksetzen</span></button>
+        <button type="button" class="ktool" data-akt="link" aria-label="Link kopieren">${icon('link')}<span>Link kopieren</span></button>
+        <button type="button" class="ktool" data-akt="reset" aria-label="Zurücksetzen">${icon('rotate-ccw')}<span>Zurücksetzen</span></button>
       </div>
     </div>
 
@@ -219,10 +219,10 @@ export default {
   <div class="kfg__price kfg-js" role="region" aria-label="Richtpreis und Navigation">
     <div class="kfg-wrap kfg__price-in">
       <div class="kpreis"><span class="kpreis__l"><span data-preis-label>Richtpreis</span> <small data-text="schrittNr"></small></span><b class="kpreis__w tnum" data-preis>–</b><span class="kpreis__n" data-preis-note>netto, zzgl. MwSt.</span></div>
-      <button type="button" class="kpreis__d" data-akt="details">${icon('list-checks')}<span>Preisdetails</span></button>
+      <button type="button" class="kpreis__d" data-akt="details" aria-label="Preisdetails">${icon('list-checks')}<span>Preisdetails</span></button>
       <div class="kfg__nav">
         <button type="button" class="btn btn--ghost-light" data-akt="zurueck" hidden>${icon('chevron-left')}<span>Zurück</span></button>
-        <button type="button" class="btn btn--primary" data-akt="weiter"><span data-weiter-label>Weiter</span><span class="kweiter-kurz" aria-hidden="true">Weiter</span>${icon('arrow-right')}</button>
+        <button type="button" class="btn btn--primary" data-akt="weiter"><span data-weiter-label>Weiter</span><span class="kweiter-kurz">Weiter</span>${icon('arrow-right')}</button>
         <button type="button" class="btn btn--primary" data-akt="anfrage" hidden>${icon('send')}<span>Angebot anfordern</span></button>
       </div>
     </div>
@@ -301,7 +301,7 @@ export default {
     <div>${secHead({ eyebrow: 'Richtpreis', id: 'rp-t', title: 'Was der Richtpreis aussagt', stack: true, text: 'Der Konfigurator berechnet die Kosten der gedämmten Hülle aus Wandfläche, Decke und gegebenenfalls Boden, dazu die gewählte Drehtür. Er ersetzt kein Angebot, gibt Ihnen aber eine erste Größenordnung.' })}
       <div class="btn-row mt-m">${btn('Projekt direkt anfragen', '/kontakt.html', { variant: 'outline', icon: false })}</div></div>
     ${faq([
-      { q: 'Welche Kosten kommen zum Richtpreis hinzu?', a: '<p>Kältetechnik, Lieferung, Montage, Schiebetüren und Zubehör kommen im Angebot hinzu. Der Richtpreis bezieht sich auf 100 mm Paneelstärke; für 80 mm bzw. 120 mm kann sich der Preis ändern. Wie sich die Gesamtkosten zusammensetzen, erklärt der Ratgeber <a href="/ratgeber/kuehlzelle-kosten/">Was kostet eine Kühlzelle?</a></p>' },
+      { q: 'Welche Kosten kommen zum Richtpreis hinzu?', a: '<p>Kältetechnik, Lieferung, Montage, Schiebetüren und Zubehör kommen im Angebot hinzu. Der Richtpreis bezieht sich auf 100 mm Paneelstärke; für 80 mm bzw. 120 mm kann sich der Preis ändern. Wie sich die Gesamtkosten zusammensetzen, erklärt der Ratgeber <a href="/ratgeber/kuehlzelle-kosten/">Was kostet eine Kühlzelle?</a> Zu den laufenden Kosten lesen Sie <a href="/ratgeber/kuehlzelle-stromverbrauch/">Wie viel Strom braucht eine Kühlzelle?</a></p>' },
       { q: 'Ist der Richtpreis verbindlich?', a: 'Nein. Der Richtpreis wird in Ihrem Browser berechnet und dient der Orientierung. Verbindlich ist nur das schriftliche Angebot, für das wir Maße, Ausführung und Einbausituation prüfen.' },
       { q: 'Kann ich eine Kombizelle oder eine Anlage mit mehreren Zellen planen?', a: '<p>Ja. Wählen Sie „Kombizelle“ für einen Kühl- und einen Tiefkühlbereich oder „Mehrzellige Anlage“ für zwei bis vier Zellen in einer Reihe. Der Konfigurator zeigt die Summe der Einzelzellen als Richtwert. Trennwände, gemeinsame Wände und Verbindungen kalkulieren wir im Angebot. Größere Kühlhäuser planen wir persönlich, siehe <a href="/kuehlhausbau/">Kühlhausbau</a>.</p>' },
       { q: 'Warum gibt es nur bestimmte Höhen?', a: 'Die Höhen entsprechen den verfügbaren Paneelhöhen: ohne Boden 2,10 bis 4,60 m, mit Boden 2,20 bis 4,70 m in 50-cm-Schritten. Andere Maße sind auf Anfrage möglich.' },

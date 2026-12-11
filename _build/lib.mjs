@@ -104,7 +104,7 @@ export function related(items, title = 'Weiterführend') {
 
 export function ctaBand(o = {}) {
   const title = o.title || 'Ihre Kühlzelle: in wenigen Minuten zum Richtpreis.';
-  const text = o.text || 'Konfigurieren Sie Maße, Boden und Tür online und sehen Sie sofort einen Netto-Richtpreis – ohne Registrierung. Oder schildern Sie uns Ihr Projekt, wir melden uns mit einem schriftlichen Angebot.';
+  const text = o.text || 'Konfigurieren Sie Maße, Boden und Tür online und sehen Sie sofort einen Netto-Richtpreis, ohne Registrierung. Oder schildern Sie uns Ihr Projekt, wir melden uns mit einem schriftlichen Angebot.';
   return `<section class="cta-band" aria-labelledby="cta-t" data-track-pos="cta-band" data-glow><div class="container cta-band__in"><div data-reveal><h2 id="cta-t">${title}</h2><p>${text}</p></div>`
     + `<div class="cta-band__act" data-reveal data-reveal-d="1">${o.lead === 'secondary'
       ? btn(CTA.secondary.label, o.secondaryHref || CTA.secondary.href, { variant: 'primary' }) + btn(CTA.primary.label, o.primaryHref || CTA.primary.href, { variant: 'ghost-light', icon: false })
@@ -120,7 +120,7 @@ export function mobileContactBar() {
 
 export function mapBlock(title = 'Standort der Europaneel GmbH in Bottrop') {
   if (CUR) CUR.consent = true;
-  return `<div class="map-ph" data-consent-required data-src="${SITE.mapsEmbed}" data-title="${esc(title)}"><div>${icon('map')}<p>Die Karte wird von Google Maps geladen – erst nach Ihrer Zustimmung.</p>`
+  return `<div class="map-ph" data-consent-required data-src="${SITE.mapsEmbed}" data-title="${esc(title)}"><div>${icon('map')}<p>Die Karte wird von Google Maps geladen, aber erst nach Ihrer Zustimmung.</p>`
     + `<div class="btn-row" style="justify-content:center"><button class="btn btn--dark btn--sm" type="button" data-consent="all">Karte laden</button><a class="btn btn--outline btn--sm" href="${SITE.mapsLink}" target="_blank" rel="noopener">In Google Maps öffnen${icon('arrow-up-right')}</a></div></div></div>`;
 }
 
@@ -322,7 +322,7 @@ function renderLightbox() {
 function navLinkCurrent(href, page) { return page.path === href || (href !== '/' && page.path.startsWith(href) && href.endsWith('/')); }
 
 const thumb = (slug, px = 104) => { const m = IMAGES.photos[slug]; const w = m.widths[0]; return `<picture><source type="image/avif" srcset="/assets/img/${slug}-${w}.avif"><img src="/assets/img/${slug}-${w}.webp" width="${m.width}" height="${m.height}" alt="" loading="lazy" decoding="async" sizes="${px}px"></picture>`; };
-const logoImg = (variant, cls = '') => `<img${cls ? ` class="${cls}"` : ''} src="/assets/img/europaneel-logo${variant}-360.webp" srcset="/assets/img/europaneel-logo${variant}-360.webp 360w, /assets/img/europaneel-logo${variant}.webp 720w" sizes="180px" width="720" height="${Math.round(720 * IMAGES.logo.height / IMAGES.logo.width)}" alt="${cls === 'logo-alt' ? '' : 'Europaneel GmbH – Isoliertüren &amp; Kühlraumbau'}">`;
+const logoImg = (variant, cls = '') => `<img${cls ? ` class="${cls}"` : ''} src="/assets/img/europaneel-logo${variant}-360.webp" srcset="/assets/img/europaneel-logo${variant}-360.webp 360w, /assets/img/europaneel-logo${variant}.webp 720w" sizes="180px" width="720" height="${Math.round(720 * IMAGES.logo.height / IMAGES.logo.width)}" alt="${cls === 'logo-alt' ? '' : 'Europaneel GmbH, Isoliertüren &amp; Kühlraumbau'}">`;
 
 function renderHeader(page) {
   const sol = NAV.solutions, ind = NAV.industries;
@@ -341,7 +341,7 @@ function renderHeader(page) {
   const mSub = (l) => `<li><a href="${l.href}"${cur(l)}>${l.img ? `<span class="mnav__img">${thumb(l.img, 56)}</span>` : `<span class="mnav__ic">${icon(l.icon)}</span>`}<span><b>${l.label}</b><small>${l.desc}</small></span></a></li>`;
   return `<a class="skip" href="#main">Zum Inhalt springen</a>
 <header class="hdr${over ? ' hdr--over' : ''}" data-track-pos="header"><div class="container hdr__in">
-<a class="hdr__logo" href="/" aria-label="Europaneel GmbH – zur Startseite">${logoImg('')}${over ? logoImg('-light', 'logo-alt') : ''}</a>
+<a class="hdr__logo" href="/" aria-label="Europaneel GmbH, zur Startseite">${logoImg('')}${over ? logoImg('-light', 'logo-alt') : ''}</a>
 <nav class="nav" aria-label="Hauptnavigation"><ul class="nav__list">
 <li class="nav__item nav__item--mega${solCurrent ? ' is-current' : ''}" data-menu><button class="nav__btn" type="button" aria-expanded="false" aria-controls="m-sol">${sol.label}${icon('chevron-down')}</button><div class="mega" id="m-sol"><div class="container mega__in"><div class="mega__main">${megaGroups}</div>${tool}${megaFoot}</div></div></li>
 <li class="nav__item${indCurrent ? ' is-current' : ''}" data-menu><button class="nav__btn" type="button" aria-expanded="false" aria-controls="m-ind">${ind.label}${icon('chevron-down')}</button><div class="drop" id="m-ind">${drop}</div></li>
@@ -369,12 +369,12 @@ function renderFooter() {
 <div class="ftr__top"><div><p class="ftr__kicker">Beratung für Gewerbekunden</p><a class="ftr__tel" href="${SITE.phone.href}">${SITE.phone.display}</a><p class="ftr__hours">${SITE.hours.text} · <a href="mailto:${SITE.email}">${SITE.email}</a></p></div>
 <div class="btn-row">${btn(CTA.primary.label, CTA.primary.href)}${btn(CTA.secondary.label, CTA.secondary.href, { variant: 'ghost-light', icon: false })}</div></div>
 <div class="ftr__grid">
-<div class="ftr__brand"><a class="ftr__logo" href="/" aria-label="Europaneel GmbH – zur Startseite"><img src="/assets/img/europaneel-logo-light-360.webp" srcset="/assets/img/europaneel-logo-light-360.webp 360w, /assets/img/europaneel-logo-light.webp 720w" sizes="190px" width="720" height="${Math.round(720 * IMAGES.logo.height / IMAGES.logo.width)}" alt="Europaneel GmbH" loading="lazy"></a>
+<div class="ftr__brand"><a class="ftr__logo" href="/" aria-label="Europaneel GmbH, zur Startseite"><img src="/assets/img/europaneel-logo-light-360.webp" srcset="/assets/img/europaneel-logo-light-360.webp 360w, /assets/img/europaneel-logo-light.webp 720w" sizes="190px" width="720" height="${Math.round(720 * IMAGES.logo.height / IMAGES.logo.width)}" alt="Europaneel GmbH" loading="lazy"></a>
 <p class="ftr__claim">Kühlzellen, Tiefkühlzellen und Kühlhäuser: geplant, geliefert und montiert. Mit Lager und Abholung in Bottrop.</p>
 <address>${SITE.legalName}<br>${SITE.address.street}<br>${SITE.address.zip} ${SITE.address.city}</address>
 <p class="ftr__seat">${icon('map-pin')}Firmensitz Bottrop · Ruhrgebiet, Nordrhein-Westfalen · Montage deutschlandweit</p></div>
 ${FOOTER.cols.map((c) => `<div><p class="ftr__title">${c.title}</p><ul>${c.links.map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join('')}</ul></div>`).join('')}
-</div><div class="ftr__bottom"><span>© ${year} ${SITE.legalName} · Alle Rechte vorbehalten. Texte, Fotos und Kalkulator sind urheberrechtlich geschützt. Nutzungsvorbehalt nach § 44b UrhG: keine Verwendung für Text- und Data-Mining oder KI-Training.</span><button class="ftr__btn" type="button" data-consent-open>Cookie-Einstellungen</button></div></div></footer>`;
+</div><div class="ftr__bottom"><span>© ${year} ${SITE.legalName} · Alle Rechte vorbehalten. Texte, Fotos und Konfigurator sind urheberrechtlich geschützt. Nutzungsvorbehalt nach § 44b UrhG: keine Verwendung für Text- und Data-Mining oder KI-Training.</span><button class="ftr__btn" type="button" data-consent-open>Cookie-Einstellungen</button></div></div></footer>`;
 }
 
 function renderConsent() {
@@ -428,10 +428,15 @@ function altFormRedirect(page) {
   const alt = page.path.endsWith('/') ? page.path + 'index.html' : page.path.replace(/\.html$/, '');
   return `(function(l){if(l.pathname===${JSON.stringify(alt)})l.replace(${JSON.stringify(page.path)}+l.search+l.hash)})(location);`;
 }
+export const ogSlug = (p) => p.replace(/^\/|\/$/g, '').replace(/\.html$/, '').replace(/\//g, '-') || 'start';
 export function renderDocument(page, main, ctx, V) {
   const canonical = abs(page.path);
   const indexable = page.robots !== 'noindex';
-  const og = page.ogImage || '/assets/img/og-europaneel.jpg';
+  // Vorschaubild: je Seite eine eigene Karte (assets/img/og/<schlüssel>.jpg, erzeugt mit node _build/og.mjs), sonst das allgemeine Bild
+  const ogKey = ogSlug(page.path);
+  const ogOwn = fs.existsSync(path.join(ROOT, 'assets/img/og', ogKey + '.jpg'));
+  const og = page.ogImage || (ogOwn ? `/assets/img/og/${ogKey}.jpg` : '/assets/img/og-europaneel.jpg');
+  const ogAlt = ogOwn && page.ogPhoto ? imgAlt(page.ogPhoto) : 'Mehrzellige Kühlanlage von Europaneel mit Schiebetüren';
   const min = (c) => c.replace(/\.css$/, '.min.css');
   const css = [`/assets/css/site.min.css?v=${V['assets/css/site.min.css']}`, ...(page.css || []).map((c) => `/assets/css/${min(c)}?v=${V['assets/css/' + min(c)]}`)];
   const js = [`/assets/js/main.js?v=${V['assets/js/main.js']}`, ...(page.js || []).map((j) => `/assets/js/${j}?v=${V['assets/js/' + j]}`)];
@@ -440,7 +445,7 @@ export function renderDocument(page, main, ctx, V) {
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<!-- (c) ${new Date().getFullYear()} Europaneel GmbH, Am Rhein-Herne-Kanal 10, 46242 Bottrop. Design, Texte, Fotos, Quellcode und Kühlzellen-Kalkulator sind urheberrechtlich geschützt (§§ 2, 69a UrhG). Vervielfältigung oder Übernahme – auch auszugsweise – nur mit schriftlicher Genehmigung. -->
+<!-- (c) ${new Date().getFullYear()} Europaneel GmbH, Am Rhein-Herne-Kanal 10, 46242 Bottrop. Design, Texte, Fotos, Quellcode und Kühlzellen-Konfigurator sind urheberrechtlich geschützt (§§ 2, 69a UrhG). Vervielfältigung oder Übernahme, auch auszugsweise, nur mit schriftlicher Genehmigung. -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(page.title)}</title>
 <meta name="description" content="${esc(page.description)}">
@@ -458,8 +463,10 @@ ${indexable ? `<link rel="canonical" href="${canonical}">` : ''}
 <meta property="og:image" content="${SITE.url}${og}">
 <meta name="twitter:image" content="${SITE.url}${og}">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Mehrzellige Kühlanlage von Europaneel mit Schiebetüren">
+<meta property="og:image:alt" content="${esc(ogAlt)}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(page.ogTitle || page.title)}">
+<meta name="twitter:description" content="${esc(page.description)}">${page.article ? `\n<meta property="article:published_time" content="${page.article.published}">\n<meta property="article:modified_time" content="${page.updated}">` : ''}
 <meta name="theme-color" content="#16191f">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/icon-192.png">

@@ -27,7 +27,7 @@ export default [
   <p class="lead mt-s">Wir prüfen Ihre Angaben und melden uns persönlich bei Ihnen. Für ein schriftliches Angebot stimmen wir offene Punkte wie Maße, Temperatur oder Montage direkt mit Ihnen ab.</p>
   <ol class="points mt-l">
     <li><div><h2 class="h3">Sichtung Ihrer Anfrage</h2><p>Wir sehen uns Konfiguration, Maße und Wünsche an.</p></div></li>
-    <li><div><h2 class="h3">Rückmeldung</h2><p>Wir melden uns per Telefon oder E-Mail – bei Bedarf vereinbaren wir ein Aufmaß vor Ort.</p></div></li>
+    <li><div><h2 class="h3">Rückmeldung</h2><p>Wir melden uns per Telefon oder E-Mail. Bei Bedarf vereinbaren wir ein Aufmaß vor Ort.</p></div></li>
     <li><div><h2 class="h3">Schriftliches Angebot</h2><p>Sie erhalten ein Angebot mit allen Positionen.</p></div></li>
   </ol>
   <div class="btn-row mt-l">${btn('Zur Startseite', '/', { variant: 'dark', icon: false })}${btn('Ratgeber lesen', '/ratgeber/', { variant: 'outline', icon: false })}<a class="tel-line" href="${SITE.phone.href}">${icon('phone')}Eilig? ${SITE.phone.display}</a></div>

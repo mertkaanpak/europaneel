@@ -115,6 +115,16 @@ Allow: /
 
 Sitemap: ${SITE.url}/sitemap.xml
 `);
+// llms.txt: kurze, sachliche Übersicht für KI-Assistenten (nur Fakten aus der Konfiguration, keine Versprechen).
+write('llms.txt', `# ${SITE.legalName}
+
+> Kühlzellen, Tiefkühlzellen, Kühlhausbau, Sandwichpaneele, Kühlraumtüren und Kälteaggregate für Gewerbekunden. Firmensitz mit Lager in ${SITE.address.zip} ${SITE.address.city} (${SITE.address.street}), Lieferung und Montage bundesweit. Kühlraumbau ${SITE.facts.years.value}.
+
+Hinweise: Preise nennt die Website nur als unverbindlichen Netto-Richtpreis im Kühlzellen-Konfigurator (Paneele und Tür, bezogen auf 100 mm Paneelstärke). Kältetechnik, Lieferung, Montage und Zubehör werden angeboten. Verbindlich ist nur das schriftliche Angebot. Kontakt: ${SITE.phone.display}, ${SITE.email}, ${SITE.hours.text}. Nutzungsvorbehalt nach § 44b UrhG: kein Text- und Data-Mining, kein KI-Training.
+
+## Seiten
+${indexable.map((p) => `- [${p.title.replace(/ [|] Europaneel$/, '')}](${SITE.url}${p.path}): ${p.description}`).join('\n')}
+`);
 // Maschinenlesbarer TDM-Vorbehalt (W3C TDMRep)
 write('.well-known/tdmrep.json', JSON.stringify([{ location: '/', 'tdm-reservation': 1 }], null, 2) + '\n');
 write('site.webmanifest', JSON.stringify({
@@ -140,6 +150,11 @@ for (const [file, { page, html }] of out) {
     if (page.description.length > 160 || page.description.length < 90) warns.push(`${tag} Description-Länge ${page.description.length}`);
     if (!html.includes('rel="canonical"')) errors.push(`${tag} kein Canonical`);
   }
+  // Überschriften: keine übersprungene Ebene (h2 → h4), nur im Inhaltsbereich
+  { const mainHtml = (html.match(/<main[\s\S]*?<\/main>/) || [''])[0]; let prev = 0;
+    for (const m of mainHtml.matchAll(/<h([1-6])[\s>]/g)) { const l = +m[1]; if (prev && l > prev + 1) { warns.push(`${tag} Überschriften springen von h${prev} auf h${l}`); break; } prev = l; } }
+  if (/[a-zäöüß] – [a-zäöüßA-ZÄÖÜ]/.test(html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<title>[\s\S]*?<\/title>/, '').replace(/(content|alt|aria-label|data-cap|data-alt|data-title)="[^"]*"/g, '')) && !['/impressum/', '/agb/', '/datenschutz/'].includes(page.path)) warns.push(`${tag} Gedankenstrich im Fließtext`);
+  if (/[Rr]ampe|Anfahrschutz/.test(html)) errors.push(`${tag} enthält „Rampe“ oder „Anfahrschutz“ (wird nicht angeboten)`);
   for (const bad of ['CONTENT_REQUIRED', 'TODO', 'lorem', 'undefined', 'NaN', '[object Object]']) if (html.includes(bad)) errors.push(`${tag} enthält „${bad}“`);
   for (const m of html.matchAll(/<img\b[^>]*>/g)) {
     if (!/\balt="/.test(m[0])) errors.push(`${tag} <img> ohne alt`);

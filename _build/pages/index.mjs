@@ -24,7 +24,7 @@ export default {
   path: '/',
   bodyClass: 'home',
   title: 'Kühlraumbau bundesweit: Kühlzellen & Kühlhäuser | Europaneel',
-  description: 'Europaneel plant, liefert und montiert Kühlzellen, Tiefkühlzellen und Kühlhäuser deutschlandweit – in der Regel in 1–2 Wochen. Richtpreis online berechnen.',
+  description: 'Europaneel plant, liefert und montiert Kühlzellen, Tiefkühlzellen und Kühlhäuser deutschlandweit, in der Regel in 1–2 Wochen. Richtpreis online berechnen.',
   updated: '2026-12-11',
   pageType: 'WebPage',
   ogPhoto: 'kuehlanlage-rot-praxis',
@@ -141,21 +141,21 @@ export default {
     { href: '/ratgeber/kuehlzelle-kosten/', tag: 'Kosten', title: 'Was kostet eine Kühlzelle?', text: 'Welche Posten den Preis bestimmen und was im Richtpreis steckt.' },
     { href: '/ratgeber/kuehlzelle-planen/', tag: 'Planung', title: 'Kühlzelle planen: Checkliste', text: 'Maße, Untergrund, Strom, Tür und Aggregat vor dem Aufmaß klären.' },
     { href: '/ratgeber/paneelstaerke-kuehlzelle/', tag: 'Technik', title: 'Welche Paneelstärke braucht eine Kühlzelle?', text: 'Dämmstärke, U-Wert und Kernmaterial im Überblick.' },
-    { href: '/ratgeber/kuehlraum-bauen/', tag: 'Grundlagen', title: 'Kühlraum bauen: Raum dämmen oder Kühlzelle?', text: 'Dämmung, Feuchteschutz, Hygiene und Aufwand im Vergleich.' },
+    { href: '/ratgeber/monoblock-oder-split/', tag: 'Kältetechnik', title: 'Monoblock, Huckepack oder Split?', text: 'Welche Bauform zu Zelle, Raum und Abwärme passt.' },
   ], 'Ratgeber-Artikel')}</div>
-  <p class="mt-l" data-reveal>${linkArrow('Alle Ratgeber-Artikel', '/ratgeber/')}</p>
+  <p class="mt-l" data-reveal>${linkArrow('Alle acht Ratgeber-Artikel', '/ratgeber/')}</p>
 </div></section>
 
 <section class="sec sec--surface" aria-labelledby="faq-t"><div class="container split">
   <div>${secHead({ eyebrow: 'FAQ', id: 'faq-t', title: 'Häufige Fragen', text: 'Ihre Frage ist nicht dabei? Rufen Sie uns an, wir antworten direkt.', stack: true })}
     <p data-reveal><a class="tel-line" href="${SITE.phone.href}">${icon('phone')}${SITE.phone.display}</a></p></div>
   <div>${faq([
-    { q: 'Wie lange dauert die Montage einer Kühlzelle?', a: 'Das hängt von den Maßen ab – in den meisten Fällen montieren wir eine Kühlzelle an einem Tag. Größere Anlagen und Kühlhäuser planen wir individuell.' },
+    { q: 'Wie lange dauert die Montage einer Kühlzelle?', a: 'Das hängt von den Maßen ab. In den meisten Fällen montieren wir eine Kühlzelle an einem Tag. Größere Anlagen und Kühlhäuser planen wir individuell.' },
     { q: 'Liefert und montiert Europaneel bundesweit?', a: 'Ja. Wir liefern und montieren deutschlandweit und sind auch in Nachbarländern wie Österreich, der Schweiz und den Niederlanden tätig.' },
-    { q: 'Was ist im Richtpreis des Konfigurators enthalten?', a: 'Der Konfigurator berechnet einen Netto-Richtpreis für die Kühlzelle selbst – Sandwichpaneele und Tür, bei gewähltem Boden inklusive Siebdruckplatte. Kälteaggregat, Lieferung und Montage bieten wir auf Wunsch separat an.' },
-    { q: 'Welche Kühlzellen-Größen sind möglich?', a: 'Alle Größen sind möglich. Wir fertigen Kühlzellen nach Ihren Wunschmaßen – von der kleinen Zelle für die Gastronomie bis zum großen Kühllager.' },
+    { q: 'Was ist im Richtpreis des Konfigurators enthalten?', a: 'Der Konfigurator berechnet einen Netto-Richtpreis für die Kühlzelle selbst: Sandwichpaneele und Tür, bei gewähltem Boden inklusive Siebdruckplatte. Kälteaggregat, Lieferung und Montage bieten wir auf Wunsch separat an.' },
+    { q: 'Welche Kühlzellen-Größen sind möglich?', a: 'Alle Größen sind möglich. Wir fertigen Kühlzellen nach Ihren Wunschmaßen, von der kleinen Zelle für die Gastronomie bis zum großen Kühllager.' },
     { q: 'Kann eine bestehende Kühlzelle erweitert werden?', a: 'Grundsätzlich ja, abhängig von den baulichen Gegebenheiten vor Ort. Wir sehen uns die Situation an und beraten Sie ehrlich.' },
-    { q: 'Bietet Europaneel auch Kälteaggregate an?', a: 'Ja – in den gängigen Bauformen Huckepack, Monoblock und Split. So erhalten Sie Zelle und Kältetechnik aufeinander abgestimmt aus einer Hand.' },
+    { q: 'Bietet Europaneel auch Kälteaggregate an?', a: 'Ja, in den gängigen Bauformen Huckepack, Monoblock und Split. So erhalten Sie Zelle und Kältetechnik aufeinander abgestimmt aus einer Hand.' },
     { q: 'Kann ich Material selbst in Bottrop abholen?', a: 'Ja. Neben Lieferung und Montage ist auch die Selbstabholung ab unserem Lager am Rhein-Herne-Kanal in Bottrop möglich.' },
   ])}</div>
 </div></section>

@@ -51,9 +51,9 @@ export default {
   <div class="container">
     ${secHead({ eyebrow: 'Entscheidung 1', id: 'boden-t', title: 'Mit oder ohne Boden?', text: 'Die Bodenfrage entscheidet über Dämmung, Zugang und Montage. Bei Pluskühlung sind beide Varianten möglich.' })}
     <div class="grid g-3">
-      <article class="card" data-reveal><span class="card__icon">${icon('move-horizontal')}</span><h3>Ohne Bodenelement</h3><p>Die Wände stehen in Bodenprofilen direkt auf dem vorhandenen Hallen- oder Küchenboden. Vorteil: ebenerdiger Zugang ohne Rampe, ideal für Rollwagen. Voraussetzung ist ein ebener, tragfähiger Untergrund.</p></article>
-      <article class="card" data-reveal data-reveal-d="1"><span class="card__icon">${icon('layers')}</span><h3>Mit Bodenelement</h3><p>Ein isoliertes Bodenelement – bei Europaneel mit Siebdruckplatte als Lauffläche – schließt die Dämmhülle nach unten. Der Zugang erfolgt über eine Auffahrrampe oder Schwelle.</p></article>
-      ${fig('kuehlzelle-drehtuer-auffahrrampe', { n: 2, cap: 'Zelle mit Bodenelement und Auffahrrampe aus Riffelblech', ratio: '43', pos: 'center 70%', reveal: true, sizes: '(min-width: 1024px) 400px, 100vw' })}
+      <article class="card" data-reveal><span class="card__icon">${icon('move-horizontal')}</span><h3>Ohne Bodenelement</h3><p>Die Wände stehen in Bodenprofilen direkt auf dem vorhandenen Hallen- oder Küchenboden. Vorteil: ebenerdiger Zugang, ideal für Rollwagen. Voraussetzung ist ein ebener, tragfähiger Untergrund.</p></article>
+      <article class="card" data-reveal data-reveal-d="1"><span class="card__icon">${icon('layers')}</span><h3>Mit Bodenelement</h3><p>Ein isoliertes Bodenelement – bei Europaneel mit Siebdruckplatte als Lauffläche – schließt die Dämmhülle nach unten. Der Zugang erfolgt über eine Schwelle.</p></article>
+      ${fig('kuehlzelle-drehtuer-kompakt', { n: 2, cap: 'Kompakte Zelle mit Bodenelement und Drehtür', ratio: '43', pos: 'center 70%', reveal: true, sizes: '(min-width: 1024px) 400px, 100vw' })}
     </div>
     <div class="mt-l" data-reveal>${note('Im Kalkulator', '<p>Für Tiefkühlzellen ist ein isolierter Boden immer vorgesehen – der Kalkulator berücksichtigt ihn dort automatisch. Bei Pluskühlung wählen Sie selbst.</p>', '', 'calculator')}</div>
   </div>
@@ -123,7 +123,7 @@ export default {
   <div class="container">
     ${secHead({ eyebrow: 'Referenzen', id: 'ref-t', title: 'Kühlzellen aus unserer Montagepraxis', text: 'Echte Projekte statt Renderings – weitere Einblicke finden Sie auf der Referenzseite.' })}
     <div class="grid g-3">
-      ${fig('kuehlzelle-drehtuer-auffahrrampe', { n: 4, cap: 'Kompakte Zelle mit Drehtür', reveal: true, pos: 'center 35%', sizes: '(min-width: 1024px) 400px, 100vw' })}
+      ${fig('kuehlzelle-drehtuer-kompakt', { n: 4, cap: 'Kompakte Zelle mit Drehtür', reveal: true, pos: 'center 35%', sizes: '(min-width: 1024px) 400px, 100vw' })}
       ${fig('kuehlzelle-anthrazit-schiebetuer', { n: 5, cap: 'Zelle in Anthrazit mit Schiebetür', reveal: true, sizes: '(min-width: 1024px) 400px, 100vw' })}
       ${fig('kuehlzellen-schiebetueren-halle', { n: 6, cap: 'Zwei Zellen mit Schiebetüren in einer Halle', reveal: true, sizes: '(min-width: 1024px) 400px, 100vw' })}
     </div>

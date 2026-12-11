@@ -3,17 +3,17 @@ import { icon, pic, imgSrc, imgAlt, pageHero, secHead, related, ctaBand } from '
 // Nur echte Projektfotos; Beschreibungen zeigen ausschließlich, was zu sehen ist.
 // CONTENT_REQUIRED (intern): Branche, Ort, Maße, Temperatur, Dauer je Projekt → dann Case Studies unter /referenzen/<projekt>/
 const GROUPS = [
-  { id: 'anlagen', title: 'Mehrzellige Kühlanlagen', text: 'Anlagen mit mehreren Zellen, Schiebetüren und Auffahrrampen in Industriehallen.', items: [
+  { id: 'anlagen', title: 'Mehrzellige Kühlanlagen', text: 'Anlagen mit mehreren Zellen und Schiebetüren in Industriehallen.', items: [
     ['kuehlanlage-mehrzellig-montage', 'Mehrzellige Anlage in der Montagephase', 'Drei Zellen mit Schiebetüren, Hubarbeitsbühne für den Deckenanschluss.'],
     ['kuehlanlage-mehrzellig-hochformat', 'Langgestreckte Anlage mit drei Schiebetüren', 'Blick entlang der Front in der Halle.'],
-    ['kuehlanlage-monoblock-aggregate', 'Anlage mit wandmontierten Aggregaten', 'Schiebetüren, Auffahrrampen und Kälteaggregate an der Außenwand.'],
+    ['kuehlanlage-monoblock-aggregate', 'Anlage mit wandmontierten Aggregaten', 'Schiebetüren und Kälteaggregate an der Außenwand.'],
     ['kuehlanlage-aggregat-schiebetueren', 'Front mit Kälteaggregat', 'Zwei Schiebetüren und ein Aggregat über der Zellenwand.'],
   ] },
   { id: 'zellen', title: 'Kühlzellen mit Schiebe- und Drehtüren', text: 'Einzelne Zellen in verschiedenen Größen und Oberflächen.', items: [
     ['kuehlzellen-schiebetueren-halle', 'Zwei Zellen mit Schiebetüren', 'Große weiße Zellen in einer Industriehalle.'],
     ['kuehlzelle-anthrazit-schiebetuer', 'Zelle in Anthrazit mit Schiebetür', 'Dunkle Paneele mit weißer Kühlhaus-Schiebetür.'],
     ['kuehlzelle-anthrazit-fliesenboden', 'Zelle in Anthrazit auf Fliesenboden', 'Schiebetür in einem gefliesten Innenraum.'],
-    ['kuehlzelle-drehtuer-auffahrrampe', 'Kompakte Zelle mit Drehtür', 'Bodenelement mit Auffahrrampe aus Riffelblech.'],
+    ['kuehlzelle-drehtuer-kompakt', 'Kompakte Zelle mit Drehtür', 'Weiße Paneele, Bodenelement und Drehtür.'],
     ['kuehlzelle-monoblock-werkstatt', 'Zelle mit Kälteaggregat neben der Tür', 'Anthrazitfarbene Zelle mit seitlich montiertem Aggregat.'],
   ] },
 ];

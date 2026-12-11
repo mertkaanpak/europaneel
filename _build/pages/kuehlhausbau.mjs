@@ -12,8 +12,8 @@ export default {
     return `${pageHero({
       eyebrow: 'Kühlhausbau · Kühlraumbau',
       title: 'Kühlhausbau – Kühlanlagen und Kühllager als Gesamtprojekt',
-      lead: 'Wenn eine einzelne Zelle nicht reicht: Wir planen mehrzellige Kühlanlagen und Kühllager in bestehenden Hallen – mit getrennten Temperaturzonen, Schiebetüren für den Warenfluss, Auffahrrampen und abgestimmter Kältetechnik.',
-      photo: 'kuehlanlage-monoblock-aggregate', cap: 'Mehrzellige Kühlanlage mit Aggregaten, Schiebetüren und Auffahrrampen',
+      lead: 'Wenn eine einzelne Zelle nicht reicht: Wir planen mehrzellige Kühlanlagen und Kühllager in bestehenden Hallen – mit getrennten Temperaturzonen, Schiebetüren für den Warenfluss und abgestimmter Kältetechnik.',
+      photo: 'kuehlanlage-monoblock-aggregate', cap: 'Mehrzellige Kühlanlage mit Aggregaten und Schiebetüren',
       ctas: { lead: 'secondary', secondaryHref: '/kontakt.html?projekt=kuehlhaus#anfrage' },
     })}
 
@@ -30,7 +30,7 @@ export default {
       <p class="eyebrow">Einordnung</p>
       <h2 id="wann-t">Wann aus der Kühlzelle ein Kühlhaus wird</h2>
       <div class="prose mt-m">
-        <p>Technisch besteht ein Kühlhaus aus denselben Bausteinen wie eine Kühlzelle: <a href="/sandwichpaneele/">Sandwichpaneele</a>, <a href="/kuehlhaustueren/">Kühlhaustüren</a> und <a href="/kaelteaggregate/">Kältetechnik</a>. Der Unterschied liegt in der Planung. Mehrere Zellen teilen sich Wände, Temperaturzonen müssen sauber getrennt werden, und der Warenfluss mit Rollwagen, Hubwagen oder Stapler bestimmt Türen, Rampen und Wege.</p>
+        <p>Technisch besteht ein Kühlhaus aus denselben Bausteinen wie eine Kühlzelle: <a href="/sandwichpaneele/">Sandwichpaneele</a>, <a href="/kuehlhaustueren/">Kühlhaustüren</a> und <a href="/kaelteaggregate/">Kältetechnik</a>. Der Unterschied liegt in der Planung. Mehrere Zellen teilen sich Wände, Temperaturzonen müssen sauber getrennt werden, und der Warenfluss mit Rollwagen, Hubwagen oder Stapler bestimmt Türen und Wege.</p>
         <p>Typische Projekte sind Kühllager in bestehenden Hallen, Anlagen mit getrennten Bereichen für Frischware und Tiefkühlware oder die Erweiterung eines vorhandenen Kühlraums um zusätzliche Zellen. Die Grundentscheidung zwischen Raumausbau und Paneelzelle erläutert der Ratgeber <a href="/ratgeber/kuehlraum-bauen/">Kühlraum bauen</a>.</p>
       </div>
       <p class="mt-m">${linkArrow('Einzelne Kühlzelle statt Anlage? Kühlzellen ansehen', '/kuehlzellen/')}</p>
@@ -54,7 +54,7 @@ export default {
 
 <section class="sec" aria-labelledby="proj-t">
   <div class="container">
-    ${secHead({ eyebrow: 'Projekteinblicke', id: 'proj-t', title: 'Kühlanlagen aus unserer Montagepraxis', text: 'Mehrzellige Anlagen in Industriehallen – mit Schiebetüren, Auffahrrampen und montierten Aggregaten.' })}
+    ${secHead({ eyebrow: 'Projekteinblicke', id: 'proj-t', title: 'Kühlanlagen aus unserer Montagepraxis', text: 'Mehrzellige Anlagen in Industriehallen – mit Schiebetüren und montierten Aggregaten.' })}
     <div class="grid g-2">
       ${fig('kuehlanlage-mehrzellig-montage', { n: 3, cap: 'Montagephase: Zellen stehen, Schiebetüren geöffnet', reveal: true, sizes: '(min-width: 1024px) 600px, 100vw' })}
       ${fig('kuehlanlage-aggregat-schiebetueren', { n: 4, cap: 'Front mit Kälteaggregat und zwei Schiebetüren', reveal: true, sizes: '(min-width: 1024px) 600px, 100vw' })}
@@ -68,7 +68,7 @@ export default {
     ${secHead({ eyebrow: 'Ablauf', id: 'ablauf-t', title: 'Vom Bedarf bis zur betriebsbereiten Anlage', text: 'Größere Projekte planen wir individuell – mit einem festen Ansprechpartner.' })}
     ${steps([
       ['Bedarf & Bestand', 'Ware, Temperaturen, Mengen, Abläufe und die vorhandene Halle – telefonisch und vor Ort.'],
-      ['Aufmaß & Planung', 'Zellenaufteilung, Türen, Rampen, Kältetechnik und Anschlüsse werden festgelegt.'],
+      ['Aufmaß & Planung', 'Zellenaufteilung, Türen, Kältetechnik und Anschlüsse werden festgelegt.'],
       ['Angebot', 'Schriftlich und transparent mit allen Positionen – von Paneelen bis Montage.'],
       ['Lieferung & Montage', 'Lieferung ab Bottrop und fachgerechter Aufbau der Anlage.'],
     ])}

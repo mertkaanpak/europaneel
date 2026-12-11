@@ -141,7 +141,7 @@ const planen = article({
 <h2 id="masse">3. Maße: Außen- und Innenmaß</h2>
 <p>Unterscheiden Sie zwischen Außenmaß (was der Raum hergeben muss) und Innenmaß (was Sie nutzen). Innen fehlen auf jeder Seite die Paneelstärke, bei 100-mm-Paneelen also 20 cm in Länge und Breite. Für die Höhe gilt: Raumhöhe minus Abstand zur Decke. Unser Kalkulator rechnet mit Außenmaßen und den verfügbaren Paneelhöhen von 2,10 bis 4,70 m.</p>
 <h2 id="boden">4. Boden</h2>
-<p>Für Pluskühlung können Sie zwischen Bodenelement und Aufstellung auf dem vorhandenen Boden wählen. Ohne Bodenelement fahren Rollwagen ebenerdig hinein; mit Bodenelement ist die Zelle auch nach unten gedämmt und braucht eine Rampe oder Schwelle. Für Tiefkühlung ist ein gedämmter Boden immer nötig. Planen Sie außerdem die Bodenlast: Regale, Hubwagen und Paletten müssen getragen werden.</p>
+<p>Für Pluskühlung können Sie zwischen Bodenelement und Aufstellung auf dem vorhandenen Boden wählen. Ohne Bodenelement fahren Rollwagen ebenerdig hinein; mit Bodenelement ist die Zelle auch nach unten gedämmt und hat am Eingang eine Schwelle. Für Tiefkühlung ist ein gedämmter Boden immer nötig. Planen Sie außerdem die Bodenlast: Regale, Hubwagen und Paletten müssen getragen werden.</p>
 <h2 id="tuer">5. Tür: Position, Breite, Anschlag</h2>
 <p>Wo liegt der kürzeste Weg zur Küche oder zum Lager? Was muss durch die Tür – Personen mit Kisten, Rollwagen oder Hubwagen? Danach richten sich Bauart und Breite: Drehtüren für kleinere Zellen, Schiebetüren für breite Öffnungen. Geben Sie die Anschlagseite von außen gesehen an und entscheiden Sie, ob eine Schwelle stören würde. Kühlraumtüren müssen sich nach DIN 8986 jederzeit von innen öffnen lassen.</p>
 <h2 id="kaelte">6. Kältetechnik, Strom und Abwärme</h2>

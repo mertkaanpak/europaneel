@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Europaneel – Seitenlogik 2.0  ·  (c) 2026 Europaneel GmbH
-   Navigation · Dialoge · Einwilligung · Tracking-Layer · Reveal · Lightbox
+   Europaneel – Seitenlogik 3.0  ·  (c) 2026 Europaneel GmbH
+   Navigation · Dialoge · Einwilligung · Tracking-Layer · Bewegung · Lightbox
    Jeder Block prüft, ob seine Elemente existieren – eine Datei für alle Seiten.
    ========================================================================== */
 (function () {
@@ -32,33 +32,43 @@
     else if (href.indexOf('wa.me') > -1) track('whatsapp_click', { position: where });
   });
 
-  /* ---------- Header: Schatten beim Scrollen ---------- */
-  var hdr = $('.hdr');
-  if (hdr) {
-    var onScroll = function () { hdr.classList.toggle('is-scrolled', w.scrollY > 8); };
-    onScroll();
-    w.addEventListener('scroll', onScroll, { passive: true });
-  }
+  /* ---------- Bildlauf: ein rAF-gebündelter Zuhörer für Kopf, Kontaktleiste, Parallax und Reveal ---------- */
+  var hdr = $('.hdr'), fine = w.matchMedia && w.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var onScroll = [], ticking = false;
+  function runScroll() { ticking = false; var y = w.scrollY || w.pageYOffset; for (var i = 0; i < onScroll.length; i++) onScroll[i](y); }
+  function queueScroll() { if (!ticking) { ticking = true; w.requestAnimationFrame(runScroll); } }
+  w.addEventListener('scroll', queueScroll, { passive: true });
+  w.addEventListener('resize', queueScroll);
+  if (hdr) onScroll.push(function (y) { hdr.classList.toggle('is-scrolled', y > 8); });
+  // Mobile Kontaktleiste: erst nach dem ersten Bildschirm, damit sie den Einstieg nicht verdeckt
+  onScroll.push(function (y) { html.classList.toggle('mbar-on', y > 360); });
+  // Dezenter Parallax nur am Desktop mit Maus und ohne reduzierte Bewegung (nur transform)
+  var plx = $('[data-parallax]');
+  if (plx && fine && !reduced && w.innerWidth >= 1024) onScroll.push(function (y) { if (y < w.innerHeight * 1.2) plx.style.transform = 'translate3d(0,' + Math.round(y * 0.14) + 'px,0)'; });
 
-  /* ---------- Desktop-Navigation: Mega-Menü & Dropdowns ---------- */
-  var navItems = $$('.nav__item[data-menu]');
-  function closeMenus(except) {
-    navItems.forEach(function (it) {
-      if (it === except) return;
-      it.classList.remove('is-open');
-      var b = $('.nav__btn', it); if (b) b.setAttribute('aria-expanded', 'false');
-    });
+  /* ---------- Desktop-Navigation: Mega-Menü & Dropdowns (Klick, Hover mit Verzögerung, Tastatur) ---------- */
+  var navItems = $$('.nav__item[data-menu]'), hoverT = null;
+  var burger = $('.hdr__burger'), mnav = $('#mnav'), mnavT = null;
+  function setMenu(it, open) {
+    it.classList.toggle('is-open', open);
+    var b = $('.nav__btn', it); if (b) b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (hdr) hdr.classList.toggle('is-solid', !!$('.nav__item.is-open') || !!(mnav && mnav.classList.contains('is-open')));
   }
+  function closeMenus(except) { navItems.forEach(function (it) { if (it !== except && it.classList.contains('is-open')) setMenu(it, false); }); }
   navItems.forEach(function (it) {
     var btn = $('.nav__btn', it);
     if (!btn) return;
-    btn.addEventListener('click', function () {
-      var open = !it.classList.contains('is-open');
-      closeMenus(it);
-      it.classList.toggle('is-open', open);
-      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.addEventListener('click', function () { var open = !it.classList.contains('is-open'); closeMenus(it); setMenu(it, open); });
+    btn.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowDown') return;
+      e.preventDefault(); closeMenus(it); setMenu(it, true);
+      var first = $('.mega a, .drop a', it); if (first) setTimeout(function () { first.focus(); }, 30);
     });
-    it.addEventListener('focusout', function (e) { if (!it.contains(e.relatedTarget)) { it.classList.remove('is-open'); btn.setAttribute('aria-expanded', 'false'); } });
+    if (fine) {
+      it.addEventListener('pointerenter', function () { clearTimeout(hoverT); hoverT = setTimeout(function () { closeMenus(it); setMenu(it, true); }, 90); });
+      it.addEventListener('pointerleave', function () { clearTimeout(hoverT); hoverT = setTimeout(function () { if (!it.contains(d.activeElement) || d.activeElement === btn) setMenu(it, false); }, 220); });
+    }
+    it.addEventListener('focusout', function (e) { if (e.relatedTarget && !it.contains(e.relatedTarget)) setMenu(it, false); });
   });
   d.addEventListener('click', function (e) { if (!e.target.closest('.nav__item[data-menu]')) closeMenus(); });
   d.addEventListener('keydown', function (e) {
@@ -67,18 +77,17 @@
     if (open) { closeMenus(); var b = $('.nav__btn', open); if (b) b.focus(); }
   });
 
-  /* ---------- Mobile Navigation ---------- */
-  var burger = $('.hdr__burger'), mnav = $('#mnav');
+  /* ---------- Mobile Navigation: Fokusfalle, Esc, Scroll-Sperre ---------- */
   function setMnav(open) {
     if (!burger || !mnav) return;
+    clearTimeout(mnavT);
+    if (open) { mnav.hidden = false; mnav.getBoundingClientRect(); } // sichtbar schalten, dann einblenden
     mnav.classList.toggle('is-open', open);
-    mnav.hidden = false;
     burger.setAttribute('aria-expanded', open ? 'true' : 'false');
     burger.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
     d.body.classList.toggle('nav-open', open);
-    if (open) { var f = $('a, summary, button', mnav); if (f) f.focus(); }
-    else if (!reduced) setTimeout(function () { if (!mnav.classList.contains('is-open')) mnav.hidden = true; }, 260);
-    else mnav.hidden = true;
+    if (hdr) hdr.classList.toggle('is-solid', open);
+    if (!open) mnavT = setTimeout(function () { mnav.hidden = true; }, reduced ? 0 : 260);
   }
   if (burger && mnav) {
     burger.addEventListener('click', function () { setMnav(burger.getAttribute('aria-expanded') !== 'true'); });
@@ -86,29 +95,85 @@
     d.addEventListener('keydown', function (e) {
       if (!mnav.classList.contains('is-open')) return;
       if (e.key === 'Escape') { setMnav(false); burger.focus(); return; }
-      if (e.key === 'Tab') { // Fokusfalle: Panel + Menü-Button
-        var items = [burger].concat($$('a[href], summary, button:not([disabled])', mnav));
+      if (e.key === 'Tab') { // Fokusfalle: Menü-Button + sichtbare Elemente im Panel
+        var items = [burger].concat($$('a[href], summary, button:not([disabled])', mnav).filter(function (el) { return el.offsetParent !== null; }));
         var first = items[0], last = items[items.length - 1];
-        if (e.shiftKey && d.activeElement === first) { e.preventDefault(); last.focus(); }
+        if (items.indexOf(d.activeElement) < 0) { e.preventDefault(); first.focus(); }
+        else if (e.shiftKey && d.activeElement === first) { e.preventDefault(); last.focus(); }
         else if (!e.shiftKey && d.activeElement === last) { e.preventDefault(); first.focus(); }
       }
     });
     w.addEventListener('resize', function () { if (w.innerWidth >= 1180 && mnav.classList.contains('is-open')) setMnav(false); });
   }
 
-  /* ---------- Scroll-Reveal ---------- */
-  var reveals = $$('[data-reveal]');
-  if (reveals.length) {
-    if (!('IntersectionObserver' in w) || reduced) reveals.forEach(function (el) { el.classList.add('is-in'); });
-    else {
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
-      }, { rootMargin: '0px 0px -6% 0px', threshold: 0.08 });
-      reveals.forEach(function (el) { io.observe(el); });
-      // Sicherheitsnetz: nichts bleibt dauerhaft unsichtbar
-      w.addEventListener('load', function () { setTimeout(function () { reveals.forEach(function (el) { var r = el.getBoundingClientRect(); if (r.top < w.innerHeight) el.classList.add('is-in'); }); }, 300); });
-    }
+  /* ---------- Scroll-Reveal mit Sicherheitsnetz ----------
+     Versteckt wird nur per JS und nur, was beim Start unterhalb des Sichtfelds liegt. Sichtbar wird ein Element,
+     sobald seine Oberkante das Sichtfeld erreicht – geprüft per IntersectionObserver UND bei jedem Bildlauf,
+     Ankersprung, Größenwechsel sowie zeitgesteuert (Hintergrund-Tab, sehr schnelles Scrollen). Druck: alles sichtbar. */
+  var pending = [];
+  /* Zählanimation – nur für bestätigte Kennzahlen (data-count), der Endwert steht bereits im HTML */
+  function count(el) {
+    if (el._c) return; el._c = 1;
+    var end = +el.getAttribute('data-count'), suf = el.getAttribute('data-suffix') || '', t0 = null, fin = el.textContent;
+    if (reduced || !end) return;
+    var step = function (t) {
+      if (!t0) t0 = t;
+      var p = Math.min((t - t0) / 1100, 1), v = Math.round(end * (1 - Math.pow(1 - p, 3)));
+      el.textContent = p < 1 ? v.toLocaleString('de-DE') + suf : fin;
+      if (p < 1) w.requestAnimationFrame(step);
+    };
+    w.requestAnimationFrame(step);
   }
+  function reveal(el, instant) {
+    el.classList.remove('rv');
+    el.classList.add('is-in');
+    if (!instant) el.classList.add('rv-in');
+    if (el.hasAttribute('data-count')) count(el);
+    $$('[data-count]', el).forEach(count);
+  }
+  function check() {
+    if (!pending.length) return;
+    var vh = w.innerHeight, rest = [];
+    pending.forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.top < vh * 0.94) reveal(el, r.bottom < 0); else rest.push(el);
+    });
+    pending = rest;
+  }
+  function showAll() { pending.forEach(function (el) { reveal(el, true); }); pending = []; }
+  if (!reduced && w.requestAnimationFrame) {
+    var vh0 = w.innerHeight;
+    $$('[data-reveal]').forEach(function (el) {
+      if (el.getBoundingClientRect().top > vh0) { el.classList.add('rv'); pending.push(el); }
+      else el.classList.add('is-in');
+    });
+    $$('[data-count]').forEach(function (el) {
+      if (el.closest('.rv')) return;
+      if (el.getBoundingClientRect().top < vh0) count(el); else pending.push(el);
+    });
+    if ('IntersectionObserver' in w) {
+      var io = new IntersectionObserver(function (en) { for (var i = 0; i < en.length; i++) if (en[i].isIntersecting) { check(); break; } }, { rootMargin: '0px 0px -6% 0px' });
+      pending.forEach(function (el) { io.observe(el); });
+    }
+    onScroll.push(check);
+    w.addEventListener('hashchange', function () { setTimeout(check, 60); });
+    w.addEventListener('load', function () { setTimeout(check, 200); });
+    w.addEventListener('pageshow', check);
+    d.addEventListener('visibilitychange', check);
+    w.addEventListener('beforeprint', showAll);
+    setInterval(check, 1400); // Sicherheitsfrist: nichts im Sichtfeld bleibt länger verborgen
+  }
+  runScroll();
+
+  /* ---------- Cursor-Lichtfleck auf dunklen Flächen (nur Maus, nur transform) ---------- */
+  if (fine && !reduced) $$('[data-glow]').forEach(function (sec) {
+    var g = d.createElement('i'); g.className = 'glow'; g.setAttribute('aria-hidden', 'true'); sec.insertBefore(g, sec.firstChild);
+    var raf = 0, x = 0, y = 0;
+    sec.addEventListener('pointermove', function (e) {
+      var r = sec.getBoundingClientRect(); x = e.clientX - r.left; y = e.clientY - r.top;
+      if (!raf) raf = w.requestAnimationFrame(function () { raf = 0; g.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)'; });
+    });
+  });
 
   /* ---------- Dialoge (auch Schnittstelle für den Kalkulator) ---------- */
   var lastFocus = null;
@@ -248,39 +313,6 @@
   var pre = (w.location.search.match(/[?&]projekt=([a-z]+)/) || [])[1];
   if (pre) { var pin = $('input[data-prefill="' + pre + '"]'); if (pin) pin.checked = true; }
 
-  /* ---------- Kalkulator: Bedienhilfen (nur Darstellung – Preislogik bleibt in calc.js) ---------- */
-  var calcWrap = $('.calc-wrapper');
-  if (calcWrap) {
-    // gewählte Option sichtbar markieren
-    calcWrap.addEventListener('click', function (e) {
-      var o = e.target.closest('.opt'); if (!o) return;
-      $$('.opt', o.parentNode).forEach(function (x) { x.classList.toggle('is-selected', x === o); x.setAttribute('aria-pressed', x === o ? 'true' : 'false'); });
-    });
-    // Kurzfassung der Auswahl im Schritt „Tür & Preis“ (gespiegelt aus der Seitenleiste)
-    var recap = $('#calcRecap'), sum = $('#selectionSummary');
-    var txt = function (s) { var e = $(s + ' dd'); return e ? e.textContent.replace(/\s+/g, ' ').trim() : ''; };
-    var updRecap = function () {
-      if (!recap) return;
-      var parts = [txt('#summaryType'), txt('#summaryFloor'), txt('#summarySize')].filter(function (t) { return t && t !== '–'; });
-      recap.textContent = parts.join(' · ');
-      recap.hidden = !parts.length;
-    };
-    if (sum && recap && 'MutationObserver' in w) { new MutationObserver(updRecap).observe(sum, { childList: true, subtree: true, characterData: true }); updRecap(); }
-    // Anfrage-Dialog: übernommene Konfiguration anzeigen, bevor der Nutzer absendet
-    var showCfg = function () {
-      var box = $('#reqCfg'); if (!box) return;
-      // Anzeige in deutscher Schreibweise (Maße aus der Zusammenfassung); versendet werden unverändert die Felder aus calc.js
-      var val = function (s) { var el = $(s); return el && el.value ? el.value : ''; };
-      var size = txt('#summarySize');
-      var rows = [['Kühlzelle', val('#hidden-typ')], ['Maße (L × B × H)', val('#hidden-masse') ? (size && size !== '–' ? size : val('#hidden-masse')) : ''], ['Tür', val('#hidden-tuer')], ['Richtpreis netto', val('#hidden-preis')]]
-        .filter(function (r) { return r[1]; });
-      box.textContent = '';
-      rows.forEach(function (r) { var row = d.createElement('div'), dt = d.createElement('dt'), dd = d.createElement('dd'); dt.textContent = r[0]; dd.textContent = r[1]; row.appendChild(dt); row.appendChild(dd); box.appendChild(row); });
-      box.parentNode.hidden = !rows.length;
-    };
-    d.addEventListener('click', function (e) { if (e.target.closest('[onclick*="openRequestModal"]')) setTimeout(showCfg, 0); });
-  }
-
   /* ---------- Lightbox (Referenzen) ---------- */
   var lb = $('#lightbox');
   if (lb) {
@@ -309,7 +341,7 @@
       var p = total > 0 ? Math.min(Math.max(-r.top / total, 0), 1) : 0;
       bar.style.transform = 'scaleX(' + p + ')';
     };
-    w.addEventListener('scroll', upd, { passive: true }); upd();
+    onScroll.push(upd); upd();
   }
   var tocLinks = $$('.toc a[href^="#"]');
   if (tocLinks.length && 'IntersectionObserver' in w) {

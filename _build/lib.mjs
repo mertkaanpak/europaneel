@@ -54,6 +54,12 @@ export function btn(label, href, o = {}) {
 }
 export const linkArrow = (label, href) => `<a class="link-arrow" href="${href}">${label}${icon('arrow-right')}</a>`;
 
+/* WhatsApp: zentral über SITE.whatsappAktiv schaltbar. Seiten verwenden nur diese Helfer.
+   waLink(label?, { cls, fill }) → fertiger Link oder '' · waText(mit, ohne?) → Textvariante je Schalter */
+export const WA = !!SITE.whatsappAktiv;
+export const waLink = (label = 'WhatsApp', o = {}) => (WA ? `<a${o.cls ? ` class="${o.cls}"` : ''} href="${SITE.whatsapp}" target="_blank" rel="noopener"${o.aria ? ` aria-label="${esc(o.aria)}"` : ''}>${icon('whatsapp', 'icon--fill')}${label}</a>` : '');
+export const waText = (mit, ohne = '') => (WA ? mit : ohne);
+
 /* CTA-System: ① konfigurieren · ② anfragen · ③ anrufen */
 export function ctas(o = {}) {
   const parts = [];
@@ -97,18 +103,19 @@ export function related(items, title = 'Weiterführend') {
 }
 
 export function ctaBand(o = {}) {
-  const title = o.title || 'Ihre Kühlzelle – in wenigen Minuten zum Richtpreis.';
+  const title = o.title || 'Ihre Kühlzelle: in wenigen Minuten zum Richtpreis.';
   const text = o.text || 'Konfigurieren Sie Maße, Boden und Tür online und sehen Sie sofort einen Netto-Richtpreis – ohne Registrierung. Oder schildern Sie uns Ihr Projekt, wir melden uns mit einem schriftlichen Angebot.';
-  return `<section class="cta-band" aria-labelledby="cta-t" data-track-pos="cta-band"><div class="container cta-band__in"><div data-reveal><h2 id="cta-t">${title}</h2><p>${text}</p></div>`
+  return `<section class="cta-band" aria-labelledby="cta-t" data-track-pos="cta-band" data-glow><div class="container cta-band__in"><div data-reveal><h2 id="cta-t">${title}</h2><p>${text}</p></div>`
     + `<div class="cta-band__act" data-reveal data-reveal-d="1">${o.lead === 'secondary'
       ? btn(CTA.secondary.label, o.secondaryHref || CTA.secondary.href, { variant: 'primary' }) + btn(CTA.primary.label, o.primaryHref || CTA.primary.href, { variant: 'ghost-light', icon: false })
       : btn(CTA.primary.label, o.primaryHref || CTA.primary.href, { variant: 'primary' }) + btn(CTA.secondary.label, o.secondaryHref || CTA.secondary.href, { variant: 'ghost-light', icon: false })}`
-    + `<p class="cta-band__direct"><a href="${SITE.phone.href}">${icon('phone')}${SITE.phone.display}</a><a href="${SITE.whatsapp}" target="_blank" rel="noopener">${icon('whatsapp', 'icon--fill')}WhatsApp</a></p>`
+    + `<p class="cta-band__direct"><a href="${SITE.phone.href}">${icon('phone')}${SITE.phone.display}</a>${waLink('WhatsApp')}</p>`
     + `<p class="cta-band__hours">${SITE.hours.text} · Beratung für Gewerbekunden</p></div></div></section>`;
 }
 
 export function mobileContactBar() {
-  return `<nav class="mobile-contact" aria-label="Schneller Kontakt" data-track-pos="mobile-bar"><a href="${SITE.phone.href}">${icon('phone')}<span>Anrufen</span></a><a class="mobile-contact__wa" href="${SITE.whatsapp}" target="_blank" rel="noopener" aria-label="Per WhatsApp schreiben">${icon('whatsapp', 'icon--fill')}</a><a href="${CTA.secondary.href}">${icon('arrow-right')}<span>Projekt anfragen</span></a></nav>`;
+  // Anrufen · (WhatsApp) · Angebot · Konfigurator. Auf body.page-calc per CSS ausgeblendet (dort führt die Preisleiste).
+  return `<nav class="mobile-contact" aria-label="Schneller Kontakt" data-track-pos="mobile-bar"><a href="${SITE.phone.href}" aria-label="Anrufen: ${SITE.phone.display}">${icon('phone')}<span>Anrufen</span></a>${waLink('', { cls: 'mobile-contact__wa', aria: 'Per WhatsApp schreiben' })}<a href="${CTA.secondary.href}">${icon('file-text')}<span>Angebot</span></a><a class="mobile-contact__main" href="${CTA.primary.href}">${icon('ruler-dimension-line')}<span>Konfigurieren</span></a></nav>`;
 }
 
 export function mapBlock(title = 'Standort der Europaneel GmbH in Bottrop') {
@@ -141,40 +148,146 @@ export function articleBody(html, o = {}) {
   return `<section class="sec--sm"><div class="container article">
 <div class="prose" data-article>${html}</div>
 <aside class="toc" aria-label="Inhaltsverzeichnis"><b>Inhalt</b><ol>${toc.map(([id, t]) => `<li><a href="#${id}">${t}</a></li>`).join('')}</ol>
-${o.asideCta === false ? '' : `<a class="mega__tool toc__tool" href="${CTA.primary.href}"><span><span class="eyebrow">Online-Tool</span><b>Richtpreis berechnen</b><small>Kühlzelle konfigurieren – ohne Registrierung.</small></span><span class="link-arrow">${CTA.primary.label}${icon('arrow-right')}</span></a>`}</aside>
+${o.asideCta === false ? '' : `<a class="mega__tool toc__tool" href="${CTA.primary.href}"><span><span class="eyebrow">Online-Tool</span><b>${CTA.primary.tool}</b><small>Maße wählen, Netto-Richtpreis sofort sehen. Ohne Registrierung.</small></span><span class="link-arrow">${CTA.primary.label}${icon('arrow-right')}</span></a>`}</aside>
 </div></section>`;
 }
 
 export const napHtml = () => `<address class="nap">${SITE.legalName}<br>${SITE.address.street}<br>${SITE.address.zip} ${SITE.address.city}, ${SITE.address.countryName}</address>`;
 
+/* ------------------------------------------------- Bausteine Designsystem 3.0 */
+
+/* Foto-Kachel: großes echtes Foto, Text auf dunklem Verlauf am Fuß.
+   photoCard({ href, photo, title, tag?, text?, more?, frost?, pos?, sizes?, alt?, d? })
+   frost: true = Frost-Blau als Akzent (nur Tiefkühl-Bezug) · d = Staffelung des Einblendens (1–4) */
+export function photoCard(o) {
+  return `<a class="pcard${o.frost ? ' pcard--frost' : ''}" href="${o.href}" data-reveal${o.d ? ` data-reveal-d="${o.d}"` : ''}><div class="pcard__img">${pic(o.photo, { sizes: o.sizes || '(min-width: 1024px) 33vw, 100vw', pos: o.pos, alt: o.alt })}</div>`
+    + `<div class="pcard__body">${o.tag ? `<p class="pcard__tag">${o.tag}</p>` : ''}<h3>${o.title}</h3>${o.text ? `<p>${o.text}</p>` : ''}<span class="pcard__more">${o.more || `${o.title} ansehen`}${icon('arrow-right')}</span></div></a>`;
+}
+
+/* Bild-Text-Zeile für Produkt- und Leistungsabschnitte (Foto links oder rechts).
+   feature({ photo, title, html, eyebrow?, id?, tag?='h3', flip?, cap?, n?, ratio?='43', pos?, sizes?, alt? })
+   html = fertiger Inhalt unter der Überschrift (Absätze, chips(), checks(), Links) */
+export function feature(o) {
+  const t = o.tag || 'h3';
+  return `<div class="feature${o.flip ? ' feature--flip' : ''}"><div class="feature__text" data-reveal>${o.eyebrow ? `<p class="eyebrow">${o.eyebrow}</p>` : ''}<${t}${o.id ? ` id="${o.id}"` : ''}>${o.title}</${t}>${o.html}</div>`
+    + fig(o.photo, { n: o.n, cap: o.cap, ratio: o.ratio || '43', pos: o.pos, alt: o.alt, reveal: true, zoom: true, sizes: o.sizes || '(min-width: 1024px) 620px, 100vw' }) + `</div>`;
+}
+
+/* Kleine Karte mit Foto oben (Komponenten, Leistungen). mediaCard({ href, photo, title, text, more?, pos?, d? }) */
+export function mediaCard(o) {
+  return `<a class="mcard" href="${o.href}" data-reveal${o.d ? ` data-reveal-d="${o.d}"` : ''}><div class="mcard__img">${pic(o.photo, { sizes: o.sizes || '(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw', pos: o.pos, alt: o.alt })}</div><div class="mcard__body"><h3>${o.title}</h3><p>${o.text}</p><span class="link-arrow">${o.more || 'Mehr erfahren'}${icon('arrow-right')}</span></div></a>`;
+}
+
+/* Maß-Chips, z. B. Paneelstärken. chipRow(['40 mm', …], 'Beschriftung für Screenreader') */
+export const chipRow = (items, label) => `<ul class="chip-row"${label ? ` aria-label="${esc(label)}"` : ''}>${items.map((t) => `<li class="tnum">${t}</li>`).join('')}</ul>`;
+
+/* Kennzahlen-Leiste: zeigt ausschließlich bestätigte Werte aus SITE.facts (confirmed: true).
+   factBar({ dark? }) · Zählanimation nur für „1.000+“ (data-count), alles andere steht sofort */
+export function factBar(o = {}) {
+  const F = SITE.facts, ok = (k) => F[k] && F[k].confirmed;
+  const rows = [
+    ok('years') && ['Erfahrung', `Kühlraumbau <b>${F.years.value}</b>`],
+    ok('installed') && ['Montiert', `<b data-count="1000" data-suffix="+">${F.installed.value}</b> Kühlzellen`],
+    ok('delivery') && ['Lieferung &amp; Montage', `in der Regel <b>1–2</b> Wochen`],
+    ok('area') && ['Einsatzgebiet', `<b>${F.area.value}</b>`],
+  ].filter(Boolean);
+  return `<dl class="proof${o.dark === false ? ' proof--light' : ''}" aria-label="Eckdaten">${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
+}
+
+/* Konfigurator-Vorschau: zwei Regler (Länge, Breite) und Kühlen/Tiefkühlen verändern eine isometrische
+   SVG-Zelle mit Maßlinien; der Button führt mit den gewählten Maßen per Deep-Link in den Konfigurator.
+   Ohne JavaScript: statische Grafik und Link. Kein Preis, keine Berechnung außer Grundfläche (L × B).
+   konfigPreview({ L?=3, B?=2.5, typ?='normal'|'tief' }) · je Seite höchstens einmal verwenden */
+const kpGeom = function (L, B) {
+  var H = 2.3, c = 0.866, s = Math.min(70, 440 / ((L + B) * c), 262 / ((L + B) * 0.5 + H));
+  var ox = 280 - (L - B) * c * s / 2, oy = 172 + H * s / 2 - (L + B) * s / 4;
+  var P = function (p) { return (ox + (p[0] - p[1]) * c * s).toFixed(1) + ',' + (oy + (p[0] + p[1]) * 0.5 * s - (p[2] || 0) * s).toFixed(1); };
+  var poly = function (a) { return a.map(P).join(' '); };
+  var seg = function (a, b) { return 'M' + P(a) + 'L' + P(b); };
+  var i, g = '', o = 0.5, x = Math.min(Math.max(0.4, L / 2 - 0.45), L - 1.3), X = Math.ceil(L) + 1, Y = Math.ceil(B) + 1;
+  for (i = -1; i <= X; i++) g += seg([i, -1], [i, Y]);
+  for (i = -1; i <= Y; i++) g += seg([-1, i], [X, i]);
+  return {
+    grid: { d: g },
+    sh: { points: poly([[0.25, B], [L + 0.25, B + 0.5], [L + 0.5, B + 0.25], [L, 0.25]]) },
+    l: { points: poly([[0, B], [L, B], [L, B, H], [0, B, H]]) },
+    r: { points: poly([[L, 0], [L, B], [L, B, H], [L, 0, H]]) },
+    t: { points: poly([[0, 0, H], [L, 0, H], [L, B, H], [0, B, H]]) },
+    fl: { d: seg([0, B, 0.12], [L, B, 0.12]) + seg([L, B, 0.12], [L, 0, 0.12]) },
+    door: { points: poly([[x, B], [x + 0.9, B], [x + 0.9, B, 1.95], [x, B, 1.95]]) },
+    dh: { d: seg([x + 0.76, B, 0.95], [x + 0.76, B, 1.2]) },
+    dim: { d: seg([0, B + o], [L, B + o]) + seg([0, B + 0.12], [0, B + o + 0.18]) + seg([L, B + 0.12], [L, B + o + 0.18]) + seg([L + o, 0], [L + o, B]) + seg([L + 0.12, 0], [L + o + 0.18, 0]) + seg([L + 0.12, B], [L + o + 0.18, B]) },
+    tl: { transform: 'translate(' + P([L / 2, B + o + 0.42]) + ') rotate(30)' },
+    tb: { transform: 'translate(' + P([L + o + 0.42, B / 2]) + ') rotate(-30)' }
+  };
+};
+const kpClient = function (G) {
+  var r = document.currentScript.parentNode, q = function (s) { return r.querySelector(s); };
+  var f = function (n) { return n.toFixed(1).replace('.', ','); };
+  var upd = function () {
+    var L = +q('[name=kpL]').value, B = +q('[name=kpB]').value, tk = q('[name=kpT]:checked').value === 'tief', g = G(L, B), k, a, e;
+    for (k in g) { e = q('[data-k=' + k + ']'); for (a in g[k]) e.setAttribute(a, g[k][a]); }
+    q('[data-k=tl]').textContent = f(L) + ' m'; q('[data-k=tb]').textContent = f(B) + ' m';
+    q('[data-o=L]').textContent = f(L) + ' m'; q('[data-o=B]').textContent = f(B) + ' m';
+    q('[data-o=A]').textContent = (L * B).toFixed(2).replace('.', ',') + ' m²';
+    r.classList.toggle('kp--tk', tk);
+    q('[data-kp-go]').href = '/kalkulator.html?typ=' + (tk ? 'tief' : 'normal') + '&L=' + L + '&B=' + B;
+  };
+  r.addEventListener('input', upd); upd();
+};
+export function konfigPreview(o = {}) {
+  const L = o.L || 3, B = o.B || 2.5, tk = o.typ === 'tief', g = kpGeom(L, B);
+  const at = (k) => Object.entries(g[k]).map(([a, v]) => `${a}="${v}"`).join(' ');
+  const de = (n) => n.toFixed(1).replace('.', ',');
+  const range = (name, key, label, val, min, max) => `<div class="kp__field"><label for="kp-${key}">${label}<output data-o="${key}" for="kp-${key}" class="tnum">${de(val)} m</output></label><input class="kp__range" id="kp-${key}" name="${name}" type="range" min="${min}" max="${max}" step="0.1" value="${val}"></div>`;
+  return `<div class="kp${tk ? ' kp--tk' : ''}" data-track-pos="konfig-vorschau">
+<figure class="kp__stage"><svg class="kp__svg" viewBox="0 0 560 380" role="img" aria-label="Schematische Darstellung einer Kühlzelle mit Maßlinien für Länge und Breite"><path class="kp-grid" data-k="grid" ${at('grid')}/><polygon class="kp-sh" data-k="sh" ${at('sh')}/><polygon class="kp-f kp-f--l" data-k="l" ${at('l')}/><polygon class="kp-f kp-f--r" data-k="r" ${at('r')}/><polygon class="kp-f kp-f--t" data-k="t" ${at('t')}/><path class="kp-fl" data-k="fl" ${at('fl')}/><polygon class="kp-door" data-k="door" ${at('door')}/><path class="kp-dh" data-k="dh" ${at('dh')}/><path class="kp-dim" data-k="dim" ${at('dim')}/><text class="kp-txt" data-k="tl" ${at('tl')}>${de(L)} m</text><text class="kp-txt" data-k="tb" ${at('tb')}>${de(B)} m</text></svg>
+<figcaption><span>Schematische Darstellung, Raster 1 m</span><span class="kp__tkn">Tiefkühlzelle: mit isoliertem Boden</span></figcaption></figure>
+<div class="kp__panel"><fieldset class="kp__seg"><legend class="sr-only">Kühlart</legend><label><input type="radio" name="kpT" value="normal"${tk ? '' : ' checked'}><span>${icon('snowflake')}Kühlen</span></label><label><input type="radio" name="kpT" value="tief"${tk ? ' checked' : ''}><span>${icon('thermometer-snowflake')}Tiefkühlen</span></label></fieldset>
+<div class="kp__ctl">${range('kpL', 'L', 'Länge außen', L, 1.5, 8)}${range('kpB', 'B', 'Breite außen', B, 1.5, 6)}</div>
+<p class="kp__sum" aria-live="polite">Grundfläche außen <b class="tnum" data-o="A">${(L * B).toFixed(2).replace('.', ',')} m²</b></p>
+<a class="btn btn--primary btn--block" data-kp-go href="/kalkulator.html?typ=${tk ? 'tief' : 'normal'}&amp;L=${L}&amp;B=${B}">Mit diesen Maßen konfigurieren${icon('arrow-right', 'icon--arrow')}</a>
+<p class="kp__hint">Höhe, Boden, Tür und Ausstattung wählen Sie im Konfigurator. Dort sehen Sie sofort den Netto-Richtpreis.</p></div>
+<script>(${kpClient.toString()})(${kpGeom.toString()});</script></div>`;
+}
+
 /* ---------------------------------------------------------------- Layout */
 function navLinkCurrent(href, page) { return page.path === href || (href !== '/' && page.path.startsWith(href) && href.endsWith('/')); }
+
+const thumb = (slug, px = 104) => { const m = IMAGES.photos[slug]; const w = m.widths[0]; return `<picture><source type="image/avif" srcset="/assets/img/${slug}-${w}.avif"><img src="/assets/img/${slug}-${w}.webp" width="${m.width}" height="${m.height}" alt="" loading="lazy" decoding="async" sizes="${px}px"></picture>`; };
+const logoImg = (variant, cls = '') => `<img${cls ? ` class="${cls}"` : ''} src="/assets/img/europaneel-logo${variant}-360.webp" srcset="/assets/img/europaneel-logo${variant}-360.webp 360w, /assets/img/europaneel-logo${variant}.webp 720w" sizes="180px" width="720" height="${Math.round(720 * IMAGES.logo.height / IMAGES.logo.width)}" alt="${cls === 'logo-alt' ? '' : 'Europaneel GmbH – Isoliertüren &amp; Kühlraumbau'}">`;
 
 function renderHeader(page) {
   const sol = NAV.solutions, ind = NAV.industries;
   const solCurrent = sol.cols.some((c) => c.links.some((l) => navLinkCurrent(l.href, page) && !['/referenzen/', '/ratgeber/'].includes(l.href)));
   const indCurrent = page.path.startsWith('/branchen/');
-  const megaCols = sol.cols.map((c) => `<div class="mega__col"><p class="mega__title">${c.title}</p>${c.links.map((l) => `<a class="mega__link" href="${l.href}"${page.path === l.href ? ' aria-current="page"' : ''}>${icon(l.icon)}<span><b>${l.label}</b><small>${l.desc}</small></span></a>`).join('')}</div>`).join('');
-  const tool = `<a class="mega__tool" href="${CTA.primary.href}"><span><span class="eyebrow">Online-Tool</span><b>Kühlzellen-Kalkulator</b><small>Maße, Boden und Tür wählen – Netto-Richtpreis sofort, ohne Registrierung.</small></span><span class="link-arrow">${CTA.primary.label}${icon('arrow-right')}</span></a>`;
-  const drop = ind.links.map((l) => `<a class="mega__link" href="${l.href}"${page.path === l.href ? ' aria-current="page"' : ''}>${icon(l.icon)}<span><b>${l.label}</b><small>${l.desc}</small></span></a>`).join('');
+  const cur = (l) => (page.path === l.href ? ' aria-current="page"' : '');
+  // Mega-Menü: Gruppen mit Foto (img) als Bildkarten, Gruppen ohne Foto als Linkzeile im Fuß
+  const photoCols = sol.cols.filter((c) => c.links.every((l) => l.img)), textCols = sol.cols.filter((c) => !c.links.every((l) => l.img));
+  const megaGroups = photoCols.map((c) => `<div class="mega__grp"><p class="mega__title">${c.title}</p><div class="mega__cards">${c.links.map((l) => `<a class="mega__card" href="${l.href}"${cur(l)}><span class="mega__img">${thumb(l.img)}</span><span><b>${l.label}</b><small>${l.desc}</small></span></a>`).join('')}</div></div>`).join('');
+  const tool = `<a class="mega__tool" href="${CTA.primary.href}"><span><span class="eyebrow">Online planen</span><b>${CTA.primary.tool}</b><small>Maße, Boden und Tür wählen. Netto-Richtpreis sofort, ohne Registrierung.</small></span><span class="link-arrow">${CTA.primary.label}${icon('arrow-right')}</span></a>`;
+  const megaFoot = `<div class="mega__foot">${textCols.map((c) => `<p class="mega__title">${c.title}</p>${c.links.map((l) => `<a href="${l.href}"${cur(l)}>${icon(l.icon)}${l.label}</a>`).join('')}`).join('')}<a class="mega__tel" href="${SITE.phone.href}">${icon('phone')}${SITE.phone.display}</a></div>`;
+  const drop = ind.links.map((l) => `<a class="mega__link" href="${l.href}"${cur(l)}>${icon(l.icon)}<span><b>${l.label}</b><small>${l.desc}</small></span></a>`).join('');
   const links = NAV.links.map((l) => `<li><a class="nav__link" href="${l.href}"${navLinkCurrent(l.href, page) ? ' aria-current="page"' : ''}>${l.label}</a></li>`).join('');
-  // Startseite: Kopf liegt auf dunklem Foto bzw. ist dunkel hinterlegt → helle Logo-Variante (Kontrast)
-  const lv = (page.bodyClass || '').includes('home-cinema') ? '-light' : '';
+  // Startseite: Kopf liegt zunächst transparent auf dem Hero-Foto (helles Logo), nach dem Scrollen weiß (dunkles Logo)
+  const over = (page.bodyClass || '').split(' ').includes('home');
+  const mSub = (l) => `<li><a href="${l.href}"${cur(l)}>${l.img ? `<span class="mnav__img">${thumb(l.img, 56)}</span>` : `<span class="mnav__ic">${icon(l.icon)}</span>`}<span><b>${l.label}</b><small>${l.desc}</small></span></a></li>`;
   return `<a class="skip" href="#main">Zum Inhalt springen</a>
-<header class="hdr" data-track-pos="header"><div class="container hdr__in">
-<a class="hdr__logo" href="/" aria-label="Europaneel GmbH – zur Startseite"><img src="/assets/img/europaneel-logo${lv}-360.webp" srcset="/assets/img/europaneel-logo${lv}-360.webp 360w, /assets/img/europaneel-logo${lv}.webp 720w" sizes="180px" width="720" height="${Math.round(720 * IMAGES.logo.height / IMAGES.logo.width)}" alt="Europaneel GmbH – Isoliertüren &amp; Kühlraumbau"></a>
+<header class="hdr${over ? ' hdr--over' : ''}" data-track-pos="header"><div class="container hdr__in">
+<a class="hdr__logo" href="/" aria-label="Europaneel GmbH – zur Startseite">${logoImg('')}${over ? logoImg('-light', 'logo-alt') : ''}</a>
 <nav class="nav" aria-label="Hauptnavigation"><ul class="nav__list">
-<li class="nav__item${solCurrent ? ' is-current' : ''}" data-menu><button class="nav__btn" type="button" aria-expanded="false" aria-controls="m-sol">${sol.label}${icon('chevron-down')}</button><div class="mega" id="m-sol">${megaCols}${tool}</div></li>
+<li class="nav__item nav__item--mega${solCurrent ? ' is-current' : ''}" data-menu><button class="nav__btn" type="button" aria-expanded="false" aria-controls="m-sol">${sol.label}${icon('chevron-down')}</button><div class="mega" id="m-sol"><div class="container mega__in"><div class="mega__main">${megaGroups}</div>${tool}${megaFoot}</div></div></li>
 <li class="nav__item${indCurrent ? ' is-current' : ''}" data-menu><button class="nav__btn" type="button" aria-expanded="false" aria-controls="m-ind">${ind.label}${icon('chevron-down')}</button><div class="drop" id="m-ind">${drop}</div></li>
 ${links}</ul></nav>
-<div class="hdr__actions"><a class="hdr__phone" href="${SITE.phone.href}">${icon('phone')}${SITE.phone.display}</a><a class="hdr__call" href="${SITE.phone.href}" aria-label="Anrufen: ${SITE.phone.display}">${icon('phone')}</a>${btn(CTA.primary.label, CTA.primary.href, { size: 'sm', icon: false })}<button class="hdr__burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Menü öffnen"><span></span></button></div>
+<div class="hdr__actions"><a class="hdr__phone" href="${SITE.phone.href}" aria-label="Anrufen: ${SITE.phone.display}">${icon('phone')}<span>${SITE.phone.display}</span></a>${btn(CTA.primary.label, CTA.primary.href, { size: 'sm', icon: false, attrs: 'data-hdr-cta' })}<button class="hdr__burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Menü öffnen"><span></span></button></div>
 </div></header>
-<div class="mnav" id="mnav" hidden data-track-pos="mobile-nav"><div class="mnav__body">
-<details class="mnav__group"${solCurrent ? ' open' : ''}><summary>${sol.label}${icon('chevron-down')}</summary><ul class="mnav__sub">${sol.cols.flatMap((c) => c.links).map((l) => `<li><a href="${l.href}">${icon(l.icon)}${l.label}</a></li>`).join('')}</ul></details>
-<details class="mnav__group"${indCurrent ? ' open' : ''}><summary>${ind.label}${icon('chevron-down')}</summary><ul class="mnav__sub">${ind.links.map((l) => `<li><a href="${l.href}">${icon(l.icon)}${l.label}</a></li>`).join('')}</ul></details>
-${NAV.links.map((l) => `<a class="mnav__link" href="${l.href}">${l.label}${icon('chevron-right')}</a>`).join('')}
-<a class="mnav__link" href="${CTA.primary.href}">Kühlzellen-Kalkulator${icon('chevron-right')}</a>
-</div><div class="mnav__foot"><a class="btn btn--outline" href="${SITE.phone.href}">${icon('phone')}Anrufen</a>${btn('Konfigurieren', CTA.primary.href, { icon: false })}</div></div>`;
+<nav class="mnav" id="mnav" aria-label="Menü" hidden data-track-pos="mobile-nav"><div class="mnav__body">
+<a class="mnav__tool" href="${CTA.primary.href}">${icon('ruler-dimension-line')}<span><b>${CTA.primary.tool}</b><small>Netto-Richtpreis sofort, ohne Registrierung</small></span>${icon('arrow-right')}</a>
+<details class="mnav__group"${solCurrent || page.path === '/' ? ' open' : ''}><summary>${sol.label}${icon('chevron-down')}</summary><ul class="mnav__sub">${sol.cols.flatMap((c) => c.links).filter((l) => !NAV.links.some((n) => n.href === l.href)).map(mSub).join('')}</ul></details>
+<details class="mnav__group"${indCurrent ? ' open' : ''}><summary>${ind.label}${icon('chevron-down')}</summary><ul class="mnav__sub">${ind.links.map(mSub).join('')}</ul></details>
+${NAV.links.map((l) => `<a class="mnav__link" href="${l.href}"${navLinkCurrent(l.href, page) ? ' aria-current="page"' : ''}>${l.label}${icon('chevron-right')}</a>`).join('')}
+<p class="mnav__meta">${SITE.hours.text}<br>${SITE.address.street}, ${SITE.address.zip} ${SITE.address.city}</p>
+</div><div class="mnav__foot"><a class="btn btn--outline" href="${SITE.phone.href}">${icon('phone')}Anrufen</a>${btn(CTA.secondary.label, CTA.secondary.href, { icon: false })}</div></nav>`;
 }
 
 function renderCrumbs(page) {
@@ -185,13 +298,16 @@ function renderCrumbs(page) {
 
 function renderFooter() {
   const year = new Date().getFullYear();
-  return `<footer class="ftr" data-track-pos="footer"><div class="container ftr__grid">
+  return `<footer class="ftr" data-track-pos="footer"><div class="container">
+<div class="ftr__top"><div><p class="ftr__kicker">Beratung für Gewerbekunden</p><a class="ftr__tel" href="${SITE.phone.href}">${SITE.phone.display}</a><p class="ftr__hours">${SITE.hours.text} · <a href="mailto:${SITE.email}">${SITE.email}</a></p></div>
+<div class="btn-row">${btn(CTA.primary.label, CTA.primary.href)}${btn(CTA.secondary.label, CTA.secondary.href, { variant: 'ghost-light', icon: false })}</div></div>
+<div class="ftr__grid">
 <div class="ftr__brand"><a class="ftr__logo" href="/" aria-label="Europaneel GmbH – zur Startseite"><img src="/assets/img/europaneel-logo-light-360.webp" srcset="/assets/img/europaneel-logo-light-360.webp 360w, /assets/img/europaneel-logo-light.webp 720w" sizes="190px" width="720" height="${Math.round(720 * IMAGES.logo.height / IMAGES.logo.width)}" alt="Europaneel GmbH" loading="lazy"></a>
-<p class="ftr__claim">Kühlzellen, Tiefkühlzellen und Kühlhäuser – geplant, geliefert und montiert. Mit Lager und Abholung in Bottrop.</p>
-<p class="ftr__seat">${icon('map-pin')}Firmensitz Bottrop · Ruhrgebiet, Nordrhein-Westfalen · Montage deutschlandweit</p>
-<address>${SITE.legalName}<br>${SITE.address.street}<br>${SITE.address.zip} ${SITE.address.city}<br><a href="${SITE.phone.href}">${SITE.phone.display}</a><br><a href="mailto:${SITE.email}">${SITE.email}</a><br>${SITE.hours.text}</address></div>
+<p class="ftr__claim">Kühlzellen, Tiefkühlzellen und Kühlhäuser: geplant, geliefert und montiert. Mit Lager und Abholung in Bottrop.</p>
+<address>${SITE.legalName}<br>${SITE.address.street}<br>${SITE.address.zip} ${SITE.address.city}</address>
+<p class="ftr__seat">${icon('map-pin')}Firmensitz Bottrop · Ruhrgebiet, Nordrhein-Westfalen · Montage deutschlandweit</p></div>
 ${FOOTER.cols.map((c) => `<div><p class="ftr__title">${c.title}</p><ul>${c.links.map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join('')}</ul></div>`).join('')}
-</div><div class="container ftr__bottom"><span>© ${year} ${SITE.legalName} · Alle Rechte vorbehalten. Texte, Fotos und Kalkulator sind urheberrechtlich geschützt. Nutzungsvorbehalt nach § 44b UrhG: keine Verwendung für Text- und Data-Mining oder KI-Training.</span><button class="ftr__btn" type="button" data-consent-open>Cookie-Einstellungen</button></div></footer>`;
+</div><div class="ftr__bottom"><span>© ${year} ${SITE.legalName} · Alle Rechte vorbehalten. Texte, Fotos und Kalkulator sind urheberrechtlich geschützt. Nutzungsvorbehalt nach § 44b UrhG: keine Verwendung für Text- und Data-Mining oder KI-Training.</span><button class="ftr__btn" type="button" data-consent-open>Cookie-Einstellungen</button></div></div></footer>`;
 }
 
 function renderConsent() {
@@ -287,7 +403,7 @@ ${indexable ? `<link rel="canonical" href="${canonical}">` : ''}
 ${ctx.preloads.join('\n')}
 ${css.map((h) => `<link rel="stylesheet" href="${h}">`).join('\n')}
 <script>document.documentElement.className+=' js';${altFormRedirect(page)}</script>${cfg}
-${js.map((s) => `<script src="${s}" defer></script>`).join('\n')}
+${js.map((s) => `<script src="${s}" defer></script>`).join('\n')}${(page.modules || []).map((m) => `\n<script type="module" src="/assets/js/${m}?v=${V['assets/js/' + m]}"></script>`).join('')}
 <script type="application/ld+json">${schemaGraph(page, ctx)}</script>
 </head>
 <body${page.bodyClass ? ` class="${page.bodyClass}"` : ''}>
@@ -300,7 +416,7 @@ ${main}
 ${renderFooter()}
 ${renderConsent()}
 ${mobileContactBar()}
-${page.noWa ? '' : `<a class="wa-float" href="${SITE.whatsapp}" target="_blank" rel="noopener" aria-label="Per WhatsApp schreiben" data-track-pos="float">${icon('whatsapp', 'icon--fill')}</a>`}
+${page.noWa || !WA ? '' : `<a class="wa-float" href="${SITE.whatsapp}" target="_blank" rel="noopener" aria-label="Per WhatsApp schreiben" data-track-pos="float">${icon('whatsapp', 'icon--fill')}</a>`}
 </body>
 </html>
 `;

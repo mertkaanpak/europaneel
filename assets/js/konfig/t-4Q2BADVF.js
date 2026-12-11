@@ -1,0 +1,2 @@
+/* (c) Europaneel GmbH, Bottrop – Kühlzellen-Konfigurator. Urheberrechtlich geschützt. Enthält ggf. three.js (MIT, © three.js authors) und jsPDF (MIT, © James Hall, yWorks GmbH u. a.), Lizenztexte: /assets/js/konfig/LIZENZEN.txt */
+var d=Object.defineProperty;var e=(b,a,c)=>a in b?d(b,a,{enumerable:!0,configurable:!0,writable:!0,value:c}):b[a]=c;var f=(b,a,c)=>e(b,typeof a!="symbol"?a+"":a,c);export{f as a};

@@ -76,7 +76,7 @@ export default {
     ${secHead({ eyebrow: 'Aus der Praxis', id: 'praxis-t', title: 'Montage in der Halle', text: 'Mehrzellige Anlagen bauen wir abschnittsweise auf – hier mit Hubarbeitsbühne und geöffneten Schiebetüren.' })}
     <div class="grid g-2">
       ${fig('kuehlanlage-mehrzellig-montage', { n: 2, cap: 'Mehrzellige Kühlanlage in der Montagephase', reveal: true, sizes: '(min-width: 1024px) 600px, 100vw' })}
-      ${fig('kuehlanlage-monoblock-aggregate', { n: 3, cap: 'Fertige Anlage mit Aggregaten und Auffahrrampen', reveal: true, sizes: '(min-width: 1024px) 600px, 100vw' })}
+      ${fig('kuehlanlage-monoblock-aggregate', { n: 3, cap: 'Fertige Anlage mit Aggregaten und Schiebetüren', reveal: true, sizes: '(min-width: 1024px) 600px, 100vw' })}
     </div>
   </div>
 </section>

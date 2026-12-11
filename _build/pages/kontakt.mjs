@@ -70,7 +70,7 @@ export default {
       <div class="contact-strip contact-strip--stack" data-track-pos="kontakt-aside">
         <a class="contact-strip__i" href="${SITE.phone.href}">${icon('phone')}<span><small>Telefon</small><b>${SITE.phone.display}</b></span></a>
         <a class="contact-strip__i" href="${SITE.mobile.href}">${icon('phone')}<span><small>Mobil</small><b>${SITE.mobile.display}</b></span></a>
-        <a class="contact-strip__i" href="${SITE.whatsapp}" target="_blank" rel="noopener">${icon('message-circle')}<span><small>WhatsApp</small><b>Nachricht schreiben</b></span></a>
+        ${SITE.whatsappAktiv ? `<a class="contact-strip__i" href="${SITE.whatsapp}" target="_blank" rel="noopener">${icon('message-circle')}<span><small>WhatsApp</small><b>Nachricht schreiben</b></span></a>` : ''}
         <a class="contact-strip__i" href="mailto:${SITE.email}">${icon('mail')}<span><small>E-Mail</small><b>${SITE.email}</b></span></a>
         <div>${icon('clock')}<span><small>Erreichbarkeit</small><b>${SITE.hours.text}<br>${SITE.hours.sat}</b></span></div>
         <div>${icon('map-pin')}<span><small>Adresse</small><b>${SITE.legalName}<br>${SITE.address.street}<br>${SITE.address.zip} ${SITE.address.city}</b></span></div>

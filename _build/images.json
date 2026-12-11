@@ -52,7 +52,7 @@
         1200,
         1600
       ],
-      "alt": "Kühlanlage mit an der Wand montierten Kälteaggregaten, Schiebetüren und Auffahrrampen"
+      "alt": "Kühlanlage mit an der Wand montierten Kälteaggregaten und Schiebetüren"
     },
     "kuehlanlage-aggregat-schiebetueren": {
       "width": 1600,
@@ -65,7 +65,7 @@
       ],
       "alt": "Front einer Kühlanlage mit Kälteaggregat und zwei Schiebetüren"
     },
-    "kuehlzelle-drehtuer-auffahrrampe": {
+    "kuehlzelle-drehtuer-kompakt": {
       "width": 1200,
       "height": 1600,
       "widths": [
@@ -73,7 +73,7 @@
         800,
         1200
       ],
-      "alt": "Kompakte weiße Kühlzelle mit Drehtür und Auffahrrampe aus Riffelblech"
+      "alt": "Kompakte weiße Kühlzelle mit Drehtür"
     },
     "kuehlzelle-anthrazit-fliesenboden": {
       "width": 1600,

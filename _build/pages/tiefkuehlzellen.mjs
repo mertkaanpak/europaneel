@@ -14,7 +14,7 @@ export default {
       title: 'Tiefkühlzellen nach Maß',
       lead: 'Tiefgefrorene Lebensmittel müssen ständig bei −18 °C oder kälter gehalten werden. Dafür braucht eine Zelle mehr als dickere Wände: einen gedämmten Boden, eine Tür, die nicht festfriert, und Kältetechnik mit ausreichender Reserve. Wir planen das als System.',
       photo: 'kuehlzelle-monoblock-werkstatt', cap: 'Anthrazitfarbene Zelle mit Kälteaggregat neben der Tür', pos: 'center 55%',
-      ctas: { primaryHref: '/kalkulator.html#tiefkuehlung', secondaryHref: '/kontakt.html?projekt=tiefkuehlzelle#anfrage' },
+      ctas: { primaryHref: '/kalkulator.html?typ=tief', secondaryHref: '/kontakt.html?projekt=tiefkuehlzelle#anfrage' },
     })}
 
 <section class="sec--facts" aria-label="Eckdaten"><div class="container">${facts([
@@ -62,7 +62,7 @@ export default {
       </div>
       <div class="mt-m">${note('Hinweis', 'Temperaturüberwachung und Dokumentation liegen in der Verantwortung des Betreibers. Welche Anforderungen für Ihre Zelle konkret gelten, klären wir in der Planung gemeinsam.', 'frost', 'thermometer-snowflake')}</div>
     </div>
-    ${fig('kuehlanlage-monoblock-aggregate', { n: 2, cap: 'Mehrzellige Anlage mit Aggregaten und Auffahrrampen', reveal: true, sizes: '(min-width: 1024px) 700px, 100vw' })}
+    ${fig('kuehlanlage-monoblock-aggregate', { n: 2, cap: 'Mehrzellige Anlage mit Aggregaten und Schiebetüren', reveal: true, sizes: '(min-width: 1024px) 700px, 100vw' })}
   </div>
 </section>
 
@@ -116,6 +116,6 @@ export default {
   { href: '/ratgeber/kuehlzelle-kosten/', tag: 'Ratgeber', title: 'Was kostet eine Kühlzelle?', text: 'Warum Tiefkühlung mehr Aufwand bedeutet.' },
 ])}</div></section>
 
-${ctaBand({ title: 'Ihre Tiefkühlzelle – Richtpreis in wenigen Schritten.', primaryHref: '/kalkulator.html#tiefkuehlung', secondaryHref: '/kontakt.html?projekt=tiefkuehlzelle#anfrage' })}`;
+${ctaBand({ title: 'Ihre Tiefkühlzelle – Richtpreis in wenigen Schritten.', primaryHref: '/kalkulator.html?typ=tief', secondaryHref: '/kontakt.html?projekt=tiefkuehlzelle#anfrage' })}`;
   },
 };

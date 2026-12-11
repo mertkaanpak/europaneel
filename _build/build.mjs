@@ -27,7 +27,7 @@ for (const f of ['assets/css/site.css', 'assets/css/calc.css']) {
 
 /* 1) Asset-Versionen (Cache-Busting – GitHub Pages cacht fest 10 Minuten) */
 const V = {};
-for (const a of ['assets/css/site.min.css', 'assets/css/calc.min.css', 'assets/js/main.js', 'assets/js/calc.js', 'assets/js/calc-ui.js']) {
+for (const a of ['assets/css/site.min.css', 'assets/css/calc.min.css', 'assets/js/main.js', 'assets/js/calc.js', 'assets/js/konfig/app.js']) {
   if (fs.existsSync(path.join(ROOT, a))) V[a] = hash(read(a));
 }
 
@@ -122,7 +122,7 @@ write('site.webmanifest', JSON.stringify({
   background_color: '#ffffff', theme_color: '#16191f',
   icons: [{ src: '/assets/img/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/assets/img/icon-512.png', sizes: '512x512', type: 'image/png' }],
 }, null, 2) + '\n');
-write('_config.yml', `# GitHub Pages: Die Seiten sind fertiges HTML (erzeugt mit node _build/build.mjs).\n# Jekyll liefert nur aus. Interne Ordner werden nie veröffentlicht.\ninclude:\n  - .well-known\nexclude:\n  - _build\n  - _intern\n  - docs\n  - "*.md"\n  - package.json\n  - node_modules\n`);
+write('_config.yml', `# GitHub Pages: Die Seiten sind fertiges HTML (erzeugt mit node _build/build.mjs).\n# Jekyll liefert nur aus. Interne Ordner werden nie veröffentlicht.\ninclude:\n  - .well-known\nexclude:\n  - _build\n  - _intern\n  - docs\n  - tests\n  - _work\n  - "*.md"\n  - package.json\n  - package-lock.json\n  - node_modules\n`);
 
 /* 7) Qualitätsprüfung */
 const errors = [], warns = [];

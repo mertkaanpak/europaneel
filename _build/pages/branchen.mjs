@@ -9,7 +9,7 @@ const SECTIONS = [
   { id: 'baeckerei', icon: 'croissant', title: 'Bäckerei & Konditorei', link: '/branchen/baeckerei-konditorei/', text: 'Tiefgekühlte Teiglinge und Halbfabrikate verlangen eine Tiefkühlzelle, Sahne, Cremes und Füllungen eine zuverlässige Pluskühlung. Weil in Backstuben viel gereinigt wird und Mehlstaub anfällt, zählen glatte, abwaschbare Oberflächen und dichte Anschlüsse.' },
   { id: 'handel', icon: 'store', title: 'Lebensmittelhandel & Hofladen', link: '/branchen/lebensmittelhandel-hofladen/', text: 'Hinter der Verkaufsfläche lagern Molkereiprodukte, Fleisch, Obst und Gemüse und Tiefkühlware – jeweils mit eigenen Temperaturanforderungen. Häufige Türöffnungen beim Auffüllen machen Türschließer und Streifenvorhänge zu einem echten Energiethema.' },
   { id: 'produktion', icon: 'factory', title: 'Lebensmittelproduktion', text: 'In der Produktion werden Rohware, Zwischen- und Fertigprodukte oft getrennt gekühlt. Hygienerechtlich müssen Wände und Böden leicht zu reinigen und abriebfest sein; wo nass gereinigt wird, empfehlen Hersteller robuste Oberflächen wie Edelstahl.' },
-  { id: 'logistik', icon: 'forklift', title: 'Logistik & Lager', text: 'Kühllager für Paletten brauchen breite Schiebetüren, Auffahrrampen und Böden, die Hubwagen und Stapler tragen. Bei Tiefkühlbereichen auf der Bodenplatte gehört der Schutz gegen Frost im Untergrund in die Planung.' },
+  { id: 'logistik', icon: 'forklift', title: 'Logistik & Lager', text: 'Kühllager für Paletten brauchen breite Schiebetüren und Böden, die Hubwagen und Stapler tragen. Bei Tiefkühlbereichen auf der Bodenplatte gehört der Schutz gegen Frost im Untergrund in die Planung.' },
   { id: 'pharma', icon: 'pill', title: 'Pharma & Apotheken', text: 'Viele kühlpflichtige Arzneimittel werden zwischen 2 und 8 °C gelagert. Für den pharmazeutischen Großhandel gelten zusätzlich die GDP-Leitlinien mit Anforderungen an Temperaturüberwachung und -nachweis – diese Pflichten liegen beim Betreiber und gehören von Anfang an in die Planung.' },
   { id: 'catering', icon: 'utensils', title: 'Catering & Großküchen', text: 'Großküchen trennen Rohware und zubereitete Speisen, um Kreuzkontaminationen zu vermeiden. Mehrere kleinere Zellen oder eine mehrzellige Anlage mit getrennten Türen sind deshalb oft sinnvoller als ein großer Raum.' },
 ];
@@ -99,7 +99,7 @@ const gastro = {
     ])}
     <p class="mt-m">${linkArrow('Ausführliche Planungs-Checkliste', '/ratgeber/kuehlzelle-planen/')}</p>
   </div>
-  ${fig('kuehlzelle-drehtuer-auffahrrampe', { n: 2, cap: 'Kompakte Zelle mit Drehtür und Auffahrrampe', pos: 'center 40%', reveal: true, sizes: '(min-width: 1024px) 600px, 100vw' })}
+  ${fig('kuehlzelle-drehtuer-kompakt', { n: 2, cap: 'Kompakte Zelle mit Drehtür', pos: 'center 40%', reveal: true, sizes: '(min-width: 1024px) 600px, 100vw' })}
 </div></section>
 
 <section class="sec sec--surface" aria-labelledby="faq-t"><div class="container split">

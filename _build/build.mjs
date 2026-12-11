@@ -41,7 +41,7 @@ for (const f of files) {
 }
 const rendered = [];
 for (const page of pages) {
-  const ctx = { page, preloads: [], faqItems: [], consent: false, crumbsDone: false };
+  const ctx = { page, preloads: [], faqItems: [], consent: false, crumbsDone: false, lightbox: false };
   setCtx(ctx);
   const main = await page.render();
   setCtx(null);

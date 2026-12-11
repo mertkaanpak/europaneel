@@ -10,6 +10,7 @@ const args = process.argv.slice(2);
 const outDir = args.find((a) => !a.startsWith('--') && !a.startsWith('/')) || '_work/shots';
 const full = args.includes('--full');
 const widths = (args.find((a) => a.startsWith('--widths=')) || '--widths=1440,390').split('=')[1].split(',').map(Number);
+const segs = +((args.find((a) => a.startsWith('--segs=')) || '').split('=')[1] || 0); // --segs=3: Abschnitte von je 3 Bildschirmhöhen
 const paths = args.filter((a) => a.startsWith('/'));
 const port = 8400 + Math.floor(Math.random() * 400);
 const srv = await start(port);
@@ -25,8 +26,11 @@ for (const w of widths) {
       scrollTo(0, 0); await new Promise((r) => setTimeout(r, 250));
     });
     const name = (p.replace(/^\/|\/$/g, '').replace(/[\/#?=&.]+/g, '-') || 'start') + `-${w}.png`;
-    await page.screenshot({ path: path.join(outDir, name), fullPage: full });
-    console.log(name);
+    if (full && segs) { // lange Seiten in Abschnitten (Chrome kachelt ab rund 8.000 px fehlerhaft)
+      const h = await page.evaluate(() => document.documentElement.scrollHeight); const step = segs * page.viewportSize().height;
+      await page.addStyleTag({ content: '.hdr{position:absolute!important}.mobile-contact,.wa-float{display:none!important}' });
+      for (let y = 0, i = 1; y < h; y += step, i++) { const n = name.replace('.png', '-' + String(i).padStart(2, '0') + '.png'); await page.screenshot({ path: path.join(outDir, n), fullPage: true, clip: { x: 0, y, width: w, height: Math.min(step, h - y) } }); console.log(n); }
+    } else { await page.screenshot({ path: path.join(outDir, name), fullPage: full }); console.log(name); }
   }
   await ctx.close();
 }

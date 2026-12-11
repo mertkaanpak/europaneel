@@ -313,25 +313,66 @@
   var pre = (w.location.search.match(/[?&]projekt=([a-z]+)/) || [])[1];
   if (pre) { var pin = $('input[data-prefill="' + pre + '"]'); if (pin) pin.checked = true; }
 
-  /* ---------- Lightbox (Referenzen) ---------- */
+  /* ---------- Galerie-Filter (Referenzen): blendet Kacheln nach Merkmal ein und aus ---------- */
+  var flt = $('[data-gfilter]');
+  if (flt) {
+    var tiles = $$('[data-gal] .ztile'), cntEl = $('[data-gcount]'), fbtns = $$('button[data-f]', flt);
+    var applyF = function (f, quiet) {
+      var nShown = 0;
+      tiles.forEach(function (t) {
+        var on = f === 'alle' || (' ' + t.getAttribute('data-tags') + ' ').indexOf(' ' + f + ' ') > -1;
+        if (on && t.hidden && !quiet) { t.classList.remove('rv'); t.classList.remove('is-flt'); void t.offsetWidth; t.classList.add('is-flt'); }
+        t.hidden = !on; if (on) nShown++;
+      });
+      fbtns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-f') === f ? 'true' : 'false'); });
+      if (cntEl) cntEl.textContent = nShown + (nShown === 1 ? ' Foto' : ' Fotos');
+      if (!quiet) { try { history.replaceState(null, '', f === 'alle' ? w.location.pathname : '#filter=' + f); } catch (e) {} track('gallery_filter', { filter: f }); }
+    };
+    flt.addEventListener('click', function (e) { var b = e.target.closest('button[data-f]'); if (b) applyF(b.getAttribute('data-f')); });
+    var f0 = (w.location.hash.match(/^#filter=([a-z]+)$/) || [])[1];
+    if (f0 && fbtns.some(function (b) { return b.getAttribute('data-f') === f0; })) applyF(f0, true);
+  }
+
+  /* ---------- Lightbox: Großansicht für alle [data-lb]-Kacheln (Tastatur, Wischgesten, nur sichtbare Bilder) ---------- */
   var lb = $('#lightbox');
   if (lb) {
-    var items = $$('[data-lb]'), idx = 0;
-    var img = $('img', lb), cap = $('.lightbox__cap', lb), cnt = $('.lightbox__count', lb);
+    var items = [], idx = 0;
+    var img = $('img', lb), cap = $('.lightbox__cap', lb), cnt = $('.lightbox__count', lb), stage = $('.lightbox__stage', lb);
+    var visible = function () { return $$('[data-lb]').filter(function (el) { return !el.closest('[hidden]'); }); };
     var show = function (i) {
       idx = (i + items.length) % items.length;
       var it = items[idx];
+      if (it.getAttribute('data-w')) { img.width = +it.getAttribute('data-w'); img.height = +it.getAttribute('data-h'); }
       img.src = it.getAttribute('data-lb'); img.alt = it.getAttribute('data-alt') || '';
       cap.textContent = it.getAttribute('data-cap') || '';
-      cnt.textContent = (idx + 1) + ' / ' + items.length;
+      cnt.textContent = 'Bild ' + (idx + 1) + ' von ' + items.length;
+      var single = items.length < 2; $('.lb-prev', lb).hidden = single; $('.lb-next', lb).hidden = single;
+      if (!single) { var nx = new Image(); nx.src = items[(idx + 1) % items.length].getAttribute('data-lb'); } // nächstes Bild vorladen
     };
-    items.forEach(function (it, i) { it.addEventListener('click', function () { show(i); lastFocus = it; lb.showModal ? lb.showModal() : lb.setAttribute('open', ''); }); });
+    d.addEventListener('click', function (e) {
+      var it = e.target.closest('[data-lb]'); if (!it) return;
+      items = visible(); lastFocus = it; show(Math.max(0, items.indexOf(it)));
+      if (lb.showModal) lb.showModal(); else lb.setAttribute('open', '');
+      track('gallery_open', {});
+    });
     $('.lb-prev', lb).addEventListener('click', function () { show(idx - 1); });
     $('.lb-next', lb).addEventListener('click', function () { show(idx + 1); });
     $('.lb-close', lb).addEventListener('click', function () { lb.close(); });
+    lb.addEventListener('click', function (e) { if (e.target === lb || e.target === stage || e.target.classList.contains('lightbox__in')) lb.close(); });
     lb.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') show(idx + 1); if (e.key === 'ArrowLeft') show(idx - 1); });
-    lb.addEventListener('close', function () { if (lastFocus) lastFocus.focus(); });
+    lb.addEventListener('close', function () { if (lastFocus && lastFocus.focus) lastFocus.focus(); });
+    var sx = null, sy = 0;
+    stage.addEventListener('pointerdown', function (e) { sx = e.clientX; sy = e.clientY; });
+    stage.addEventListener('pointerup', function (e) {
+      if (sx === null) return;
+      var dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) show(idx + (dx < 0 ? 1 : -1));
+    });
+    stage.addEventListener('pointercancel', function () { sx = null; });
   }
+
+  /* ---------- Technik-Zeichnungen: Pfadlängen für das Einzeichnen setzen ---------- */
+  if (!reduced) $$('.draw .d-line, .draw .d-dim, .draw .d-thin').forEach(function (p) { try { p.style.setProperty('--len', Math.ceil(p.getTotalLength()) + 1); } catch (e) {} });
 
   /* ---------- Ratgeber: Lesefortschritt & aktives Inhaltsverzeichnis ---------- */
   var bar = $('.read-progress'), art = $('.prose[data-article]');

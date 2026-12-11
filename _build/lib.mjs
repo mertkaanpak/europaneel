@@ -251,6 +251,73 @@ export function konfigPreview(o = {}) {
 <script>(${kpClient.toString()})(${kpGeom.toString()});</script></div>`;
 }
 
+/* ------------------------------------------- Bausteine Leistungsseiten (3.1) */
+
+/* Hero der Leistungsseiten: dunkle Fläche, großes echtes Foto rechts (mobil unter dem Text), darunter vier Eckdaten.
+   serviceHero({ eyebrow, title, lead, photo, cap, facts: [[Begriff, Wert], …], pos?, alt?, frost?,
+                 primaryHref?, primaryLabel?, secondaryHref?, secondaryLabel?, lead2nd? })
+   primaryHref: Deep-Link in den Konfigurator (z. B. '/kalkulator.html?typ=tief') · lead2nd: Angebot zuerst (Großprojekte) */
+export function serviceHero(o) {
+  const crumbs = CUR && CUR.page ? renderCrumbs(CUR.page) : '';
+  if (CUR) CUR.crumbsDone = true;
+  const b1 = btn(o.primaryLabel || CTA.primary.label, o.primaryHref || CTA.primary.href, o.lead2nd ? { variant: 'ghost-light', icon: false } : {});
+  const b2 = btn(o.secondaryLabel || CTA.secondary.label, o.secondaryHref || CTA.secondary.href, o.lead2nd ? {} : { variant: 'ghost-light', icon: false });
+  return `<section class="shero${o.frost ? ' shero--frost' : ''}" aria-labelledby="page-t">${crumbs}
+<div class="container shero__in"><div class="shero__text">
+  ${o.eyebrow ? `<p class="eyebrow">${o.eyebrow}</p>` : ''}<h1 id="page-t">${o.title}</h1>${o.lead ? `<p class="shero__lead">${o.lead}</p>` : ''}
+  <div class="btn-row" data-track-pos="hero">${o.lead2nd ? b2 + b1 : b1 + b2}</div>
+  <p class="shero__tel" data-track-pos="hero">Beratung: <a href="${SITE.phone.href}">${icon('phone')}${SITE.phone.display}</a><span>${SITE.hours.text}</span></p>
+</div></div>
+<figure class="shero__media">${pic(o.photo, { eager: true, pos: o.pos, alt: o.alt, sizes: '(min-width: 1024px) 58vw, 100vw' })}${o.cap ? `<figcaption><b>Abb. 01</b>${o.cap}</figcaption>` : ''}</figure>
+${o.facts ? `<div class="shero__facts"><div class="container"><dl class="proof" aria-label="Eckdaten">${o.facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></div></div>` : ''}
+</section>`;
+}
+
+/* Vorteile als Raster mit Icon. benefits([[icon, Titel, Text], …], { cols?: 3|4 }) */
+export const benefits = (items, o = {}) => `<ol class="why${o.cols === 3 ? ' why--3' : ''}">${items.map(([ic, h, p], i) => `<li data-reveal${i % 4 ? ` data-reveal-d="${i % 4}"` : ''}><span class="why__ic">${icon(ic)}</span><h3>${h}</h3><p>${p}</p></li>`).join('')}</ol>`;
+
+/* Konfigurator-Band für die Seitenmitte: dunkle Fläche, Startpunkte als Deep-Links (keine Preise auf der Seite).
+   konfigBand({ title?, text?, presets?: [[Titel, Unterzeile, href], …], href?, label?, facts?: [..], id? }) */
+const KB_PRESETS = [
+  ['Kompakte Kühlzelle', '2,00 × 2,00 × 2,10 m, ohne Boden', '/kalkulator.html?beispiel=klein'],
+  ['Kühlzelle mit Boden', '3,00 × 2,50 × 2,20 m', '/kalkulator.html?beispiel=kueche'],
+  ['Tiefkühlzelle', '3,00 × 2,00 × 2,20 m, Boden inklusive', '/kalkulator.html?beispiel=tk'],
+  ['Kombizelle', 'Kühlen und Tiefkühlen nebeneinander', '/kalkulator.html?beispiel=kombi'],
+];
+export function konfigBand(o = {}) {
+  const id = o.id || 'kband-t';
+  const pre = o.presets || KB_PRESETS;
+  const fx = o.facts || ['Netto-Richtpreis sofort sichtbar', 'Ohne Registrierung', '3D-Ansicht und Grundriss', 'Der Richtpreis ist kein verbindliches Angebot'];
+  return `<section class="sec sec--dark blueprint-dark kband" aria-labelledby="${id}" data-glow data-track-pos="konfig-band"><div class="container kband__in">
+<div data-reveal><p class="eyebrow">${CTA.primary.tool}</p><h2 id="${id}">${o.title || 'Maße eingeben, Richtpreis sofort sehen.'}</h2>
+<p class="kband__text">${o.text || 'Im Konfigurator wählen Sie Kühlart, Maße, Boden, Paneelstärke und Tür. Die Zelle entsteht dabei in 3D und im Grundriss, der Netto-Richtpreis für Paneele und Tür steht sofort daneben. Passt alles, senden Sie die Konfiguration als Anfrage.'}</p>
+<ul class="konfig__facts">${fx.map((t) => `<li>${icon('circle-check')}${t}</li>`).join('')}</ul></div>
+<div class="kband__act" data-reveal data-reveal-d="1"><p class="kband__label">${o.presetLabel || 'Mit einem Beispiel starten'}</p>
+<ul class="kband__presets">${pre.map(([t, s, h]) => `<li><a href="${h}"><span><b>${t}</b><small>${s}</small></span>${icon('arrow-right')}</a></li>`).join('')}</ul>
+${btn(o.label || CTA.primary.label, o.href || CTA.primary.href, { block: true })}</div>
+</div></section>`;
+}
+
+/* Bildkacheln mit Großansicht (Lightbox wird automatisch an die Seite angehängt).
+   zoomTile(slug, { title, text?, n?, tags?, sizes?, pos? }) → <figure>; refTiles([[slug, Titel, Text?], …], { start?: erste Bildnummer }) → Dreier-Raster */
+export function zoomTile(slug, o = {}) {
+  if (CUR) CUR.lightbox = true;
+  const m = IMAGES.photos[slug];
+  const nr = o.n ? `Abb. ${String(o.n).padStart(2, '0')}` : '';
+  return `<figure class="ztile"${o.tags ? ` data-tags="${o.tags.join(' ')}"` : ''}${o.reveal === false ? '' : ' data-reveal'}><button type="button" data-lb="${imgSrc(slug, 1600)}" data-w="${m.width}" data-h="${m.height}" data-alt="${esc(o.alt || m.alt)}" data-cap="${esc((nr ? nr + ' · ' : '') + o.title)}" aria-label="Großansicht: ${esc(o.title)}"${o.natural ? ` style="--ar:${m.width}/${m.height}"` : ''}>${pic(slug, { sizes: o.sizes || '(min-width: 1024px) 400px, (min-width: 600px) 50vw, 100vw', pos: o.pos, alt: o.alt })}<span class="ztile__zoom" aria-hidden="true">${icon('zoom-in')}</span></button>`
+    + `<figcaption>${nr ? `<b>${nr}</b>` : ''}<span><strong>${o.title}</strong>${o.text ? `<br>${o.text}` : ''}</span></figcaption></figure>`;
+}
+export const refTiles = (items, o = {}) => `<div class="ztiles">${items.map(([slug, title, text, extra], i) => zoomTile(slug, { title, text, n: (o.start || 1) + i, ...(extra || {}) })).join('')}</div>`;
+
+function renderLightbox() {
+  return `<dialog class="lightbox" id="lightbox" aria-label="Bildansicht">
+<div class="lightbox__in"><div class="lightbox__top"><span class="lightbox__count tnum" aria-live="polite"></span><button class="lb-btn lb-close" type="button" aria-label="Schließen">${icon('x')}</button></div>
+<div class="lightbox__stage"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width="1600" height="1200" alt=""></div>
+<p class="lightbox__cap"></p>
+<button class="lb-btn lb-nav lb-prev" type="button" aria-label="Vorheriges Bild">${icon('chevron-left')}</button>
+<button class="lb-btn lb-nav lb-next" type="button" aria-label="Nächstes Bild">${icon('chevron-right')}</button></div></dialog>`;
+}
+
 /* ---------------------------------------------------------------- Layout */
 function navLinkCurrent(href, page) { return page.path === href || (href !== '/' && page.path.startsWith(href) && href.endsWith('/')); }
 
@@ -415,6 +482,7 @@ ${main}
 </main>
 ${renderFooter()}
 ${renderConsent()}
+${ctx.lightbox ? renderLightbox() : ''}
 ${mobileContactBar()}
 ${page.noWa || !WA ? '' : `<a class="wa-float" href="${SITE.whatsapp}" target="_blank" rel="noopener" aria-label="Per WhatsApp schreiben" data-track-pos="float">${icon('whatsapp', 'icon--fill')}</a>`}
 </body>

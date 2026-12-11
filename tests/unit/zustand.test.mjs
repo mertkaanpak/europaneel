@@ -141,3 +141,20 @@ test('Grundriss und Isometrie: gültiges SVG für Einzelzelle, Kombi und 4 Zelle
     }
   }
 });
+
+test('Richtpreis gilt für 100 mm: Kennzeichnung je Paneelstärke, Betrag identisch (Vorgabe 11.12.2026 b)', () => {
+  const basis = S.preisPositionen(N({}), K);
+  for (const paneel of ['auto', '80', '100', '120']) {
+    const s = N({ paneel }); const pp = S.preisPositionen(s, K);
+    assert.equal(pp.cent, basis.cent, `Betrag unverändert bei ${paneel}`); assert.equal(pp.gesamtText, basis.gesamtText);
+    const pos = pp.positionen.find((x) => x.id === 'paneel'); const zeile = S.zusammenfassung(s, K).find((z) => z[1] === 'Paneelstärke')[2];
+    assert.match(zeile, /100 mm/);
+    if (paneel === '80' || paneel === '120') {
+      assert.equal(pos.wert, 'Angebot nach Prüfung'); assert.equal(pos.anfrage, true);
+      assert.match(pos.label, new RegExp(`Paneelstärke ${paneel} mm: Der Richtpreis bezieht sich auf 100 mm\. Für ${paneel} mm kann sich der Preis ändern\.`));
+      assert.doesNotMatch(pos.label + pos.wert, /€|Zuschlag|Abschlag/);
+    } else assert.equal(pos, undefined);
+    if (paneel === '100') assert.match(zeile, /Grundlage des Richtpreises/);
+    assert.match(S.anfrageFelder(s, K).Preisuebersicht, /Paneelstärke 100 mm/);
+  }
+});

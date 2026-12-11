@@ -194,7 +194,7 @@ function start() {
       hBox.innerHTML = ho.map((h, i) => `<label class="kseg"><input type="radio" name="hStufe" value="${i}"${i === state.hStufe ? ' checked' : ''}><span class="tnum">${gemischt ? `${f2(h)} / ${f2(hm[i])}` : f2(a.hatBoden ? hm[i] : h)}</span></label>`).join('');
     } else for (const r of $$('input', hBox)) r.checked = +r.value === state.hStufe;
     // Bedingte Bereiche
-    const ist = { tuerArt: art, hatTuer: String(art !== 'keine'), tk: String(c.typ === 'tief'), multi: String(a.multi), art: state.art, mehr: String(state.art === 'mehr'), kaelte: state.kaelte, gemischt: String(gemischt), paneelGewaehlt: String(a.paneelGewaehlt), kannWeg: String(state.art === 'mehr' && state.zellen.length > 2), hatTief: String(a.hatTief), modus: mod };
+    const ist = { tuerArt: art, hatTuer: String(art !== 'keine'), tk: String(c.typ === 'tief'), multi: String(a.multi), art: state.art, mehr: String(state.art === 'mehr'), kaelte: state.kaelte, gemischt: String(gemischt), paneelGewaehlt: String(a.paneelGewaehlt), paneel: state.paneel, kannWeg: String(state.art === 'mehr' && state.zellen.length > 2), hatTief: String(a.hatTief), modus: mod };
     for (const el of $$('[data-wenn]')) { const [k, v] = el.dataset.wenn.split('='); el.hidden = !v.split('|').includes(ist[k]); }
     const txt = {
       aussen: pan ? '' : a.multi ? `${f2(a.gesL)} × ${f2(a.maxB)} × ${f2(a.maxH)} m` : `${f2(c.L)} × ${f2(c.B)} × ${f2(c.H)} m`,
@@ -241,11 +241,11 @@ function start() {
     const pe = $('.kfg__price [data-preis]'); const alt = pe.textContent;
     const preisText = pp.ok ? pp.gesamtText : 'Auf Anfrage';
     $$('[data-preis]').forEach((el) => { el.textContent = preisText; });
-    const note = pan ? 'Preise für Sandwichpaneele nennen wir im Angebot' : pp.gesperrt ? 'Preisberechnung nur auf europaneel.de' : pp.multi ? 'netto, zzgl. MwSt. · ohne Trennwand- und Verbindungsdetails' : `netto, zzgl. MwSt. · Paneelhülle${art === 'dreh' ? ' und Tür' : ''}`;
+    const note = pan ? 'Preise für Sandwichpaneele nennen wir im Angebot' : pp.gesperrt ? 'Preisberechnung nur auf europaneel.de' : pp.multi ? 'netto, zzgl. MwSt. · ohne Trennwand- und Verbindungsdetails · Basis 100 mm' : `netto, zzgl. MwSt. · Paneelhülle${art === 'dreh' ? ' und Tür' : ''} · Basis 100 mm`;
     $$('[data-preis-note]').forEach((el) => { el.textContent = note; });
     $$('[data-preis-label]').forEach((el) => { el.textContent = !pp.ok ? 'Preis' : pp.multi ? 'Richtwert Einzelzellen' : 'Richtpreis'; });
     if (alt !== preisText && alt && alt !== '–') { pe.classList.remove('is-neu'); void pe.offsetWidth; pe.classList.add('is-neu'); ansage(pp.ok ? `${pp.multi ? 'Richtwert der Einzelzellen' : 'Richtpreis'} netto ${preisText}` : 'Preis auf Anfrage'); }
-    const summeLabel = !pp.ok ? 'Gesamt' : pp.multi ? 'Summe der Einzelzellen netto (Richtwert ohne Trennwand- und Verbindungsdetails)' : 'Richtpreis netto (Positionen mit Preis)';
+    const summeLabel = !pp.ok ? 'Gesamt' : pp.multi ? 'Summe der Einzelzellen netto (Richtwert ohne Trennwand- und Verbindungsdetails)' : 'Richtpreis netto nach bestehender Berechnung, Paneelstärke 100 mm (Positionen mit Preis)';
     const posHtml = pp.positionen.map((p) => `<div class="kpos${p.anfrage ? ' kpos--anfrage' : ''}"><dt>${esc(p.label)}</dt><dd class="tnum">${esc(p.wert)}</dd></div>`).join('')
       + `<div class="kpos kpos--summe"><dt>${summeLabel}</dt><dd class="tnum">${esc(pp.ok ? pp.gesamtText : 'Preis auf Anfrage')}</dd></div>`
       + (pp.ok ? `<div class="kpos kpos--brutto"><dt>inkl. 19 % MwSt.</dt><dd class="tnum">${esc(kern.euro(Math.round(pp.cent * 1.19) / 100))}</dd></div>` : '');

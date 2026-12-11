@@ -407,3 +407,34 @@ test('SEO der Seite: Title, Description, Canonical, eine H1, strukturierte Daten
   assert.doesNotMatch(html, /https?:\/\/(?!www\.europaneel\.de|formsubmit\.co|schema\.org|maps\.google\.com|www\.google\.com|wa\.me)[a-z0-9.-]+\//i, 'keine fremden Adressen im HTML');
   assert.doesNotMatch(html, /three|jspdf/i, '3D- und PDF-Bibliothek werden nicht im HTML vorgeladen');
 });
+
+test('Paneelstärke: Richtpreis-Kennzeichnung 100 mm, Hinweis je Auswahl, Preis unverändert', async () => {
+  const p = await oeffne(); const p0 = await preis(p);
+  await p.evaluate(() => window.EPKonfig.geheZu('masse'));
+  const sicht = () => p.locator('[data-paneel-hinweis]:visible').allTextContents();
+  assert.deepEqual(await sicht(), ['Der Richtpreis bezieht sich auf 100 mm Paneelstärke. Welche Stärke zu Ihrer Zelle passt, klären wir im Angebot.']);
+  await p.evaluate(() => window.EPKonfig.setze({ paneel: '100' }));
+  assert.deepEqual(await sicht(), ['Richtpreis nach bestehender Berechnung (Paneelstärke 100 mm).']); assert.equal(await preis(p), p0);
+  for (const mm of ['80', '120']) {
+    await p.evaluate((v) => window.EPKonfig.setze({ paneel: v }), mm);
+    assert.deepEqual(await sicht(), ['Der Richtpreis bezieht sich auf 100 mm. Für 80 mm bzw. 120 mm kann sich der Preis ändern, Angebot nach Prüfung.']);
+    assert.equal(await preis(p), p0, 'keine Preiswirkung');
+  }
+  assert.match(await p.locator('.kfg__price [data-preis-note]').textContent(), /Basis 100 mm/);
+  await p.evaluate(() => window.EPKonfig.geheZu('abschluss'));
+  assert.match(await p.locator('[data-step="abschluss"] [data-positionen]').textContent(), /Paneelstärke 120 mm: Der Richtpreis bezieht sich auf 100 mm\. Für 120 mm kann sich der Preis ändern\.\s*Angebot nach Prüfung/);
+  await zu(p);
+});
+
+test('Danke-Seite: zeigt die Konfigurationsnummer aus der Adresse, weist Fremdtext ab', async () => {
+  const p = await e.page('desktop', { reducedMotion: 'reduce' });
+  await p.goto(e.base + '/danke.html?k=EP-261211-AB2C3', { waitUntil: 'load' });
+  assert.equal(await p.locator('[data-danke-nr]').isVisible(), true); assert.equal(await p.locator('[data-danke-code]').textContent(), 'EP-261211-AB2C3');
+  await p.goto(e.base + '/danke.html?k=%3Cimg%20src%3Dx%20onerror%3Dalert(1)%3E', { waitUntil: 'load' });
+  assert.equal(await p.locator('[data-danke-nr]').isVisible(), false);
+  await p.goto(e.base + '/danke.html', { waitUntil: 'load' });
+  assert.equal(await p.locator('[data-danke-nr]').isVisible(), false); assert.match(await p.locator('h1').textContent(), /Vielen Dank/);
+  await p.evaluate(() => sessionStorage.setItem('ep_konfig_nr', 'EP-261211-ZZ9ZZ')); await p.reload();
+  assert.equal(await p.locator('[data-danke-code]').textContent(), 'EP-261211-ZZ9ZZ');
+  assert.deepEqual(p.errors, []); await zu(p);
+});

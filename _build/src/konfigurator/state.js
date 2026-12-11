@@ -5,7 +5,7 @@
 // Modell: Eine Anlage besteht aus 1 bis 4 Zellen in einer Reihe (von links nach rechts, vorne bündig).
 // Jede Zelle hat eigene Außenmaße, Kühlart, Boden und Tür. Die Höhenstufe gilt für die ganze Anlage.
 // Jede Zelle wird für den Richtpreis wie eine frei stehende Einzelzelle gerechnet (unveränderte Preisformel).
-import { ARTEN, ZELLTYPEN, MAX_ZELLEN, PANEELE, PANEEL_DARSTELLUNG_MM, PL_TYPEN, PL_STAERKEN, PL_GRENZEN, KAELTE, ZUBEHOER, LIEFERUNG, NUTZUNG, WAENDE, AUFSTELLORT, STROM, OEFFNUNG, LIMITS } from './katalog.js';
+import { ARTEN, ZELLTYPEN, MAX_ZELLEN, PANEELE, PANEEL_DARSTELLUNG_MM, RICHTPREIS_MM, PL_TYPEN, PL_STAERKEN, PL_GRENZEN, KAELTE, ZUBEHOER, LIEFERUNG, NUTZUNG, WAENDE, AUFSTELLORT, STROM, OEFFNUNG, LIMITS } from './katalog.js';
 
 export const STORAGE_KEY = 'ep_konfig_v3';
 
@@ -221,7 +221,7 @@ export function zusammenfassung(s, kern) {
       z.push([g, c.tuerObj.art === 'schiebe' ? 'Öffnet nach' : 'Türanschlag (Bänder)', c.anschlag === 'l' ? 'Links' : 'Rechts', 'tuer']);
     }
   }
-  z.push(['Aufbau', 'Paneelstärke', a.paneelGewaehlt ? `${a.tMm} mm (Wunsch, wird im Angebot geprüft)` : 'Noch offen, Beratung durch Europaneel', 'masse']);
+  z.push(['Aufbau', 'Paneelstärke', !a.paneelGewaehlt ? `Noch offen, Beratung durch Europaneel (Richtpreis bezieht sich auf ${RICHTPREIS_MM} mm)` : a.tMm === RICHTPREIS_MM ? `${RICHTPREIS_MM} mm (Grundlage des Richtpreises)` : `${a.tMm} mm (Richtpreis bezieht sich auf ${RICHTPREIS_MM} mm, Preis kann sich ändern, Angebot nach Prüfung)`, 'masse']);
   if (s.weitere) z.push(['Aufbau', 'Weitere Türen', `${s.weitere} (Auf Anfrage)`, 'tuer']);
   z.push(['Kältetechnik', 'Kältetechnik', lab(KAELTE, s.kaelte) + (s.kaelte === 'ohne' ? '' : ' (Auf Anfrage)'), 'technik']);
   if (s.ort) z.push(['Kältetechnik', 'Aufstellort der Anlage', lab(AUFSTELLORT, s.ort), 'technik']);
@@ -254,7 +254,7 @@ export function preisPositionen(s, kern) {
   }
   if (a.multi) pos.push({ id: 'trenn', label: 'Trennwände, gemeinsame Wände und Verbindungen der Zellen', wert: 'Auf Anfrage', anfrage: true });
   if (s.weitere) pos.push({ id: 'weitere', label: `Weitere Türen (${s.weitere})`, wert: 'Auf Anfrage', anfrage: true });
-  if (a.paneelGewaehlt) pos.push({ id: 'paneel', label: `Paneelstärke ${a.tMm} mm (Stärkenzuschlag nach Angebot)`, wert: 'Auf Anfrage', anfrage: true });
+  if (a.paneelGewaehlt && a.tMm !== RICHTPREIS_MM) pos.push({ id: 'paneel', label: `Paneelstärke ${a.tMm} mm: Der Richtpreis bezieht sich auf ${RICHTPREIS_MM} mm. Für ${a.tMm} mm kann sich der Preis ändern.`, wert: 'Angebot nach Prüfung', anfrage: true });
   if (a.hatTief) pos.push({ id: 'tk', label: 'Tiefkühl-Ausstattung (z. B. Rahmenheizung, Druckausgleich)', wert: 'Auf Anfrage', anfrage: true });
   if (s.zub.length) pos.push({ id: 'zub', label: 'Zubehör: ' + s.zub.map((id) => lab(ZUBEHOER, id)).join(', '), wert: 'Auf Anfrage', anfrage: true });
   if (s.kaelte !== 'ohne') pos.push({ id: 'kaelte', label: 'Kältetechnik' + (s.kaelte === 'beratung' ? '' : ': ' + lab(KAELTE, s.kaelte)), wert: 'Auf Anfrage', anfrage: true });
@@ -288,7 +288,7 @@ export function anfrageFelder(s, kern) {
     Konfiguration_Tuer: a.multi ? a.zellen.map((c) => `${c.name} ${c.tuerObj.label}`).join('; ') : a.zellen[0].tuerObj.label,
     Kalkulierter_Preis: !pp.ok ? 'Auf Anfrage' : a.multi ? `${pp.gesamtText} (Summe der Einzelzellen, Richtwert ohne Trennwand- und Verbindungsdetails)` : pp.gesamtText,
     Konfiguration_Details: details,
-    Preisuebersicht: uebersicht + (pp.ok ? `\n${a.multi ? 'Summe der Einzelzellen (Richtwert) netto' : 'Richtpreis netto'}: ${pp.gesamtText} (unverbindlich, im Browser berechnet)` : ''),
+    Preisuebersicht: uebersicht + (pp.ok ? `\n${a.multi ? 'Summe der Einzelzellen (Richtwert) netto' : 'Richtpreis netto'}: ${pp.gesamtText} (unverbindlich, im Browser berechnet, Richtpreis nach bestehender Berechnung für Paneelstärke ${RICHTPREIS_MM} mm)` : ''),
     Paneel_Bestellliste: '',
     Service: s.liefer === 'abholung' ? 'Nur Selbstabholung' : s.liefer === 'lieferung' ? 'Nur Lieferung anfragen' : 'Lieferung und Montage anfragen',
   };

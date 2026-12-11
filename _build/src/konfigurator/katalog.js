@@ -43,6 +43,8 @@ export const PANEELE = [
   { id: '100', label: '100 mm', mm: 100 },
   { id: '120', label: '120 mm', mm: 120 },
 ];
+/* Der bestehende Richtpreis ist für 100 mm Paneelstärke gedacht (Geschäftsführung, 11.12.2026). Keine Zu- oder Abschläge für 80/120 mm hinterlegt. */
+export const RICHTPREIS_MM = 100;
 export const PANEEL_DARSTELLUNG_MM = 100; // nur für die Zeichnung, solange keine Stärke gewählt ist (kein Innenmaß daraus)
 
 // Einzelverkauf Sandwichpaneele (Bestellliste): Wand- und Dachpaneele, 40 bis 120 mm. Preise: auf Anfrage.

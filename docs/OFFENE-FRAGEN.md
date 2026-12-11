@@ -1,6 +1,6 @@
 # Offene Fragen an Mert (höchstens 8, nur was sich nicht aus dem Projekt ableiten lässt)
 
-1. **Paneelstärke und Richtpreis:** Welche Paneelstärke liegt dem heutigen Richtpreis (75/70 €/m²) zugrunde, und soll es Zuschläge für 100 und 120 mm geben? Bis dahin ändert die Stärke den Preis nicht.
+1. **Paneelstärke und Richtpreis:** Beantwortet am 11.12.2026: Der Richtpreis gilt für 100 mm (umgesetzt und gekennzeichnet). Noch offen ist nur: Soll es später feste Zu- oder Abschläge für 80 und 120 mm geben? Bis dahin ändert die Stärke den Preis nicht, der Konfigurator sagt „Angebot nach Prüfung“.
 2. **Mehrzellige Anlagen:** Der Konfigurator zeigt die Summe der Einzelzellen als Richtwert „ohne Trennwand- und Verbindungsdetails“. Ist das so gewünscht, oder soll bei mehreren Zellen nur „Preis auf Anfrage“ stehen?
 3. **Regale:** Bitte die zwei Varianten mit Bezeichnung und Fotos schicken. Bis dahin steht nur „Regale, Ausführung im Angebot“.
 4. **Sandwichpaneele im Einzelverkauf:** Gibt es Preise je laufendem Meter oder je m² und eine feste Deckbreite? Dann kann die Bestellliste m² und Richtpreise zeigen. Bis dahin „Preis auf Anfrage“.

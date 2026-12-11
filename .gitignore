@@ -21,3 +21,6 @@ _intern/
 node_modules/
 .DS_Store
 Thumbs.db
+
+# Arbeitsordner (Temp, Screenshots-Rohdaten, Testprofile)
+_work/

@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>TESTGERÜST alte Kalkulator-Logik (Stand a6dbd88)</title></head><body>
+<!-- Minimales DOM für die bisherige, verschleierte Online-Logik (tests/fixtures/calc-legacy.js). Nur für die Preisregression. -->
+<div class="calc-wrapper"><ol id="calcProgress"><li class="dot" data-step="1"></li></ol>
+<div id="step-1" class="step-content"></div><div id="step-2" class="step-content"></div><div id="step-3" class="step-content"></div><div id="step-4" class="step-content"></div>
+<input type="number" id="inp-laenge"><input type="number" id="inp-breite"><select id="inp-hoehe"></select>
+<select id="inp-tuer"><option value="0" selected>Keine Tür [0 €]</option><option value="600">Drehtür 75 × 175 cm [+600 €]</option><option value="630">Drehtür 75 × 190 cm [+630 €]</option><option value="650">Drehtür 80 × 190 cm [+650 €]</option><option value="700">Drehtür 90 × 190 cm [+700 €]</option><option value="750">Drehtür 110 × 190 cm [+750 €]</option><option value="850">Drehtür 100 × 200 cm [+850 €]</option><option value="900">Drehtür 100 × 220 cm [+900 €]</option><option value="950">Drehtür 120 × 200 cm [+950 €]</option><option value="1050">Drehtür 120 × 220 cm [+1.050 €]</option><option value="0">Schiebetür (Auf Anfrage)</option></select>
+<div id="preis-ausgabe"></div>
+<div id="summaryType"><b></b></div><div id="summaryFloor"><b></b></div><div id="summarySize"><b></b></div><div id="summaryDoor"><b></b></div></div>
+<script>Element.prototype.scrollIntoView = function () {};</script>
+<script src="/tests/fixtures/calc-legacy.js"></script>
+<script src="/assets/js/calc.js"></script>
+</body></html>

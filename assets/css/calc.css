@@ -365,11 +365,15 @@ html:not(.js) .kfg-js{display:none}
 
 /* 10 · Bewegung -------------------------------------------------------------- */
 @media (prefers-reduced-motion:no-preference){
-  .kstepsec:not([hidden]){animation:kIn .32s var(--ease)}
+  /* Schritt-Einblendung erst nach dem ersten Schrittwechsel: Beim Laden steht der erste Schritt sofort (größtes Textelement = LCP) */
+  .kfg--bewegt .kstepsec:not([hidden]){animation:kIn .32s var(--ease)}
   .kpreis__w.is-neu{animation:kPreis .5s var(--ease)}
   .ktoast:not([hidden]){animation:kIn .25s var(--ease)}
+  /* Ansichtswechsel: Der Grundriss blendet beim Umschalten weich ein (beim Laden ist er ausgeblendet, läuft also nie beim Start) */
+  .kview--plan:not([hidden]) .kview__plan{animation:kFade .28s var(--ease)}
 }
 @keyframes kIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes kFade{from{opacity:0}}
 @keyframes kPreis{0%{opacity:.35;transform:translateY(5px)}100%{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.kfg *,.kfg *::before,.kfg *::after{transition-duration:.001ms!important;animation-duration:.001ms!important}}
 

@@ -440,6 +440,12 @@ export function renderDocument(page, main, ctx, V) {
   const min = (c) => c.replace(/\.css$/, '.min.css');
   const css = [`/assets/css/site.min.css?v=${V['assets/css/site.min.css']}`, ...(page.css || []).map((c) => `/assets/css/${min(c)}?v=${V['assets/css/' + min(c)]}`)];
   const js = [`/assets/js/main.js?v=${V['assets/js/main.js']}`, ...(page.js || []).map((j) => `/assets/js/${j}?v=${V['assets/js/' + j]}`)];
+  // Module: statisch importierte Teile früh ankündigen (modulepreload), damit kein Lade-Wasserfall entsteht. Dynamische Importe (3D, PDF) bleiben nachgeladen.
+  const modPre = (page.modules || []).flatMap((m) => {
+    const file = path.join(ROOT, 'assets/js', m); if (!fs.existsSync(file)) return [];
+    const src = fs.readFileSync(file, 'utf8'); const dir = path.posix.dirname('/assets/js/' + m);
+    return [...src.matchAll(/(?:from|import)"(?:[.][/])([^"]+[.]js)"/g)].map((x) => `<link rel="modulepreload" href="${dir}/${x[1]}">`);
+  });
   const cfg = SITE.ga4 ? `<script>window.EP_CONFIG={ga4:${JSON.stringify(SITE.ga4)}};</script>` : '';
   return `<!DOCTYPE html>
 <html lang="de">
@@ -474,7 +480,7 @@ ${indexable ? `<link rel="canonical" href="${canonical}">` : ''}
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/fonts/manrope-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
-${ctx.preloads.join('\n')}
+${[...ctx.preloads, ...modPre].join('\n')}
 ${css.map((h) => `<link rel="stylesheet" href="${h}">`).join('\n')}
 <script>document.documentElement.className+=' js';${altFormRedirect(page)}</script>${cfg}
 ${js.map((s) => `<script src="${s}" defer></script>`).join('\n')}${(page.modules || []).map((m) => `\n<script type="module" src="/assets/js/${m}?v=${V['assets/js/' + m]}"></script>`).join('')}

@@ -46,7 +46,7 @@ export default {
     <div class="kfg__top">
       <nav class="kfg__steps" aria-label="Schritte des Konfigurators"><ol>
         ${SCHRITTE.map((s, n) => `<li${s.modi.includes('zelle') ? '' : ' hidden'}><button type="button" class="kstep${n === 0 ? ' is-aktiv' : ''}" data-schritt="${s.id}"><span class="kstep__n">${n + 1}</span><span class="kstep__l">${s.label}</span></button></li>`).join('')}
-      </ol><div class="kfg__fort" aria-hidden="true"><i></i></div><p class="kfg__jetzt" aria-hidden="true" data-text="schrittJetzt"></p></nav>
+      </ol><div class="kfg__fort" aria-hidden="true"><i></i></div><p class="kfg__jetzt" aria-hidden="true" data-text="schrittJetzt">Schritt 1 von ${SCHRITTE.filter((s) => s.modi.includes('zelle')).length}: ${SCHRITTE[0].label}</p></nav>
       <div class="kfg__tools">
         <button type="button" class="ktool" data-akt="link" aria-label="Link kopieren">${icon('link')}<span>Link kopieren</span></button>
         <button type="button" class="ktool" data-akt="reset" aria-label="Zurücksetzen">${icon('rotate-ccw')}<span>Zurücksetzen</span></button>

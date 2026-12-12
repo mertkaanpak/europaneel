@@ -3,11 +3,13 @@
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
+import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PORT = +(process.argv[2] || process.env.PORT || 8377);
 const TYPES = { html: 'text/html; charset=utf-8', css: 'text/css; charset=utf-8', js: 'text/javascript; charset=utf-8', mjs: 'text/javascript; charset=utf-8', json: 'application/json', svg: 'image/svg+xml', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp', avif: 'image/avif', ico: 'image/x-icon', woff2: 'font/woff2', xml: 'application/xml', txt: 'text/plain; charset=utf-8', webmanifest: 'application/manifest+json', pdf: 'application/pdf' };
+const GZIP = new Set(['html', 'css', 'js', 'mjs', 'json', 'svg', 'xml', 'txt', 'webmanifest']);
 const HIDDEN = /^\/(_build|_work|_intern|docs|tests|node_modules|\.git)(\/|$)|^\/package(-lock)?\.json$/; // wie _config.yml: nie ausliefern
 
 export function start(port = PORT) {
@@ -15,7 +17,10 @@ export function start(port = PORT) {
     let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
     const send = (file, code = 200) => {
       const ext = path.extname(file).slice(1).toLowerCase();
-      res.writeHead(code, { 'Content-Type': TYPES[ext] || 'application/octet-stream', 'Cache-Control': 'max-age=600' });
+      const head = { 'Content-Type': TYPES[ext] || 'application/octet-stream', 'Cache-Control': 'max-age=600' };
+      // Wie GitHub Pages: Textdateien werden komprimiert ausgeliefert (wichtig für realistische Ladezeit-Messungen)
+      if (GZIP.has(ext) && /gzip/.test(req.headers['accept-encoding'] || '')) { res.writeHead(code, { ...head, 'Content-Encoding': 'gzip', Vary: 'Accept-Encoding' }); return fs.createReadStream(file).pipe(zlib.createGzip({ level: 6 })).pipe(res); }
+      res.writeHead(code, head);
       fs.createReadStream(file).pipe(res);
     };
     const notFound = () => send(path.join(ROOT, '404.html'), 404);

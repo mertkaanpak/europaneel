@@ -7,7 +7,9 @@ import { grundriss, isometrie } from './plan2d.js';
 
 const root = document.querySelector('[data-kfg]');
 const kern = window.EPKalk;
-if (root && kern) start(); else if (root) root.classList.add('kfg--fehler');
+// Start erst nach dem ersten Bild: Die Seite steht bereits vollständig im HTML (gleiche Maße wie nach dem Start),
+// der Browser zeigt sie sofort, danach wird die Oberfläche verdrahtet. Sicherheitsnetz für Hintergrund-Tabs (kein rAF).
+if (root && kern) { let los = false; const go = () => { if (!los) { los = true; start(); } }; requestAnimationFrame(() => setTimeout(go, 0)); setTimeout(go, 250); } else if (root) root.classList.add('kfg--fehler');
 
 function start() {
   const $ = (s, r = root) => r.querySelector(s);
@@ -142,6 +144,7 @@ function start() {
     i = Math.min(liste.length - 1, Math.max(0, i));
     const jetzt = $(`[data-step="${schrittId}"]`);
     if (i > sIndex() && $$('.kfeld.is-invalid', jetzt).length) { const bad = $('.kfeld.is-invalid input', jetzt); if (bad) bad.focus(); return; }
+    if (liste[i].id !== schrittId) root.classList.add('kfg--bewegt'); // Einblenden erst ab dem ersten Schrittwechsel, nie beim Laden (LCP)
     schrittId = liste[i].id; speichere(state, schrittId); render();
     if (fokus) {
       const sec = $(`[data-step="${schrittId}"]`); const h = $('h2', sec);
@@ -322,6 +325,8 @@ function start() {
     if (sparsam && !erzwingen) { view.dataset.modus = 'wartet'; return; }
     szeneLaedt = true; view.dataset.modus = 'laedt';
     try {
+      // Die 3D-Bibliothek erst laden, wenn die Seite steht und der Browser Luft hat: Text, Formular und Preis haben Vorrang.
+      if (!erzwingen) await new Promise((ok) => { const los = () => (window.requestIdleCallback ? requestIdleCallback(() => ok(), { timeout: 1500 }) : setTimeout(ok, 200)); if (document.readyState === 'complete') los(); else addEventListener('load', los, { once: true }); });
       const mod = await import('./scene3d.js');
       szene = mod.erzeuge($('[data-canvas]'), { reduced, onVerlust: () => { szene = null; view.dataset.modus = 'ersatz'; root.dataset.dreiD = '0'; $('[data-iso]').dataset.h = ''; renderAnsicht(); } });
       szene.update(state, ableiten(state, kern), aktiv); szene.optionen(opt3d); szene.kamera(opt3d.kamera, true);

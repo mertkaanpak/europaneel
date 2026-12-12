@@ -111,3 +111,24 @@ Fachliche Einschätzung ohne Messdaten; die Search Console kann die Reihenfolge 
 - Jede neue Seite führt zu Konfigurator und Projektanfrage (CTA-System) und nutzt bei der Anfrage den passenden Parameter `?projekt=`.
 - Pro Thema eine Hauptseite. Wenn zwei Seiten dieselbe Frage beantworten, wird eine gekürzt und verlinkt auf die andere.
 - Kein Rankingversprechen, weder auf der Seite noch gegenüber Mert.
+
+## 8. Umsetzungsstand im Relaunch 3.1 (11.12.2026)
+
+| Empfehlung | Stand |
+|---|---|
+| Konfigurator-Begriff auf `/kalkulator.html` (Title, H1, Erklärtext) | umgesetzt (Etappe P2), Adresse unverändert |
+| „kaufen“ auf `/kuehlzellen/` | umgesetzt: Description und Abschnitt „Kühlzelle kaufen: So läuft es ab“ |
+| „Restaurant“ auf der Gastronomie-Seite | umgesetzt: H2 und Description |
+| Description der Montageseite mit „in der Regel innerhalb von 1–2 Wochen“ | umgesetzt |
+| Kombizelle | keine eigene Seite. Im Konfigurator als eigene Auswahl, auf Kühlzellen-, Tiefkühl-, Kühlhausbau- und Branchenseiten beschrieben und per Deep-Link (`?beispiel=kombi`) verlinkt. Eigene Seite erst nach Merts Bestätigung des Begriffs |
+| Kühlzelle ohne Aggregat | keine eigene Seite. FAQ auf `/kaelteaggregate/`, Auswahl „Ohne Kältetechnik“ im Konfigurator |
+| Kühllager | auf `/kuehlhausbau/` in H1 und Text behandelt, keine eigene Seite (keine Projektdaten) |
+| Dachpaneele | eigener Abschnitt mit Sprungmarke `/sandwichpaneele/#dachpaneele` |
+| Ratgeber: Monoblock oder Split, Stromverbrauch, Türplanung, häufige Fehler | vier neue Artikel, nur aus Belegtem, ohne Verbrauchs- oder Leistungszahlen |
+| Ratgeber: Selbstaufbau, Reinigung und Wartung | nicht geschrieben, Frage an Mert in `docs/OFFENE-FRAGEN.md` |
+| Zubehör | Abschnitt „Zubehör auf Anfrage“ auf den Leistungsseiten (Streifenvorhang, Zusatzbeleuchtung, Temperaturüberwachung, Druckausgleichsventil, Regale). Keine Rampe, kein Anfahrschutz, kein Türschließer |
+| Begriffsfrage Kühlzelle, Kühlraum, Kühlhaus | Hauptantwort im Glossar von `/ratgeber/` |
+| Stadt- und Länderseiten | bewusst keine |
+| Technik | Title, Description, H1 bis H3, Canonical, Sitemap (26 Adressen), robots.txt, Brotkrumen, Open Graph mit eigenem Vorschaubild je Seite, strukturierte Daten (LocalBusiness, WebSite, WebPage, BreadcrumbList, Service, Article, FAQPage, CollectionPage, AboutPage; keine Bewertungen, keine Produkt- oder Preisangaben), `llms.txt`. Automatisch geprüft, Übersicht in `docs/SEO-SEITEN.md`, Adressschutz in `docs/SEO-301-MATRIX.md` |
+
+Offen bleibt die Prüfung in der Search Console durch Mert (welche Suchanfragen bringen heute Aufrufe). Eine Zusage zu Platzierungen gibt es nicht.

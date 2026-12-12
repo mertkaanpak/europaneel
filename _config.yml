@@ -6,6 +6,9 @@ exclude:
   - _build
   - _intern
   - docs
+  - tests
+  - _work
   - "*.md"
   - package.json
+  - package-lock.json
   - node_modules

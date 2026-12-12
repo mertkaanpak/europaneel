@@ -1,0 +1,23 @@
+{
+  "name": "europaneel-website",
+  "private": true,
+  "type": "module",
+  "description": "Entwicklungswerkzeuge für europaneel.de (wird nicht veröffentlicht, siehe _config.yml)",
+  "scripts": {
+    "build": "node _build/bundle.mjs && node _build/build.mjs",
+    "bundle": "node _build/bundle.mjs",
+    "pages": "node _build/build.mjs",
+    "test": "node --test tests/unit/*.test.mjs",
+    "test:e2e": "node tests/e2e/run.mjs",
+    "serve": "node _build/serve.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1",
+    "esbuild": "^0.28.2",
+    "javascript-obfuscator": "^4.1.1",
+    "jspdf": "^4.2.1",
+    "lighthouse": "^12.8.2",
+    "playwright-core": "^1.66.0",
+    "three": "^0.170.0"
+  }
+}

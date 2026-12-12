@@ -10,7 +10,9 @@ import { SITE, REDIRECTS } from './site.config.mjs';
 const t0 = Date.now();
 const hash = (buf) => crypto.createHash('md5').update(buf).digest('hex').slice(0, 8);
 const read = (p) => fs.readFileSync(path.join(ROOT, p));
-const write = (p, s) => { fs.mkdirSync(path.dirname(path.join(ROOT, p)), { recursive: true }); fs.writeFileSync(path.join(ROOT, p), s); };
+// EP_OUT (nur Tests): schreibt alle erzeugten Dateien in einen anderen Ordner, z. B. _work/wa-aus, statt in das Projekt.
+const ZIEL = process.env.EP_OUT ? path.resolve(process.env.EP_OUT) : ROOT;
+const write = (p, s) => { fs.mkdirSync(path.dirname(path.join(ZIEL, p)), { recursive: true }); fs.writeFileSync(path.join(ZIEL, p), s); };
 const outFile = (p) => (p.endsWith('/') ? p.slice(1) + 'index.html' : p.slice(1));
 
 /* 0) CSS minifizieren (Quelle bleibt lesbar; ausgeliefert wird *.min.css) */
@@ -27,7 +29,7 @@ for (const f of ['assets/css/site.css', 'assets/css/calc.css']) {
 
 /* 1) Asset-Versionen (Cache-Busting – GitHub Pages cacht fest 10 Minuten) */
 const V = {};
-for (const a of ['assets/css/site.min.css', 'assets/css/calc.min.css', 'assets/js/main.js', 'assets/js/calc.js', 'assets/js/calc-ui.js']) {
+for (const a of ['assets/css/site.min.css', 'assets/css/calc.min.css', 'assets/js/main.js', 'assets/js/calc.js', 'assets/js/konfig/app.js', 'assets/js/tools.js']) {
   if (fs.existsSync(path.join(ROOT, a))) V[a] = hash(read(a));
 }
 
@@ -41,7 +43,7 @@ for (const f of files) {
 }
 const rendered = [];
 for (const page of pages) {
-  const ctx = { page, preloads: [], faqItems: [], consent: false, crumbsDone: false };
+  const ctx = { page, preloads: [], faqItems: [], consent: false, crumbsDone: false, lightbox: false };
   setCtx(ctx);
   const main = await page.render();
   setCtx(null);
@@ -56,14 +58,35 @@ const symbols = [...USED_ICONS].sort().map((name) => {
   const attrs = name === 'whatsapp' ? ' fill="currentColor" stroke="none"' : '';
   return `<symbol id="i-${name}" viewBox="${vb}"${attrs}>${inner}</symbol>`;
 });
-const sprite = `<svg xmlns="http://www.w3.org/2000/svg"><!-- Icons: Lucide (ISC, https://lucide.dev/license) · WhatsApp-Logo: Simple Icons (CC0) -->${symbols.join('')}</svg>\n`;
+const sprite = `<svg xmlns="http://www.w3.org/2000/svg"><!-- Icons: Lucide (ISC, https://lucide.dev/license)${USED_ICONS.has('whatsapp') ? ' · WhatsApp-Logo: Simple Icons (CC0)' : ''} -->${symbols.join('')}</svg>\n`;
 write('assets/icons.svg', sprite);
 const spriteV = hash(sprite);
 
 /* 4) Seiten schreiben */
+// Content-Security-Policy als Meta-Element (GitHub Pages erlaubt keine eigenen Antwort-Header): Skripte nur von der eigenen
+// Adresse, die wenigen Inline-Skripte sind über ihren SHA-256-Wert freigegeben (kein 'unsafe-inline', kein eval).
+// Erlaubt bleiben nur die bereits eingebundenen Dienste: Formularversand (formsubmit.co), Google Maps nach Zustimmung,
+// optional die Statistik, falls in site.config.mjs eine Mess-ID hinterlegt wird.
+function mitCsp(html) {
+  const hashes = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => `'sha256-${crypto.createHash('sha256').update(m[1], 'utf8').digest('base64')}'`);
+  const ga = SITE.ga4 ? ' https://www.googletagmanager.com' : '';
+  const csp = [
+    "default-src 'self'",
+    `script-src 'self'${hashes.length ? ' ' + [...new Set(hashes)].join(' ') : ''}${ga}`,
+    "style-src 'self' 'unsafe-inline'",
+    `img-src 'self' data: blob:${SITE.ga4 ? ' https://*.google-analytics.com https://www.googletagmanager.com' : ''}`,
+    "font-src 'self'",
+    `connect-src 'self'${SITE.ga4 ? ' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com' : ''}`,
+    'frame-src https://maps.google.com https://www.google.com',
+    `form-action 'self' https://formsubmit.co ${SITE.url}`,
+    "base-uri 'self'", "object-src 'none'", "worker-src 'self' blob:",
+  ].join('; ');
+  return html.replace('<meta charset="utf-8">', `<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="${csp}">`);
+}
 const out = new Map();
 for (const r of rendered) {
-  const html = r.html.replaceAll(SPRITE_V, spriteV);
+  const html = mitCsp(r.html.replaceAll(SPRITE_V, spriteV));
   const file = outFile(r.page.path);
   write(file, html);
   out.set(file, { ...r, html });
@@ -115,6 +138,18 @@ Allow: /
 
 Sitemap: ${SITE.url}/sitemap.xml
 `);
+// llms.txt: kurze, sachliche Übersicht für KI-Assistenten (nur Fakten aus der Konfiguration, keine Versprechen).
+// Abgestimmt mit robots.txt: Was dort für KI-Suche und KI-Assistenten gesperrt ist (Konfigurator), wird hier nicht als Seite gelistet.
+const KI_GESPERRT = ['/kalkulator.html', '/kalkulator', '/assets/js/'];
+write('llms.txt', `# ${SITE.legalName}
+
+> Kühlzellen, Tiefkühlzellen, Kühlhausbau, Sandwichpaneele, Kühlraumtüren und Kälteaggregate für Gewerbekunden. Firmensitz mit Lager in ${SITE.address.zip} ${SITE.address.city} (${SITE.address.street}), Lieferung und Montage bundesweit. Kühlraumbau ${SITE.facts.years.value}.
+
+Hinweise: Preise nennt die Website nur als unverbindlichen Netto-Richtpreis im Kühlzellen-Konfigurator (Paneele und Tür, bezogen auf 100 mm Paneelstärke). Kältetechnik, Lieferung, Montage und Zubehör werden angeboten. Verbindlich ist nur das schriftliche Angebot. Kontakt: ${SITE.phone.display}, ${SITE.email}, ${SITE.hours.text}. Nutzungsvorbehalt nach § 44b UrhG: kein Text- und Data-Mining, kein KI-Training.
+
+## Seiten
+${indexable.filter((p) => !KI_GESPERRT.some((g) => p.path.startsWith(g))).map((p) => `- [${p.title.replace(/ [|] Europaneel$/, '')}](${SITE.url}${p.path}): ${p.description}`).join('\n')}
+`);
 // Maschinenlesbarer TDM-Vorbehalt (W3C TDMRep)
 write('.well-known/tdmrep.json', JSON.stringify([{ location: '/', 'tdm-reservation': 1 }], null, 2) + '\n');
 write('site.webmanifest', JSON.stringify({
@@ -122,7 +157,7 @@ write('site.webmanifest', JSON.stringify({
   background_color: '#ffffff', theme_color: '#16191f',
   icons: [{ src: '/assets/img/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/assets/img/icon-512.png', sizes: '512x512', type: 'image/png' }],
 }, null, 2) + '\n');
-write('_config.yml', `# GitHub Pages: Die Seiten sind fertiges HTML (erzeugt mit node _build/build.mjs).\n# Jekyll liefert nur aus. Interne Ordner werden nie veröffentlicht.\ninclude:\n  - .well-known\nexclude:\n  - _build\n  - _intern\n  - docs\n  - "*.md"\n  - package.json\n  - node_modules\n`);
+write('_config.yml', `# GitHub Pages: Die Seiten sind fertiges HTML (erzeugt mit node _build/build.mjs).\n# Jekyll liefert nur aus. Interne Ordner werden nie veröffentlicht.\ninclude:\n  - .well-known\nexclude:\n  - _build\n  - _intern\n  - docs\n  - tests\n  - _work\n  - "*.md"\n  - package.json\n  - package-lock.json\n  - node_modules\n`);
 
 /* 7) Qualitätsprüfung */
 const errors = [], warns = [];
@@ -140,6 +175,11 @@ for (const [file, { page, html }] of out) {
     if (page.description.length > 160 || page.description.length < 90) warns.push(`${tag} Description-Länge ${page.description.length}`);
     if (!html.includes('rel="canonical"')) errors.push(`${tag} kein Canonical`);
   }
+  // Überschriften: keine übersprungene Ebene (h2 → h4), nur im Inhaltsbereich
+  { const mainHtml = (html.match(/<main[\s\S]*?<\/main>/) || [''])[0]; let prev = 0;
+    for (const m of mainHtml.matchAll(/<h([1-6])[\s>]/g)) { const l = +m[1]; if (prev && l > prev + 1) { warns.push(`${tag} Überschriften springen von h${prev} auf h${l}`); break; } prev = l; } }
+  if (/[a-zäöüß] – [a-zäöüßA-ZÄÖÜ]/.test(html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<title>[\s\S]*?<\/title>/, '').replace(/(content|alt|aria-label|data-cap|data-alt|data-title)="[^"]*"/g, '')) && !['/impressum/', '/agb/', '/datenschutz/'].includes(page.path)) warns.push(`${tag} Gedankenstrich im Fließtext`);
+  if (/[Rr]ampe|Anfahrschutz/.test(html)) errors.push(`${tag} enthält „Rampe“ oder „Anfahrschutz“ (wird nicht angeboten)`);
   for (const bad of ['CONTENT_REQUIRED', 'TODO', 'lorem', 'undefined', 'NaN', '[object Object]']) if (html.includes(bad)) errors.push(`${tag} enthält „${bad}“`);
   for (const m of html.matchAll(/<img\b[^>]*>/g)) {
     if (!/\balt="/.test(m[0])) errors.push(`${tag} <img> ohne alt`);

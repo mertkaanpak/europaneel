@@ -12,6 +12,12 @@ export const SITE = {
   mobile: { display: '+49 152 / 29383 557', href: 'tel:+4915229383557' },
   email: 'info@europaneel.de',
   emailContact: 'm.pak@europaneel.de',
+  // EINZIGER zentraler Schalter für ALLE WhatsApp-Elemente: Schwebe-Button, mobile Kontaktleiste, CTA-Bänder, Kontaktkarte und
+  // Formularhinweis der Kontaktseite, Textstellen, Meta-Description, strukturierte Daten (ContactPoint, sameAs), llms.txt.
+  // true = wie auf der Live-Seite (Stand seit Commit 75a4291). false = auf keiner Seite bleibt ein WhatsApp-Element oder -Wort.
+  // In Seiten nie SITE.whatsapp direkt verwenden, sondern waLink()/waText()/WA aus lib.mjs.
+  // Beide Zustände prüft tests/e2e/whatsapp.test.mjs. Die Entscheidung liegt bei Mert (docs/OFFENE-FRAGEN.md, Frage 5).
+  whatsappAktiv: true,
   whatsapp: 'https://wa.me/4915229383557?text=Hallo%2C%20ich%20interessiere%20mich%20f%C3%BCr%20eine%20K%C3%BChlzelle.',
   address: { street: 'Am Rhein-Herne-Kanal 10', zip: '46242', city: 'Bottrop', region: 'Nordrhein-Westfalen', country: 'DE', countryName: 'Deutschland' },
   geo: { lat: 51.49864, lng: 6.93782 }, // OpenStreetMap, Gebäude Am Rhein-Herne-Kanal 10 (02.10.2026)
@@ -30,13 +36,21 @@ export const SITE = {
   facts: {
     installed: { value: '1.000+', label: 'montierte Kühlzellen', confirmed: true },
     years: { value: 'seit 2009', label: 'Kühlraumbau', confirmed: true },
+    delivery: { value: '1–2 Wochen', label: 'Lieferung und Montage in der Regel', confirmed: true }, // Mert 16.11.2026, nur mit „in der Regel“
+    area: { value: 'bundesweit', label: 'Lieferung und Montage', confirmed: true },
   },
 };
 
-// CTA-System – überall identische Bezeichnungen
+// Nur für Tests: Die Umgebungsvariable EP_WHATSAPP=aus|an übersteuert den Schalter, ohne diese Datei zu ändern
+// (tests/e2e/whatsapp.test.mjs baut damit den jeweils anderen Zustand nach _work/). Im normalen Build ist sie nicht gesetzt.
+if (process.env.EP_WHATSAPP) SITE.whatsappAktiv = process.env.EP_WHATSAPP === 'an';
+
+// CTA-System – überall identische Bezeichnungen.
+// ① Konfigurator (sichtbarer Name: „Kühlzellen-Konfigurator“, Adresse bleibt /kalkulator.html)
+// ② Angebot: Kurzform auf Buttons, Langform nur wo Platz ist (Hero der Startseite)
 export const CTA = {
-  primary: { label: 'Kühlzelle konfigurieren', href: '/kalkulator.html' },
-  secondary: { label: 'Projekt anfragen', href: '/kontakt.html' },
+  primary: { label: 'Kühlzelle konfigurieren', href: '/kalkulator.html', tool: 'Kühlzellen-Konfigurator' },
+  secondary: { label: 'Angebot anfordern', long: 'Individuelles Angebot anfordern', href: '/kontakt.html' },
   tertiary: { label: 'Beratung anrufen', href: SITE.phone.href },
 };
 
@@ -46,19 +60,20 @@ export const NAV = {
     label: 'Lösungen',
     cols: [
       { title: 'Kühllösungen', links: [
-        { href: '/kuehlzellen/', label: 'Kühlzellen', desc: 'Pluskühlung nach Maß, mit oder ohne Boden', icon: 'snowflake' },
-        { href: '/tiefkuehlzellen/', label: 'Tiefkühlzellen', desc: 'Minusbereich mit isoliertem Boden', icon: 'thermometer-snowflake' },
-        { href: '/kuehlhausbau/', label: 'Kühlhausbau', desc: 'Mehrzellige Anlagen & Kühllager', icon: 'warehouse' },
+        { href: '/kuehlzellen/', label: 'Kühlzellen', desc: 'Pluskühlung nach Maß, mit oder ohne Boden', icon: 'snowflake', img: 'kuehlzelle-offene-tuer-praxis' },
+        { href: '/tiefkuehlzellen/', label: 'Tiefkühlzellen', desc: 'Minusbereich mit isoliertem Boden', icon: 'thermometer-snowflake', img: 'kuehlzelle-monoblock-werkstatt' },
+        { href: '/kuehlhausbau/', label: 'Kühlhausbau', desc: 'Mehrzellige Anlagen & Kühllager', icon: 'warehouse', img: 'kuehlanlage-mehrzellig-hochformat' },
       ] },
       { title: 'Komponenten', links: [
-        { href: '/sandwichpaneele/', label: 'Sandwichpaneele', desc: 'Isolierpaneele für Wand, Decke, Boden', icon: 'layers' },
-        { href: '/kuehlhaustueren/', label: 'Kühlhaustüren', desc: 'Dreh- & Schiebetüren ab Lager', icon: 'door-closed' },
-        { href: '/kaelteaggregate/', label: 'Kälteaggregate', desc: 'Monoblock, Huckepack, Split', icon: 'fan' },
+        { href: '/sandwichpaneele/', label: 'Sandwichpaneele', desc: 'Wand und Dach, 40 bis 120 mm', icon: 'layers', img: 'europaneel-lager-bottrop' },
+        { href: '/kuehlhaustueren/', label: 'Kühlhaustüren', desc: 'Dreh- & Schiebetüren ab Lager', icon: 'door-closed', img: 'kuehlzelle-anthrazit-schiebetuer' },
+        { href: '/kaelteaggregate/', label: 'Kälteaggregate', desc: 'Monoblock, Huckepack, Split', icon: 'fan', img: 'kuehlanlage-aggregat-schiebetueren' },
       ] },
       { title: 'Service', links: [
         { href: '/kuehlzellen-montage/', label: 'Planung & Montage', desc: 'Aufmaß, Lieferung, Aufbau', icon: 'hard-hat' },
         { href: '/referenzen/', label: 'Referenzen', desc: 'Projekte aus der Praxis', icon: 'images' },
         { href: '/ratgeber/', label: 'Ratgeber', desc: 'Kosten, Paneelstärke, Planung', icon: 'book-open' },
+        { href: '/rechner/', label: 'Rechner & Berater', desc: 'Größe, Paneelstärke, Strom, Kältetechnik', icon: 'calculator' },
       ] },
     ],
   },
@@ -87,8 +102,8 @@ export const FOOTER = {
       ['/sandwichpaneele/', 'Sandwichpaneele'], ['/kuehlhaustueren/', 'Kühlhaustüren'], ['/kaelteaggregate/', 'Kälteaggregate'],
     ] },
     { title: 'Service & Wissen', links: [
-      ['/kuehlzellen-montage/', 'Planung & Montage'], ['/kalkulator.html', 'Kühlzellen-Kalkulator'], ['/referenzen/', 'Referenzen'],
-      ['/branchen/', 'Branchen'], ['/ratgeber/', 'Ratgeber'],
+      ['/kuehlzellen-montage/', 'Planung & Montage'], ['/kalkulator.html', 'Kühlzellen-Konfigurator'], ['/kalkulator.html?modus=paneele', 'Paneel-Bestellliste'], ['/referenzen/', 'Referenzen'],
+      ['/branchen/', 'Branchen'], ['/ratgeber/', 'Ratgeber'], ['/rechner/', 'Rechner & Berater'],
     ] },
     { title: 'Unternehmen', links: [
       ['/unternehmen/', 'Über Europaneel'], ['/kontakt.html', 'Kontakt & Anfahrt'], ['/impressum/', 'Impressum'],

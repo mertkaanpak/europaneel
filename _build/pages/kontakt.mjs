@@ -1,4 +1,4 @@
-import { icon, pageHero, secHead, mapBlock, faq } from '../lib.mjs';
+import { icon, pageHero, secHead, mapBlock, faq, WA, WA_HREF, waText } from '../lib.mjs';
 import { SITE } from '../site.config.mjs';
 
 const field = (id, label, input, o = {}) => `<div class="field${o.full ? ' full' : ''}"><label for="${id}">${label}${o.req ? ' <span class="req" aria-hidden="true">*</span>' : ''}</label>${input}${o.hint ? `<span class="hint" id="${id}-h">${o.hint}</span>` : ''}${o.req ? `<span class="err" id="${id}-e">${o.err || 'Bitte ausfüllen.'}</span>` : ''}</div>`;
@@ -8,16 +8,18 @@ const choice = (name, value, label, type = 'radio', checked = false, key = '') =
 export default {
   path: '/kontakt.html',
   title: 'Kontakt & Projektanfrage | Europaneel Bottrop',
-  description: 'Europaneel GmbH in Bottrop: Projekt anfragen, Telefon +49 2041 / 777 9191, E-Mail, WhatsApp und Anfahrt. Sie erhalten ein schriftliches Angebot.',
-  updated: '2026-11-17',
+  description: `Europaneel GmbH in Bottrop: Projekt anfragen, Telefon +49 2041 / 777 9191, E-Mail${waText(', WhatsApp')} und Anfahrt. Sie erhalten ein schriftliches Angebot${waText('', ' für Ihr Projekt')}.`,
+  updated: '2026-12-12',
   pageType: 'ContactPage',
+  bodyClass: 'page-kontakt',
   crumbs: [['Kontakt', '/kontakt.html']],
   render() {
     return `${pageHero({
       eyebrow: 'Kontakt',
       title: 'Projekt anfragen',
-      lead: 'Beschreiben Sie Ihr Vorhaben – je mehr wir wissen, desto genauer wird unser Angebot. Lieber direkt sprechen? Wir sind Montag bis Freitag von 9 bis 17 Uhr erreichbar.',
+      lead: 'Beschreiben Sie Ihr Vorhaben. Je mehr wir wissen, desto genauer wird unser Angebot. Lieber direkt sprechen? Wir sind Montag bis Freitag von 9 bis 17 Uhr erreichbar.',
       ctas: false,
+      photo: 'europaneel-standort-bottrop', cap: 'Firmengelände der Europaneel GmbH am Rhein-Herne-Kanal in Bottrop',
       after: `<p class="mt-m"><a class="tel-line" href="${SITE.phone.href}" data-track-pos="kontakt-hero">${icon('phone')}${SITE.phone.display}</a></p>`,
     })}
 
@@ -57,10 +59,10 @@ export default {
           </div>
         </fieldset>
 
-        <div class="mt-m">${field('f-msg', 'Ihre Nachricht', `<textarea class="textarea" id="f-msg" name="Nachricht" required aria-required="true" aria-describedby="f-msg-h f-msg-e" placeholder="Was soll gekühlt werden, wo steht die Zelle, gibt es Besonderheiten?"></textarea>`, { req: true, full: true, hint: 'Grundriss, Fotos oder eine Skizze senden Sie uns gern im Anschluss per E-Mail oder WhatsApp.' })}</div>
+        <div class="mt-m">${field('f-msg', 'Ihre Nachricht', `<textarea class="textarea" id="f-msg" name="Nachricht" required aria-required="true" aria-describedby="f-msg-h f-msg-e" placeholder="Was soll gekühlt werden, wo steht die Zelle, gibt es Besonderheiten?"></textarea>`, { req: true, full: true, hint: 'Grundriss, Fotos oder eine Skizze senden Sie uns gern im Anschluss per E-Mail' + waText(' oder WhatsApp') + '.' })}</div>
 
         <div class="form-foot">
-          <p class="form-legal">Mit dem Absenden werden Ihre Angaben zur Bearbeitung der Anfrage verarbeitet – siehe <a href="/datenschutz/">Datenschutzerklärung</a>.</p>
+          <p class="form-legal">Mit dem Absenden werden Ihre Angaben zur Bearbeitung der Anfrage verarbeitet, siehe <a href="/datenschutz/">Datenschutzerklärung</a>.</p>
           <button class="btn btn--primary" type="submit">Anfrage senden${icon('send')}</button>
         </div>
       </form>
@@ -70,7 +72,7 @@ export default {
       <div class="contact-strip contact-strip--stack" data-track-pos="kontakt-aside">
         <a class="contact-strip__i" href="${SITE.phone.href}">${icon('phone')}<span><small>Telefon</small><b>${SITE.phone.display}</b></span></a>
         <a class="contact-strip__i" href="${SITE.mobile.href}">${icon('phone')}<span><small>Mobil</small><b>${SITE.mobile.display}</b></span></a>
-        <a class="contact-strip__i" href="${SITE.whatsapp}" target="_blank" rel="noopener">${icon('message-circle')}<span><small>WhatsApp</small><b>Nachricht schreiben</b></span></a>
+        ${WA ? `<a class="contact-strip__i" href="${WA_HREF}" target="_blank" rel="noopener">${icon('message-circle')}<span><small>WhatsApp</small><b>Nachricht schreiben</b></span></a>` : ''}
         <a class="contact-strip__i" href="mailto:${SITE.email}">${icon('mail')}<span><small>E-Mail</small><b>${SITE.email}</b></span></a>
         <div>${icon('clock')}<span><small>Erreichbarkeit</small><b>${SITE.hours.text}<br>${SITE.hours.sat}</b></span></div>
         <div>${icon('map-pin')}<span><small>Adresse</small><b>${SITE.legalName}<br>${SITE.address.street}<br>${SITE.address.zip} ${SITE.address.city}</b></span></div>
@@ -78,9 +80,9 @@ export default {
       <div class="next-steps">
         <h3>So geht es nach dem Absenden weiter</h3>
         <ol>
-          <li><b>Sichtung</b>Wir prüfen Ihre Angaben und melden uns persönlich – bei offenen Punkten mit kurzen Rückfragen.</li>
+          <li><b>Sichtung</b>Wir prüfen Ihre Angaben und melden uns persönlich, bei offenen Punkten mit kurzen Rückfragen.</li>
           <li><b>Klärung &amp; Aufmaß</b>Temperatur, Boden, Tür und Kältetechnik stimmen wir mit Ihnen ab; Maße nehmen wir vor Ort oder anhand Ihrer Unterlagen auf.</li>
-          <li><b>Schriftliches Angebot</b>Mit allen Positionen – Zelle, Tür, Kältetechnik, Lieferung und Montage.</li>
+          <li><b>Schriftliches Angebot</b>Mit allen Positionen: Zelle, Tür, Kältetechnik, Lieferung und Montage.</li>
         </ol>
       </div>
     </aside>
@@ -101,8 +103,8 @@ export default {
   <div class="container split">
     <div>${secHead({ eyebrow: 'FAQ', id: 'faq-t', title: 'Gut zu wissen', stack: true })}</div>
     ${faq([
-      { q: 'Wie schnell erhalte ich ein Angebot?', a: 'Wir melden uns nach Eingang Ihrer Anfrage persönlich. Je vollständiger Ihre Angaben sind – Maße, Temperatur, Standort –, desto schneller können wir ein schriftliches Angebot erstellen.' },
-      { q: 'Kann ich vorab einen Richtpreis sehen?', a: '<p>Ja. Mit unserem <a href="/kalkulator.html">Kühlzellen-Kalkulator</a> sehen Sie in wenigen Schritten einen Netto-Richtpreis für Paneele und Tür – ohne Registrierung.</p>' },
+      { q: 'Wie schnell erhalte ich ein Angebot?', a: 'Wir melden uns nach Eingang Ihrer Anfrage persönlich. Je vollständiger Ihre Angaben zu Maßen, Temperatur und Standort sind, desto schneller können wir ein schriftliches Angebot erstellen.' },
+      { q: 'Kann ich vorab einen Richtpreis sehen?', a: '<p>Ja. Mit unserem <a href="/kalkulator.html">Kühlzellen-Konfigurator</a> sehen Sie in wenigen Schritten einen Netto-Richtpreis für Paneele und Tür, ohne Registrierung.</p>' },
       { q: 'Arbeitet Europaneel auch für Privatkunden?', a: 'Unser Angebot richtet sich an Gewerbekunden, also Unternehmer im Sinne des § 14 BGB.' },
     ])}
   </div>

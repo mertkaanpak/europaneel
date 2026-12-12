@@ -7,3 +7,9 @@
 5. **WhatsApp:** Die Website zeigt seit Längerem WhatsApp-Links mit der Mobilnummer +49 152 29383 557. Laut Vorgabe ist keine WhatsApp-Nummer belegt. Soll WhatsApp auf der ganzen Website aus (eine Zeile in der Konfiguration) oder bleiben?
 6. **Fotos mit Rampe:** Auf zwei Projektfotos ist eine Auffahrrampe zu sehen (kompakte Zelle mit Drehtür, Anlage mit wandmontierten Aggregaten). Texte erwähnen sie nicht mehr. Sollen die Fotos bleiben, ersetzt oder zugeschnitten werden?
 7. **Zwischenspeicherung im Browser und neue Formularfelder:** Der Konfigurator speichert die Konfiguration lokal im Browser (ohne Personendaten) und sendet zusätzliche Felder mit der Anfrage. Soll die Datenschutzerklärung dazu ergänzt werden (Entwurf in `docs/RECHT-ANPASSUNGEN.md`)?
+8. **Freigabe zur Veröffentlichung:** Push des Zweigs, Pull Request gegen `main` und nach dem Merge eine angekündigte Testanfrage über Kontaktformular und Konfigurator (mit „TEST“ im Firmennamen)? Ohne diesen Test bleibt der Anfrageweg auf der Live-Seite unbestätigt. Ablauf in `docs/DEPLOYMENT-ROLLBACK.md`.
+
+## Weitere Punkte ohne Eile (keine Blocker)
+- Captcha des Formulardienstes bleibt wie bisher aus. Bei mehr Spam einschalten (eine Zeile je Formular), siehe `docs/SICHERHEIT.md`.
+- Ratgeber „Selbstaufbau oder Montage“ und „Reinigung und Wartung“: Bietet Europaneel Selbstaufbau an, und gibt es Herstellerangaben zur Reinigung? Erst dann schreiben wir die Artikel.
+- Referenzen: Dürfen Ort, Branche oder Kunde zu einzelnen Projekten genannt werden? Bis dahin stehen die Fotos ohne Projektangaben.

@@ -25,3 +25,15 @@ Jede Entscheidung, die nicht ausdrücklich vorgegeben war. Mert kann jede davon 
 18. **CTA:** primär „Kühlzelle konfigurieren“, sekundär „Angebot anfordern“ (Langform „Individuelles Angebot anfordern“ im Hero der Startseite).
 19. **Designsystem 3.0** als Weiterentwicklung der Marke (Graphit, Weiß, Rot als Akzent, Manrope und Inter), Radien 5/8/12 px, keine neuen Abhängigkeiten. Animationen ohne GSAP (CSS und kleine eigene Skripte), damit die Seiten leicht bleiben.
 20. **Startseite:** Title, Description und Vorschaubild unverändert. Konfigurator-Vorschau ohne Preis und ohne 3D-Bibliothek, Übergabe der Maße per Link.
+21. **Seitenumfang (Etappe 2, 11.12.):** keine eigenen Seiten für Kombizelle, Kühlzelle ohne Aggregat, Kühllager und Bausatz (Begriffe und Angebot nicht ausreichend belegt), dafür Abschnitte auf den bestehenden Seiten und Auswahl im Konfigurator. Vier neue Ratgeber nur aus Belegtem, ohne Verbrauchs- oder Leistungszahlen. Ratgeber zu Selbstaufbau sowie Reinigung und Wartung nicht geschrieben (Frage an Mert). Keine Stadt- und Länderseiten.
+
+## Qualität, Sicherheit, Technik (12.12.2026)
+22. **Konfigurator-Start:** Die Oberfläche wird einen Moment nach dem ersten Bild verdrahtet, die Einblendung der Schritte läuft erst ab dem ersten Schrittwechsel. Grund: Lighthouse mobil 87, Ursache war das späte größte Textelement. Preislogik unberührt.
+23. **Animationen ohne Bibliothek:** GSAP wurde geprüft und nicht eingebunden. Alle Bewegungen laufen über CSS und ein kleines eigenes Skript in `main.js`, nur mit `transform` und `opacity`. Ergänzt wurde nur die Einblendung des Grundrisses beim Umschalten. Keine Zählanimation außer der bestätigten Kennzahl „1.000+“.
+24. **Content-Security-Policy** als Meta-Element auf jeder Seite, Inline-Skripte über SHA-256 freigegeben. Erlaubte Fremdziele nur die bereits genutzten (formsubmit.co, Google Maps nach Zustimmung). Einzelheiten in `docs/SICHERHEIT.md`.
+25. **Formulare:** Captcha des Formulardienstes bleibt wie bisher abgeschaltet, Honeypot bleibt. Kein Datei-Upload. Keine Einwilligungs-Checkbox ergänzt (Rechtstext, nur mit Freigabe).
+26. **Schaltfläche am Smartphone:** Im letzten Schritt heißt „Angebot anfordern“ unter 640 px „Anfragen“, weil sonst der Preis verdeckt wurde.
+27. **Paneel-Bestellliste** erscheint unter 900 px als Karten statt als Tabelle (vorher unter 640 px), weil die Auswahlfelder am Tablet abgeschnitten waren.
+28. **Titelfotos:** Referenzen und Ratgeber-Übersicht haben eigene Fotos erhalten (vorher dasselbe Foto wie die Montageseite). Nur vorhandene echte Fotos.
+29. **Screenshots** in `docs/screens` als JPEG, erster Bildschirm je Seite in drei Breiten. Die älteren PNG-Bilder derselben Seiten wurden ersetzt.
+30. **Test-Browser:** Firefox und WebKit von Playwright liegen in `_work/pw-browsers` (nicht versioniert). Die Messung mit Lighthouse umfasst jetzt alle Adressen der Sitemap, der Vorschau-Server liefert Texte wie GitHub Pages mit gzip.

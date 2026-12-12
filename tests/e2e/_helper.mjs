@@ -8,7 +8,7 @@ export const VIEW = { desktop: { width: 1440, height: 900 }, laptop: { width: 12
 
 export async function env(opts = {}) {
   const port = 8800 + Math.floor(Math.random() * 900);
-  const srv = await start(port);
+  const srv = await start(port, opts.overlay || null);
   const base = `http://127.0.0.1:${port}`;
   const args = ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'];
   if (opts.noWebgl) args.splice(0, args.length, '--disable-gpu', '--disable-3d-apis');

@@ -65,7 +65,7 @@ export default {
 
 <section class="sec" aria-labelledby="ent-t"><div class="container">
   ${secHead({ eyebrow: 'Konfiguration', id: 'ent-t', title: 'Vier Entscheidungen bestimmen Ihre Kühlzelle', text: 'Boden, Paneelstärke, Tür und Kältetechnik legen fest, wie gut die Zelle zu Ware, Raum und Arbeitsalltag passt.' })}
-  ${feature({ photo: 'kuehlzelle-drehtuer-kompakt', eyebrow: 'Entscheidung 1', title: 'Mit oder ohne Boden?', tag: 'h3', pos: 'center 70%', n: 2, cap: 'Kompakte Zelle mit Bodenelement und Drehtür',
+  ${feature({ photo: 'kuehlzelle-drehtuer-ausschnitt', eyebrow: 'Entscheidung 1', title: 'Mit oder ohne Boden?', tag: 'h3', n: 2, cap: 'Weiße Kühlzelle mit Drehtür',
     html: `<p><strong>Ohne Bodenelement</strong> stehen die Wände in Bodenprofilen direkt auf dem vorhandenen Hallen- oder Küchenboden. Der Zugang ist ebenerdig und damit ideal für Rollwagen. Voraussetzung ist ein ebener, tragfähiger Untergrund.</p>
     <p><strong>Mit Bodenelement</strong> schließt ein isolierter Boden mit Siebdruckplatte als Lauffläche die Dämmhülle nach unten. Der Zugang erfolgt über eine Schwelle.</p>
     <p>Bei Pluskühlung sind beide Varianten möglich. Für <a href="/tiefkuehlzellen/">Tiefkühlzellen</a> ist ein isolierter Boden immer vorgesehen.</p>` })}

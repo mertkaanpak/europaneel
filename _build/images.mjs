@@ -14,14 +14,16 @@ const WIDTHS = [480, 800, 1200, 1600];
 
 // Fotos: Dateiname (ohne Endung) → sachliche Standard-Bildbeschreibung (Alt-Text).
 // Beschreibungen zeigen nur, was zu sehen ist – keine erfundenen Orte oder Kunden.
+// Zwei Originale (kuehlzelle-drehtuer-kompakt, kuehlanlage-monoblock-aggregate) werden nicht mehr direkt verwendet:
+// Ihre Zuschnitte erzeugt `python _build/zuschnitt.py` als eigene Quelldateien, ebenso die Kopien unter den alten Bildadressen.
 export const PHOTOS = {
   'kuehlzellen-schiebetueren-halle': 'Zwei große weiße Kühlzellen mit Kühlhaus-Schiebetüren in einer Industriehalle',
   'kuehlzelle-anthrazit-schiebetuer': 'Kühlzelle mit anthrazitfarbenen Paneelen und weißer Schiebetür',
   'kuehlanlage-mehrzellig-hochformat': 'Langgestreckte mehrzellige Kühlanlage mit drei Schiebetüren in einer Halle',
   'kuehlanlage-mehrzellig-montage': 'Mehrzellige Kühlanlage während der Montage mit geöffneten Schiebetüren und Hubarbeitsbühne',
-  'kuehlanlage-monoblock-aggregate': 'Kühlanlage mit an der Wand montierten Kälteaggregaten und Schiebetüren',
+  'kuehlanlage-wandaggregate-halle': 'Kühlanlage mit an der Wand montierten Kälteaggregaten und Schiebetüren in einer Halle', // Zuschnitt, siehe _build/zuschnitt.py
   'kuehlanlage-aggregat-schiebetueren': 'Front einer Kühlanlage mit Kälteaggregat und zwei Schiebetüren',
-  'kuehlzelle-drehtuer-kompakt': 'Kompakte weiße Kühlzelle mit Drehtür',
+  'kuehlzelle-drehtuer-ausschnitt': 'Weiße Kühlzelle mit Drehtür, Hebelverschluss und Scharnieren', // Zuschnitt, siehe _build/zuschnitt.py
   'kuehlzelle-anthrazit-fliesenboden': 'Anthrazitfarbene Kühlzelle mit weißer Schiebetür auf gefliestem Boden',
   'kuehlzelle-monoblock-werkstatt': 'Anthrazitfarbene Kühlzelle mit Kälteaggregat neben der Tür',
   'europaneel-lager-bottrop': 'Lagerhalle der Europaneel GmbH in Bottrop mit gestapelten Sandwichpaneelen',

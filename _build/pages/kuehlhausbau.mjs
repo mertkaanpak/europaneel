@@ -11,14 +11,14 @@ export default {
   updated: '2026-12-11',
   crumbs: [['Kühlhausbau', '/kuehlhausbau/']],
   service: { name: 'Kühlhausbau', type: 'Planung und Bau von Kühlhäusern und mehrzelligen Kühlanlagen' },
-  ogPhoto: 'kuehlanlage-monoblock-aggregate',
+  ogPhoto: 'kuehlanlage-mehrzellig-hochformat',
   render() {
     return `${serviceHero({
       lead2nd: true,
       eyebrow: 'Kühlhausbau · Kühlraumbau',
       title: 'Kühlhausbau: Kühlanlagen und Kühllager als Gesamtprojekt',
       lead: 'Wenn eine einzelne Zelle nicht reicht: Wir planen mehrzellige Kühlanlagen und Kühllager in bestehenden Hallen, mit getrennten Temperaturzonen, Schiebetüren für den Warenfluss und abgestimmter Kältetechnik.',
-      photo: 'kuehlanlage-monoblock-aggregate', cap: 'Mehrzellige Kühlanlage mit Aggregaten und Schiebetüren',
+      photo: 'kuehlanlage-mehrzellig-hochformat', pos: 'center 45%', cap: 'Langgestreckte Anlage mit drei Schiebetüren in einer Industriehalle',
       secondaryHref: '/kontakt.html?projekt=kuehlhaus#anfrage', secondaryLabel: 'Großprojekt anfragen',
       primaryHref: '/kalkulator.html?typ=mehr', primaryLabel: 'Mehrzellige Anlage konfigurieren',
       facts: [
@@ -40,7 +40,7 @@ export default {
 </div></section>
 
 <section class="sec sec--surface" aria-labelledby="wann-t"><div class="container">
-  ${feature({ photo: 'kuehlanlage-mehrzellig-hochformat', eyebrow: 'Einordnung', title: 'Wann aus der Kühlzelle ein Kühlhaus wird', tag: 'h2', id: 'wann-t', pos: 'center 60%', n: 2, cap: 'Langgestreckte Anlage mit drei Schiebetüren in einer Industriehalle',
+  ${feature({ photo: 'kuehlanlage-wandaggregate-halle', eyebrow: 'Einordnung', title: 'Wann aus der Kühlzelle ein Kühlhaus wird', tag: 'h2', id: 'wann-t', n: 2, cap: 'Mehrzellige Anlage mit Aggregaten und Schiebetüren',
     html: `<p>Technisch besteht ein Kühlhaus aus denselben Bausteinen wie eine Kühlzelle: <a href="/sandwichpaneele/">Sandwichpaneele</a>, <a href="/kuehlhaustueren/">Kühlhaustüren</a> und <a href="/kaelteaggregate/">Kältetechnik</a>. Der Unterschied liegt in der Planung. Mehrere Zellen teilen sich Wände, Temperaturzonen müssen sauber getrennt werden, und der Warenfluss mit Rollwagen, Hubwagen oder Stapler bestimmt Türen und Wege.</p>
     <p>Typische Projekte sind Kühllager in bestehenden Hallen, Anlagen mit getrennten Bereichen für Frischware und Tiefkühlware oder die Erweiterung eines vorhandenen Kühlraums um zusätzliche Zellen. Die Grundentscheidung zwischen Raumausbau und Paneelzelle erläutert der Ratgeber <a href="/ratgeber/kuehlraum-bauen/">Kühlraum bauen</a>.</p>
     <div class="btn-row">${linkArrow('Einzelne Kühlzelle statt Anlage? Kühlzellen ansehen', '/kuehlzellen/')}</div>` })}

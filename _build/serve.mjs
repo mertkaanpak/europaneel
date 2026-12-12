@@ -12,7 +12,9 @@ const TYPES = { html: 'text/html; charset=utf-8', css: 'text/css; charset=utf-8'
 const GZIP = new Set(['html', 'css', 'js', 'mjs', 'json', 'svg', 'xml', 'txt', 'webmanifest']);
 const HIDDEN = /^\/(_build|_work|_intern|docs|tests|node_modules|\.git)(\/|$)|^\/package(-lock)?\.json$/; // wie _config.yml: nie ausliefern
 
-export function start(port = PORT) {
+// overlay (nur Tests): Ordner, dessen Dateien Vorrang vor dem Projekt haben (z. B. ein Build mit abgeschaltetem WhatsApp in _work/).
+export function start(port = PORT, overlay = null) {
+  const finde = (rel) => { if (overlay) { const o = path.join(overlay, rel); if (fs.existsSync(o)) return o; } return path.join(ROOT, rel); };
   const srv = http.createServer((req, res) => {
     let p = decodeURIComponent(new URL(req.url, 'http://x').pathname);
     const send = (file, code = 200) => {
@@ -23,14 +25,14 @@ export function start(port = PORT) {
       res.writeHead(code, head);
       fs.createReadStream(file).pipe(res);
     };
-    const notFound = () => send(path.join(ROOT, '404.html'), 404);
+    const notFound = () => send(finde('404.html'), 404);
     if (HIDDEN.test(p) || p.includes('..')) return notFound();
-    let file = path.join(ROOT, p);
+    let file = finde(p);
     if (fs.existsSync(file) && fs.statSync(file).isDirectory()) {
       if (!p.endsWith('/')) { res.writeHead(301, { Location: p + '/' }); return res.end(); }
-      file = path.join(file, 'index.html');
+      file = finde(path.posix.join(p, 'index.html'));
     }
-    if (!fs.existsSync(file) && fs.existsSync(file + '.html')) file += '.html'; // GitHub Pages: /seite → seite.html
+    if (!fs.existsSync(file) && fs.existsSync(finde(p + '.html'))) file = finde(p + '.html'); // GitHub Pages: /seite → seite.html
     if (!fs.existsSync(file)) return notFound();
     send(file);
   });

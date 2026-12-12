@@ -12,8 +12,11 @@ export const SITE = {
   mobile: { display: '+49 152 / 29383 557', href: 'tel:+4915229383557' },
   email: 'info@europaneel.de',
   emailContact: 'm.pak@europaneel.de',
-  // Zentraler Schalter für ALLE WhatsApp-Elemente (CTA-Band, mobile Kontaktleiste, Schwebe-Button, Kontaktwege in Seiten).
-  // false = kein WhatsApp-Link wird mehr erzeugt. In Seiten nie SITE.whatsapp direkt verwenden, sondern waLink()/waText() aus lib.mjs.
+  // EINZIGER zentraler Schalter für ALLE WhatsApp-Elemente: Schwebe-Button, mobile Kontaktleiste, CTA-Bänder, Kontaktkarte und
+  // Formularhinweis der Kontaktseite, Textstellen, Meta-Description, strukturierte Daten (ContactPoint, sameAs), llms.txt.
+  // true = wie auf der Live-Seite (Stand seit Commit 75a4291). false = auf keiner Seite bleibt ein WhatsApp-Element oder -Wort.
+  // In Seiten nie SITE.whatsapp direkt verwenden, sondern waLink()/waText()/WA aus lib.mjs.
+  // Beide Zustände prüft tests/e2e/whatsapp.test.mjs. Die Entscheidung liegt bei Mert (docs/OFFENE-FRAGEN.md, Frage 5).
   whatsappAktiv: true,
   whatsapp: 'https://wa.me/4915229383557?text=Hallo%2C%20ich%20interessiere%20mich%20f%C3%BCr%20eine%20K%C3%BChlzelle.',
   address: { street: 'Am Rhein-Herne-Kanal 10', zip: '46242', city: 'Bottrop', region: 'Nordrhein-Westfalen', country: 'DE', countryName: 'Deutschland' },
@@ -38,6 +41,10 @@ export const SITE = {
   },
 };
 
+// Nur für Tests: Die Umgebungsvariable EP_WHATSAPP=aus|an übersteuert den Schalter, ohne diese Datei zu ändern
+// (tests/e2e/whatsapp.test.mjs baut damit den jeweils anderen Zustand nach _work/). Im normalen Build ist sie nicht gesetzt.
+if (process.env.EP_WHATSAPP) SITE.whatsappAktiv = process.env.EP_WHATSAPP === 'an';
+
 // CTA-System – überall identische Bezeichnungen.
 // ① Konfigurator (sichtbarer Name: „Kühlzellen-Konfigurator“, Adresse bleibt /kalkulator.html)
 // ② Angebot: Kurzform auf Buttons, Langform nur wo Platz ist (Hero der Startseite)
@@ -55,7 +62,7 @@ export const NAV = {
       { title: 'Kühllösungen', links: [
         { href: '/kuehlzellen/', label: 'Kühlzellen', desc: 'Pluskühlung nach Maß, mit oder ohne Boden', icon: 'snowflake', img: 'kuehlzelle-offene-tuer-praxis' },
         { href: '/tiefkuehlzellen/', label: 'Tiefkühlzellen', desc: 'Minusbereich mit isoliertem Boden', icon: 'thermometer-snowflake', img: 'kuehlzelle-monoblock-werkstatt' },
-        { href: '/kuehlhausbau/', label: 'Kühlhausbau', desc: 'Mehrzellige Anlagen & Kühllager', icon: 'warehouse', img: 'kuehlanlage-monoblock-aggregate' },
+        { href: '/kuehlhausbau/', label: 'Kühlhausbau', desc: 'Mehrzellige Anlagen & Kühllager', icon: 'warehouse', img: 'kuehlanlage-mehrzellig-hochformat' },
       ] },
       { title: 'Komponenten', links: [
         { href: '/sandwichpaneele/', label: 'Sandwichpaneele', desc: 'Wand und Dach, 40 bis 120 mm', icon: 'layers', img: 'europaneel-lager-bottrop' },

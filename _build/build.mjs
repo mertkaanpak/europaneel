@@ -10,7 +10,9 @@ import { SITE, REDIRECTS } from './site.config.mjs';
 const t0 = Date.now();
 const hash = (buf) => crypto.createHash('md5').update(buf).digest('hex').slice(0, 8);
 const read = (p) => fs.readFileSync(path.join(ROOT, p));
-const write = (p, s) => { fs.mkdirSync(path.dirname(path.join(ROOT, p)), { recursive: true }); fs.writeFileSync(path.join(ROOT, p), s); };
+// EP_OUT (nur Tests): schreibt alle erzeugten Dateien in einen anderen Ordner, z. B. _work/wa-aus, statt in das Projekt.
+const ZIEL = process.env.EP_OUT ? path.resolve(process.env.EP_OUT) : ROOT;
+const write = (p, s) => { fs.mkdirSync(path.dirname(path.join(ZIEL, p)), { recursive: true }); fs.writeFileSync(path.join(ZIEL, p), s); };
 const outFile = (p) => (p.endsWith('/') ? p.slice(1) + 'index.html' : p.slice(1));
 
 /* 0) CSS minifizieren (Quelle bleibt lesbar; ausgeliefert wird *.min.css) */
@@ -56,7 +58,7 @@ const symbols = [...USED_ICONS].sort().map((name) => {
   const attrs = name === 'whatsapp' ? ' fill="currentColor" stroke="none"' : '';
   return `<symbol id="i-${name}" viewBox="${vb}"${attrs}>${inner}</symbol>`;
 });
-const sprite = `<svg xmlns="http://www.w3.org/2000/svg"><!-- Icons: Lucide (ISC, https://lucide.dev/license) · WhatsApp-Logo: Simple Icons (CC0) -->${symbols.join('')}</svg>\n`;
+const sprite = `<svg xmlns="http://www.w3.org/2000/svg"><!-- Icons: Lucide (ISC, https://lucide.dev/license)${USED_ICONS.has('whatsapp') ? ' · WhatsApp-Logo: Simple Icons (CC0)' : ''} -->${symbols.join('')}</svg>\n`;
 write('assets/icons.svg', sprite);
 const spriteV = hash(sprite);
 

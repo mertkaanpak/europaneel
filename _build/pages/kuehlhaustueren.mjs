@@ -67,7 +67,7 @@ export default {
 <section class="sec sec--surface" aria-labelledby="tech-t"><div class="container">
   ${secHead({ eyebrow: 'Technik', id: 'tech-t', title: 'Worauf es bei Kühlraumtüren ankommt', text: 'Eine gute Tür hält die Kälte drin, öffnet zuverlässig, auch von innen, und übersteht den täglichen Betrieb.' })}
   <div class="split split--even split--center">
-    ${fig('kuehlzelle-drehtuer-kompakt', { n: 2, cap: 'Drehtür an einer Zelle mit Bodenelement', ratio: '43', pos: 'center 40%', reveal: true, sizes: '(min-width: 1024px) 600px, 100vw' })}
+    ${fig('kuehlzelle-drehtuer-ausschnitt', { n: 2, cap: 'Drehtür mit Hebelverschluss und Scharnieren', ratio: '43', reveal: true, sizes: '(min-width: 1024px) 600px, 100vw' })}
     <div data-reveal data-reveal-d="1"><h3 class="eyebrow">Anschlag, Schwelle und Öffnung von innen</h3>${points([
       ['Anschlag links oder rechts', 'Der Anschlag bezeichnet die Seite, an der die Türbänder sitzen. Geben Sie am besten an, auf welcher Seite die Tür, von außen gesehen, angeschlagen sein soll. Wir liefern beide Varianten.'],
       ['Mit oder ohne Schwelle', 'Eine Schwelle verbessert den unteren Abschluss. Wo Rollwagen und Hubwagen durchfahren, ist eine schwellenlose Ausführung oft praktischer.'],

@@ -52,7 +52,7 @@ export default {
 <section class="sec" aria-labelledby="ausw-t"><div class="container">
   ${secHead({ eyebrow: 'Auswahlhilfe', id: 'ausw-t', title: 'Woran sich die Wahl des Aggregats entscheidet', text: 'Die Größe der Zelle ist nur eine von mehreren Angaben. Für ein belastbares Angebot brauchen wir ein Bild von Ihrem Betrieb.' })}
   <div class="split split--even split--center">
-    ${fig('kuehlanlage-monoblock-aggregate', { n: 2, cap: 'An der Zellenwand montierte Aggregate', ratio: '43', reveal: true, sizes: '(min-width: 1024px) 600px, 100vw' })}
+    ${fig('kuehlanlage-wandaggregate-halle', { n: 2, cap: 'An der Zellenwand montierte Aggregate', ratio: '43', reveal: true, sizes: '(min-width: 1024px) 600px, 100vw' })}
     <div data-reveal data-reveal-d="1"><h3 class="eyebrow">Vier Fragen vor jeder Empfehlung</h3>${points([
       ['Kältebedarf', 'Volumen, Solltemperatur, Häufigkeit der Türöffnungen und die Menge täglich eingelagerter Ware bestimmen, wie viel Kälteleistung nötig ist, plus Reserve für warme Tage.'],
       ['Aufstellort und Abwärme', 'Steckerfertige Geräte geben ihre Wärme an den Raum ab, in dem die Zelle steht. Der Raum muss gut belüftet sein, sonst heizt er sich auf und das Aggregat arbeitet ineffizient.'],
@@ -107,7 +107,7 @@ ${konfigBand({
   ${refTiles([
     ['kuehlanlage-gruen-praxis', 'Kühlzelle mit außenliegenden Aggregaten', 'Aggregate außen an der Zelle.'],
     ['kuehlzelle-monoblock-werkstatt', 'Zelle mit Kälteaggregat neben der Tür', 'Anthrazitfarbene Zelle mit seitlich montiertem Aggregat.', { pos: 'center 30%' }],
-    ['kuehlanlage-monoblock-aggregate', 'Anlage mit wandmontierten Aggregaten', 'Schiebetüren und Kälteaggregate an der Außenwand.'],
+    ['kuehlanlage-wandaggregate-halle', 'Anlage mit wandmontierten Aggregaten', 'Schiebetüren und Kälteaggregate an der Außenwand.'],
   ], { start: 3 })}
   <p class="mt-l" data-reveal>${btn('Alle Referenzen ansehen', '/referenzen/', { variant: 'outline' })}</p>
 </div></section>

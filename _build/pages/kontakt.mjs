@@ -1,4 +1,4 @@
-import { icon, pageHero, secHead, mapBlock, faq } from '../lib.mjs';
+import { icon, pageHero, secHead, mapBlock, faq, pic, WA, WA_HREF, waText } from '../lib.mjs';
 import { SITE } from '../site.config.mjs';
 
 const field = (id, label, input, o = {}) => `<div class="field${o.full ? ' full' : ''}"><label for="${id}">${label}${o.req ? ' <span class="req" aria-hidden="true">*</span>' : ''}</label>${input}${o.hint ? `<span class="hint" id="${id}-h">${o.hint}</span>` : ''}${o.req ? `<span class="err" id="${id}-e">${o.err || 'Bitte ausfüllen.'}</span>` : ''}</div>`;
@@ -8,7 +8,7 @@ const choice = (name, value, label, type = 'radio', checked = false, key = '') =
 export default {
   path: '/kontakt.html',
   title: 'Kontakt & Projektanfrage | Europaneel Bottrop',
-  description: 'Europaneel GmbH in Bottrop: Projekt anfragen, Telefon +49 2041 / 777 9191, E-Mail, WhatsApp und Anfahrt. Sie erhalten ein schriftliches Angebot.',
+  description: `Europaneel GmbH in Bottrop: Projekt anfragen, Telefon +49 2041 / 777 9191, E-Mail${waText(', WhatsApp')} und Anfahrt. Sie erhalten ein schriftliches Angebot${waText('', ' für Ihr Projekt')}.`,
   updated: '2026-11-17',
   pageType: 'ContactPage',
   crumbs: [['Kontakt', '/kontakt.html']],
@@ -57,7 +57,7 @@ export default {
           </div>
         </fieldset>
 
-        <div class="mt-m">${field('f-msg', 'Ihre Nachricht', `<textarea class="textarea" id="f-msg" name="Nachricht" required aria-required="true" aria-describedby="f-msg-h f-msg-e" placeholder="Was soll gekühlt werden, wo steht die Zelle, gibt es Besonderheiten?"></textarea>`, { req: true, full: true, hint: 'Grundriss, Fotos oder eine Skizze senden Sie uns gern im Anschluss per E-Mail oder WhatsApp.' })}</div>
+        <div class="mt-m">${field('f-msg', 'Ihre Nachricht', `<textarea class="textarea" id="f-msg" name="Nachricht" required aria-required="true" aria-describedby="f-msg-h f-msg-e" placeholder="Was soll gekühlt werden, wo steht die Zelle, gibt es Besonderheiten?"></textarea>`, { req: true, full: true, hint: 'Grundriss, Fotos oder eine Skizze senden Sie uns gern im Anschluss per E-Mail' + waText(' oder WhatsApp') + '.' })}</div>
 
         <div class="form-foot">
           <p class="form-legal">Mit dem Absenden werden Ihre Angaben zur Bearbeitung der Anfrage verarbeitet, siehe <a href="/datenschutz/">Datenschutzerklärung</a>.</p>
@@ -70,7 +70,7 @@ export default {
       <div class="contact-strip contact-strip--stack" data-track-pos="kontakt-aside">
         <a class="contact-strip__i" href="${SITE.phone.href}">${icon('phone')}<span><small>Telefon</small><b>${SITE.phone.display}</b></span></a>
         <a class="contact-strip__i" href="${SITE.mobile.href}">${icon('phone')}<span><small>Mobil</small><b>${SITE.mobile.display}</b></span></a>
-        ${SITE.whatsappAktiv ? `<a class="contact-strip__i" href="${SITE.whatsapp}" target="_blank" rel="noopener">${icon('message-circle')}<span><small>WhatsApp</small><b>Nachricht schreiben</b></span></a>` : ''}
+        ${WA ? `<a class="contact-strip__i" href="${WA_HREF}" target="_blank" rel="noopener">${icon('message-circle')}<span><small>WhatsApp</small><b>Nachricht schreiben</b></span></a>` : ''}
         <a class="contact-strip__i" href="mailto:${SITE.email}">${icon('mail')}<span><small>E-Mail</small><b>${SITE.email}</b></span></a>
         <div>${icon('clock')}<span><small>Erreichbarkeit</small><b>${SITE.hours.text}<br>${SITE.hours.sat}</b></span></div>
         <div>${icon('map-pin')}<span><small>Adresse</small><b>${SITE.legalName}<br>${SITE.address.street}<br>${SITE.address.zip} ${SITE.address.city}</b></span></div>

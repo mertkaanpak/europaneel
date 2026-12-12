@@ -173,7 +173,7 @@ const gastro = {
 ${konfigBand({ title: 'Kühlzelle für Ihr Restaurant in Minuten geplant.', href: '/kalkulator.html?typ=normal' })}
 
 <section class="sec" aria-labelledby="plan-t"><div class="container">
-  ${feature({ photo: 'kuehlzelle-drehtuer-kompakt', eyebrow: 'Planung', title: 'Vor dem Aufmaß klären', tag: 'h2', id: 'plan-t', pos: 'center 40%', n: 2, cap: 'Kompakte weiße Kühlzelle mit Drehtür',
+  ${feature({ photo: 'kuehlzelle-drehtuer-ausschnitt', eyebrow: 'Planung', title: 'Vor dem Aufmaß klären', tag: 'h2', id: 'plan-t', n: 2, cap: 'Weiße Kühlzelle mit Drehtür',
     html: `<div class="mt-m">${checks([
       'Welche Warengruppen in welchen Mengen gelagert werden und wie oft geliefert wird',
       'Ob eine Kühl- und eine Tiefkühlzelle nötig sind und wie sie zueinander stehen',

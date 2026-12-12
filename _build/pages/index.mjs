@@ -54,7 +54,7 @@ export default {
   <div class="pcards">
     ${photoCard({ href: '/kuehlzellen/', photo: 'kuehlzelle-anthrazit-fliesenboden', tag: 'Pluskühlung', title: 'Kühlzellen', text: 'Begehbare Kühlzellen nach Maß: mit oder ohne Bodenelement, mit Dreh- oder Schiebetür und passendem Kälteaggregat.' })}
     ${photoCard({ href: '/tiefkuehlzellen/', photo: 'kuehlzelle-monoblock-werkstatt', tag: 'Minusbereich', title: 'Tiefkühlzellen', frost: true, d: 1, pos: 'center 60%', text: 'Für Tiefkühlware, die bei −18 °C oder kälter gelagert werden muss: mit isoliertem Boden, Tiefkühltür und abgestimmter Kältetechnik.' })}
-    ${photoCard({ href: '/kuehlhausbau/', photo: 'kuehlanlage-monoblock-aggregate', tag: 'Große Projekte', title: 'Kühlhausbau', d: 2, text: 'Mehrzellige Kühlanlagen und Kühllager in Hallen: als Gesamtprojekt mit Schiebetüren und Kältetechnik.' })}
+    ${photoCard({ href: '/kuehlhausbau/', photo: 'kuehlanlage-mehrzellig-hochformat', tag: 'Große Projekte', title: 'Kühlhausbau', d: 2, pos: 'center 45%', text: 'Mehrzellige Kühlanlagen und Kühllager in Hallen: als Gesamtprojekt mit Schiebetüren und Kältetechnik.' })}
   </div>
 </div></section>
 

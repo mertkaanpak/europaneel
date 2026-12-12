@@ -106,7 +106,7 @@ ${konfigBand({
       </div>
       <div class="mt-m">${note('Hinweis', 'Temperaturüberwachung und Dokumentation liegen in der Verantwortung des Betreibers. Welche Anforderungen für Ihre Zelle konkret gelten, klären wir in der Planung gemeinsam.', 'frost', 'thermometer-snowflake')}</div>
     </div>
-    ${fig('kuehlanlage-monoblock-aggregate', { n: 2, cap: 'Mehrzellige Anlage mit Aggregaten und Schiebetüren', reveal: true, sizes: '(min-width: 1024px) 700px, 100vw' })}
+    ${fig('kuehlanlage-wandaggregate-halle', { n: 2, cap: 'Mehrzellige Anlage mit Aggregaten und Schiebetüren', reveal: true, sizes: '(min-width: 1024px) 700px, 100vw' })}
   </div>
 </section>
 

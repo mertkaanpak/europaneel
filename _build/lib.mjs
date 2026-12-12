@@ -59,6 +59,7 @@ export const linkArrow = (label, href) => `<a class="link-arrow" href="${href}">
 export const WA = !!SITE.whatsappAktiv;
 export const waLink = (label = 'WhatsApp', o = {}) => (WA ? `<a${o.cls ? ` class="${o.cls}"` : ''} href="${SITE.whatsapp}" target="_blank" rel="noopener"${o.aria ? ` aria-label="${esc(o.aria)}"` : ''}>${icon('whatsapp', 'icon--fill')}${label}</a>` : '');
 export const waText = (mit, ohne = '') => (WA ? mit : ohne);
+export const WA_HREF = WA ? SITE.whatsapp : ''; // Adresse für eigene Bausteine (Kontaktkarte), leer bei abgeschaltetem Schalter
 
 /* CTA-System: ① konfigurieren · ② anfragen · ③ anrufen */
 export function ctas(o = {}) {
@@ -113,9 +114,9 @@ export function ctaBand(o = {}) {
     + `<p class="cta-band__hours">${SITE.hours.text} · Beratung für Gewerbekunden</p></div></div></section>`;
 }
 
-export function mobileContactBar() {
-  // Anrufen · (WhatsApp) · Angebot · Konfigurator. Auf body.page-calc per CSS ausgeblendet (dort führt die Preisleiste).
-  return `<nav class="mobile-contact" aria-label="Schneller Kontakt" data-track-pos="mobile-bar"><a href="${SITE.phone.href}" aria-label="Anrufen: ${SITE.phone.display}">${icon('phone')}<span>Anrufen</span></a>${waLink('', { cls: 'mobile-contact__wa', aria: 'Per WhatsApp schreiben' })}<a href="${CTA.secondary.href}">${icon('file-text')}<span>Angebot</span></a><a class="mobile-contact__main" href="${CTA.primary.href}">${icon('ruler-dimension-line')}<span>Konfigurieren</span></a></nav>`;
+export function mobileContactBar(page = {}) {
+  // Anrufen · (WhatsApp, nur bei eingeschaltetem Schalter) · Angebot · Konfigurator. Auf body.page-calc per CSS ausgeblendet (dort führt die Preisleiste).
+  return `<nav class="mobile-contact" aria-label="Schneller Kontakt" data-track-pos="mobile-bar"><a href="${SITE.phone.href}" aria-label="Anrufen: ${SITE.phone.display}">${icon('phone')}<span>Anrufen</span></a>${page.noWa ? '' : waLink('', { cls: 'mobile-contact__wa', aria: 'Per WhatsApp schreiben' })}<a href="${CTA.secondary.href}">${icon('file-text')}<span>Angebot</span></a><a class="mobile-contact__main" href="${CTA.primary.href}">${icon('ruler-dimension-line')}<span>Konfigurieren</span></a></nav>`;
 }
 
 export function mapBlock(title = 'Standort der Europaneel GmbH in Bottrop') {
@@ -399,7 +400,8 @@ export function orgNode() {
     contactPoint: [{ '@type': 'ContactPoint', contactType: 'sales', telephone: SITE.phone.schema, email: SITE.email, areaServed: SITE.areaServed, availableLanguage: ['de'] }],
     areaServed: [...countries(), ...SITE.areaCities.map((c) => ({ '@type': 'City', name: c }))],
     knowsAbout: ['Kühlzellen', 'Tiefkühlzellen', 'Kühlhausbau', 'Sandwichpaneele', 'Kühlhaustüren', 'Isoliertüren', 'Kälteaggregate'],
-    ...(SITE.sameAs.length ? { sameAs: SITE.sameAs } : {}),
+    // sameAs: WhatsApp-Adressen erscheinen nur bei eingeschaltetem Schalter (derzeit ist kein Profil eingetragen)
+    ...((WA ? SITE.sameAs : SITE.sameAs.filter((u) => !/wa\.me|whatsapp/i.test(u))).length ? { sameAs: WA ? SITE.sameAs : SITE.sameAs.filter((u) => !/wa\.me|whatsapp/i.test(u)) } : {}),
   };
 }
 function schemaGraph(page, ctx) {
@@ -496,7 +498,7 @@ ${main}
 ${renderFooter()}
 ${renderConsent()}
 ${ctx.lightbox ? renderLightbox() : ''}
-${mobileContactBar()}
+${mobileContactBar(page)}
 ${page.noWa || !WA ? '' : `<a class="wa-float" href="${SITE.whatsapp}" target="_blank" rel="noopener" aria-label="Per WhatsApp schreiben" data-track-pos="float">${icon('whatsapp', 'icon--fill')}</a>`}
 </body>
 </html>

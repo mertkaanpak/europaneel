@@ -66,7 +66,7 @@ export default {
 </section>
 
 <section class="sec sec--surface" aria-labelledby="vorb-t"><div class="container">
-  ${feature({ photo: 'kuehlanlage-monoblock-aggregate', eyebrow: 'Vorbereitung', title: 'Damit der Montagetag reibungslos läuft', tag: 'h2', id: 'vorb-t', n: 2, cap: 'Fertige Anlage mit Aggregaten und Schiebetüren',
+  ${feature({ photo: 'kuehlanlage-wandaggregate-halle', eyebrow: 'Vorbereitung', title: 'Damit der Montagetag reibungslos läuft', tag: 'h2', id: 'vorb-t', n: 2, cap: 'Fertige Anlage mit Aggregaten und Schiebetüren',
     html: `<p>Diese Punkte sollten vor dem Termin geklärt sein. Die ausführliche Erklärung finden Sie in unserer Planungs-Checkliste.</p>
     <div class="mt-m">${checks([
       'Aufstellfläche frei, eben und tragfähig',

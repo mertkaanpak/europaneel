@@ -127,7 +127,7 @@ git push origin main
 
 ### Weg 2: Nur einen Teil zurücknehmen
 
-Die Arbeit liegt in getrennten Commits (Liste in `docs/ABSCHLUSSBERICHT.md`). Ein einzelner Commit lässt sich mit `git revert <hash>` zurücknehmen. Die Korrekturrunde 5 besteht aus `a26b972` (Fotos, WhatsApp-Schalter), `36a8102` (Inhalte, Mobil, SEO) und dem Abschluss-Commit (Dokumentation, Messungen, Screenshots).
+Die Arbeit liegt in getrennten Commits (Liste in `docs/ABSCHLUSSBERICHT.md`). Ein einzelner Commit lässt sich mit `git revert <hash>` zurücknehmen. Die Korrekturrunde 5 besteht aus `a26b972` (Fotos, WhatsApp-Schalter), `36a8102` (Inhalte, Mobil, SEO) und `c39557f` (Dokumentation, Messungen, Screenshots, Höhe der 3D-Leiste).
 
 WhatsApp ohne Revert abschalten: in `_build/site.config.mjs` `whatsappAktiv: false` setzen, `npm run build`, veröffentlichen. Beide Zustände sind getestet (`npm run test:e2e -- whatsapp`). Danach immer `npm run build`, damit HTML, Prüfwerte der Content-Security-Policy und Cache-Versionen wieder zusammenpassen, und die Tests wiederholen.
 

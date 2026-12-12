@@ -169,7 +169,7 @@ Gegenüber `a6dbd88`: 340 geänderte Dateien, davon 273 neu (darunter rund 190 S
 | `ef3650f`, `913dd54` | P4: Planungshilfen mit Tests, Einbindung, Vorschaubilder, Messungen |
 | `a26b972` | Korrekturrunde 5 (1): Fotos mit Rampe durch Zuschnitte ersetzt, alte Bildadressen bleiben erreichbar, WhatsApp-Schalter zentral |
 | `36a8102` | Korrekturrunde 5 (2 bis 8): Richtwerte, Prüfpunkte statt Normzusagen, Größenfinder-Hinweis, Sonderfall 80 mm, Mobil, SEO, Kopf der Planungshilfen, Kontaktfoto |
-| danach | Korrekturrunde 5 (9, 10): Sicherheits- und Rechtsdokumentation, Merge-Weg, Messungen, Screenshots, dieser Bericht (siehe `git log`) |
+| `c39557f` | Korrekturrunde 5 (9, 10): Sicherheits- und Rechtsdokumentation, Merge-Weg, 3D-Leiste ohne Layout-Verschiebung, Messungen, Screenshots, dieser Bericht |
 
 Nach Bereichen:
 

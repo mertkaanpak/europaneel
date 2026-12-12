@@ -13,3 +13,4 @@
 - Captcha des Formulardienstes bleibt wie bisher aus. Bei mehr Spam einschalten (eine Zeile je Formular), siehe `docs/SICHERHEIT.md`.
 - Ratgeber „Selbstaufbau oder Montage“ und „Reinigung und Wartung“: Bietet Europaneel Selbstaufbau an, und gibt es Herstellerangaben zur Reinigung? Erst dann schreiben wir die Artikel.
 - Referenzen: Dürfen Ort, Branche oder Kunde zu einzelnen Projekten genannt werden? Bis dahin stehen die Fotos ohne Projektangaben.
+- Planungshilfen (`/rechner/`): Regeln und Texte beruhen nur auf bereits veröffentlichten Richtwerten der Website. Bitte einmal fachlich gegenlesen (Hakan oder Mert), vor allem den Kältetechnik-Berater und die Beispielwerte im Größenfinder (Regaltiefe 0,5 m, Gang 0,9 m, Rangierbreite 1,6 m).

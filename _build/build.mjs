@@ -27,7 +27,7 @@ for (const f of ['assets/css/site.css', 'assets/css/calc.css']) {
 
 /* 1) Asset-Versionen (Cache-Busting – GitHub Pages cacht fest 10 Minuten) */
 const V = {};
-for (const a of ['assets/css/site.min.css', 'assets/css/calc.min.css', 'assets/js/main.js', 'assets/js/calc.js', 'assets/js/konfig/app.js']) {
+for (const a of ['assets/css/site.min.css', 'assets/css/calc.min.css', 'assets/js/main.js', 'assets/js/calc.js', 'assets/js/konfig/app.js', 'assets/js/tools.js']) {
   if (fs.existsSync(path.join(ROOT, a))) V[a] = hash(read(a));
 }
 

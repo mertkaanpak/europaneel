@@ -66,6 +66,7 @@ export const NAV = {
         { href: '/kuehlzellen-montage/', label: 'Planung & Montage', desc: 'Aufmaß, Lieferung, Aufbau', icon: 'hard-hat' },
         { href: '/referenzen/', label: 'Referenzen', desc: 'Projekte aus der Praxis', icon: 'images' },
         { href: '/ratgeber/', label: 'Ratgeber', desc: 'Kosten, Paneelstärke, Planung', icon: 'book-open' },
+        { href: '/rechner/', label: 'Rechner & Berater', desc: 'Größe, Paneelstärke, Strom, Kältetechnik', icon: 'calculator' },
       ] },
     ],
   },
@@ -95,7 +96,7 @@ export const FOOTER = {
     ] },
     { title: 'Service & Wissen', links: [
       ['/kuehlzellen-montage/', 'Planung & Montage'], ['/kalkulator.html', 'Kühlzellen-Konfigurator'], ['/kalkulator.html?modus=paneele', 'Paneel-Bestellliste'], ['/referenzen/', 'Referenzen'],
-      ['/branchen/', 'Branchen'], ['/ratgeber/', 'Ratgeber'],
+      ['/branchen/', 'Branchen'], ['/ratgeber/', 'Ratgeber'], ['/rechner/', 'Rechner & Berater'],
     ] },
     { title: 'Unternehmen', links: [
       ['/unternehmen/', 'Über Europaneel'], ['/kontakt.html', 'Kontakt & Anfahrt'], ['/impressum/', 'Impressum'],

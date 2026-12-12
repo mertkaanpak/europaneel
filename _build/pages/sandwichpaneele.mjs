@@ -116,6 +116,7 @@ ${konfigBand({
       <h2 id="staerke-t">Stärke und U-Wert</h2>
       <p class="lead mt-s">Je größer der Temperaturunterschied zwischen innen und außen, desto dicker das Paneel. Der U-Wert zeigt, wie viel Wärme pro Quadratmeter und Kelvin durch das Bauteil dringt. Kleiner ist besser.</p>
       <p class="mt-m">${linkArrow('Welche Stärke für welche Temperatur? Zum Ratgeber', '/ratgeber/paneelstaerke-kuehlzelle/')}</p>
+      <p class="mt-s">${linkArrow('Stärken vergleichen: Paneelstärken-Berater', '/rechner/paneelstaerke/')}</p>
     </div>
     <div data-reveal data-reveal-d="1">${cmp(['Paneelstärke', 'U-Wert (Größenordnung)'], [
       ['80 mm', 'ca. 0,23–0,27 W/(m²·K)'],

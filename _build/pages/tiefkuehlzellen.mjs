@@ -161,7 +161,7 @@ ${konfigBand({
 <section class="sec--sm"><div class="container">${related([
   { href: '/kuehlzellen/', tag: 'Pluskühlung', title: 'Kühlzellen nach Maß', text: 'Mit oder ohne Boden, Dreh- oder Schiebetür.' },
   { href: '/kaelteaggregate/', tag: 'Kältetechnik', title: 'Kälteaggregate', text: 'Monoblock, Huckepack oder Split im Vergleich.' },
-  { href: '/ratgeber/paneelstaerke-kuehlzelle/', tag: 'Ratgeber', title: 'Welche Paneelstärke?', text: 'Dämmstärke und U-Wert nach Temperatur.' },
+  { href: '/rechner/paneelstaerke/', tag: 'Planungshilfe', title: 'Paneelstärken-Berater', text: 'Stärke nach Solltemperatur einordnen.' },
   { href: '/kuehlhaustueren/', tag: 'Komponenten', title: 'Kühlraumtüren ab Lager', text: 'Dreh- und Schiebetüren für Kühl- und Tiefkühlräume.' },
   { href: '/ratgeber/kuehlzelle-fehler-vermeiden/', tag: 'Ratgeber', title: 'Häufige Fehler vermeiden', text: 'Boden, Tür und Abwärme richtig planen.' },
   { href: '/ratgeber/kuehlzelle-stromverbrauch/', tag: 'Ratgeber', title: 'Stromverbrauch einer Kühlzelle', text: 'Warum Tiefkühlung mehr Energie braucht.' },

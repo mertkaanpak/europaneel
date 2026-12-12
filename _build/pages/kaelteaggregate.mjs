@@ -130,6 +130,7 @@ ${konfigBand({
   { href: '/tiefkuehlzellen/', tag: 'Minusbereich', title: 'Tiefkühlzellen', text: 'Aggregate mit Abtaufunktion.' },
   { href: '/kuehlzellen-montage/', tag: 'Service', title: 'Planung & Montage', text: 'Aufstellort und Abwärme vorab klären.' },
   { href: '/kuehlhausbau/', tag: 'Projekte', title: 'Kühlhausbau', text: 'Kältetechnik für mehrzellige Anlagen.' },
+  { href: '/rechner/kaeltetechnik/', tag: 'Planungshilfe', title: 'Kältetechnik-Berater', text: 'Vier Fragen, eine Tendenz zur Bauform.' },
   { href: '/ratgeber/monoblock-oder-split/', tag: 'Ratgeber', title: 'Monoblock, Huckepack oder Split?', text: 'Die Bauformen ausführlich verglichen.' },
   { href: '/ratgeber/kuehlzelle-stromverbrauch/', tag: 'Ratgeber', title: 'Stromverbrauch einer Kühlzelle', text: 'Wovon der Energiebedarf abhängt.' },
 ])}</div></section>

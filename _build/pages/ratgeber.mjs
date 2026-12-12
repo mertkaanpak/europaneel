@@ -3,12 +3,15 @@
 // Keine Preise (der Weg zum Preis ist der Konfigurator), keine Verbrauchs- oder Leistungszahlen, keine Rampe, kein Anfahrschutz.
 // Vorgaben der Geschäftsführung vom 11.12.2026: Kühlzellen in 80/100/120 mm, Einzelverkauf Wand- und Dachpaneele 40 bis 120 mm,
 // Richtpreis des Konfigurators bezieht sich auf 100 mm, alle Türen auch für den Tiefkühlbereich, Zubehör auf Anfrage.
+import { WERKZEUGE } from './rechner.mjs';
 import { icon, pageHero, serviceHero, articleBody, readingTime, cmp, checks, note, faq, related, ctaBand, konfigBand, secHead, mediaCard, imgAlt } from '../lib.mjs';
 
 const PUB = '2026-10-05';   // Erstveröffentlichung der vier ersten Artikel
 const UPD = '2026-12-11';   // Überarbeitung und neue Artikel
 const meta = (html) => `<p class="meta-line"><span>${icon('clock')}${readingTime(html)} Min. Lesezeit</span><span>${icon('calendar-check')}Stand: Dezember 2026</span><span>${icon('building-2')}Europaneel GmbH</span></p>`;
 
+// Verweis auf eine Planungshilfe (/rechner/) im Fließtext
+const werkzeug = (titel, text, href, label) => `<aside class="toolband"><p><b>${titel}</b>${text}</p><a class="btn btn--dark btn--sm" href="${href}">${label}${icon('arrow-right')}</a></aside>`;
 // CTA im Fließtext: führt in den Konfigurator, ohne Preisangabe im Artikel
 const konfig = (text, href = '/kalkulator.html', label = 'Kühlzelle konfigurieren') => note('Richtpreis online', `<p>${text} <a href="${href}">${label}</a></p>`, '', 'calculator');
 
@@ -118,6 +121,7 @@ ${cmp(['Temperaturbereich (Raum)', 'Übliche Paneelstärken', 'Hinweis'], [
   ['Tiefkühlung, ca. −18 bis −25 °C', '100–150 mm', 'je nach Paneelsystem und Herstellerfreigabe'],
   ['Tiefere Temperaturen, unter −25 °C', 'nach Herstellerfreigabe', 'technische Prüfung im Einzelfall'],
 ], { label: 'Paneelstärke nach Temperaturbereich', note: 'Orientierungswerte aus technischen Datenblättern mehrerer Paneelhersteller, keine Auslegung. Welche Stärke für welche Temperatur zugelassen ist, legt der jeweilige Hersteller fest.' })}
+${werkzeug('Paneelstärken-Berater', 'Solltemperatur und Umgebung eingeben und 80, 100 und 120 mm mit dem Wärmestrom je Quadratmeter vergleichen.', '/rechner/paneelstaerke/', 'Berater öffnen')}
 <h2 id="europaneel">Welche Stärken Europaneel anbietet</h2>
 <p>Für <a href="/kuehlzellen/">Kühlzellen</a> und <a href="/tiefkuehlzellen/">Tiefkühlzellen</a> stehen bei uns 80, 100 und 120 mm zur Wahl. Im Konfigurator können Sie die Stärke auswählen oder offen lassen. Der Richtpreis bezieht sich auf 100 mm. Für 80 mm bzw. 120 mm kann sich der Preis ändern, das Angebot erstellen wir nach Prüfung. Für den Tiefkühlbereich sind in der Regel dickere Paneele als 80 mm nötig, das prüfen wir im Angebot.</p>
 <p>Im Einzelverkauf erhalten Sie <a href="/sandwichpaneele/">Sandwichpaneele</a> als Wandpaneel und als Dachpaneel in 40, 60, 80, 100 und 120 mm. Die Positionen mit Länge und Stückzahl stellen Sie in der <a href="/kalkulator.html?modus=paneele">Paneel-Bestellliste</a> zusammen.</p>
@@ -162,6 +166,7 @@ const planen = article({
 <p>Steht die Zelle im Gebäude oder im Freien? Im Freien brauchen Zelle und Technik Schutz vor Witterung und direkter Sonne. Baurechtliche Fragen klären Sie am besten frühzeitig mit dem Bauamt. Der Untergrund muss eben und tragfähig sein, Bodenelemente dürfen nur auf einer ebenen, waagerechten Fläche stehen. Zu Gebäudewänden und Decke sehen Hersteller einen Abstand vor, zum Beispiel mindestens 50 mm bei Plus- und 100 mm bei Minustemperaturen.</p>
 <h2 id="masse">3. Maße: Außen- und Innenmaß</h2>
 <p>Unterscheiden Sie zwischen Außenmaß (was der Raum hergeben muss) und Innenmaß (was Sie nutzen). Innen fehlt auf jeder Seite die Paneelstärke, bei 100-mm-Paneelen also 20 cm in Länge und Breite. Für die Höhe gilt: Raumhöhe minus Abstand zur Decke. Unser Konfigurator rechnet mit Außenmaßen und den verfügbaren Paneelhöhen von 2,10 bis 4,70 m. Sobald Sie eine Paneelstärke wählen, zeigt er die rechnerischen Innenmaße an.</p>
+${werkzeug('Größenfinder', 'Aus Regalmetern oder Europaletten das nötige Innenmaß und das Außenmaß für den Konfigurator berechnen.', '/rechner/kuehlzelle-groesse/', 'Größe berechnen')}
 <h2 id="boden">4. Boden</h2>
 <p>Für Pluskühlung können Sie zwischen Bodenelement und Aufstellung auf dem vorhandenen Boden wählen. Ohne Bodenelement fahren Rollwagen ebenerdig hinein. Mit Bodenelement ist die Zelle auch nach unten gedämmt und hat am Eingang eine Schwelle. Für Tiefkühlung ist ein gedämmter Boden immer vorgesehen. Nennen Sie uns außerdem, was auf dem Boden stehen und fahren soll, zum Beispiel Regale, Hubwagen oder Paletten. Die Ausführung prüfen wir im Angebot.</p>
 <h2 id="tuer">5. Tür: Position, Breite, Anschlag</h2>
@@ -267,6 +272,7 @@ ${cmp(['', 'Huckepack', 'Monoblock', 'Split'], [
   ['Installation', 'gering, keine Kältemittelleitungen vor Ort', 'gering, keine Kältemittelleitungen vor Ort', 'höher, Leitungen durch zertifiziertes Fachpersonal'],
   ['Typisch für', 'kleinere und mittlere Zellen', 'kleinere und mittlere Zellen', 'großen Kältebedarf, warme Aufstellräume, Kühlhäuser'],
 ], { label: 'Vergleich der Aggregat-Bauformen' })}
+${werkzeug('Kältetechnik-Berater', 'Vier Fragen zu Aufstellort, Abwärme, Geräusch und Kältebedarf zeigen, welche Bauform zu Ihren Angaben passt.', '/rechner/kaeltetechnik/', 'Berater öffnen')}
 <h2 id="auswahl">Woran sich die Wahl entscheidet</h2>
 <h3 id="kaeltebedarf">Kältebedarf</h3>
 <p>Volumen, Solltemperatur, Häufigkeit der Türöffnungen und die Menge täglich eingelagerter Ware bestimmen, wie viel Kälteleistung nötig ist. Das Volumen allein reicht für die Auswahl nicht aus. Deshalb nennt der Konfigurator kein Aggregatmodell, sondern nimmt Ihren Wunsch und die Randbedingungen für das Angebot auf.</p>
@@ -357,6 +363,7 @@ ${note('Warum hier keine Zahl steht', '<p>Zwei Zellen mit gleichen Maßen könne
 <p>Ein Kälteaggregat erzeugt keine Kälte, es transportiert Wärme aus der Zelle nach draußen. Je mehr Wärme in die Zelle gelangt, desto länger läuft das Aggregat. Die Wärme kommt auf fünf Wegen hinein.</p>
 <h2 id="daemmung">1. Dämmung: Paneelstärke und Fläche</h2>
 <p>Durch Wände, Decke und Boden fließt ständig Wärme, auch wenn die Tür geschlossen bleibt. Wie viel, bestimmen die Paneelfläche und der U-Wert des Paneels. Dickere Paneele lassen weniger Wärme durch. Wie der U-Wert zu lesen ist, zeigt der Ratgeber <a href="/ratgeber/paneelstaerke-kuehlzelle/">Welche Paneelstärke braucht eine Kühlzelle?</a></p>
+${werkzeug('Stromverbrauchsrechner', 'Den Wärmestrom durch die Hülle Ihrer Zelle abschätzen und Stromkosten aus den Daten Ihres Aggregats berechnen. Schätzwerte mit offenen Annahmen.', '/rechner/kuehlzelle-stromverbrauch/', 'Rechner öffnen')}
 <h2 id="differenz">2. Temperaturdifferenz: Solltemperatur und Umgebung</h2>
 <p>Der Wärmestrom durch die Hülle wächst mit dem Unterschied zwischen Innen- und Außentemperatur. Eine Tiefkühlzelle arbeitet gegen eine deutlich größere Differenz als eine Kühlzelle. Dieselbe Zelle braucht neben einer warmen Küche mehr Energie als in einem kühlen Lager. Die Umgebung gehört deshalb genauso in die Planung wie die Solltemperatur.</p>
 <h2 id="tuer">3. Türöffnungen</h2>
@@ -474,6 +481,10 @@ const hub = {
   <div class="mcards" style="margin-top:0">${ARTICLES.map((a, i) => mediaCard({ href: a.path, photo: a.photo, pos: a.pos, alt: '', title: a.article.headline, text: `<span class="sol__tag">${a.topic}</span><br>${a.teaser}`, more: 'Artikel lesen', d: i % 3 })).join('')}</div>
 </div></section>
 ${konfigBand({ title: 'Vom Wissen zum Richtpreis.', text: 'Im Konfigurator wählen Sie Kühlart, Maße, Boden, Paneelstärke und Tür. Der Netto-Richtpreis für Paneele und Tür steht sofort daneben, die Zelle sehen Sie in 3D und im Grundriss.' })}
+<section class="sec" aria-labelledby="tools-t"><div class="container">
+  ${secHead({ eyebrow: 'Planungshilfen', id: 'tools-t', title: 'Rechner und Berater', text: 'Vier Werkzeuge für die Fragen vor der Anfrage. Sie rechnen im Browser, ohne Registrierung, mit offenen Annahmen.' })}
+  <div class="tool-cards">${WERKZEUGE.map((w, i) => `<a class="card card--link tool-card" href="${w.p.path}" data-reveal${i % 2 ? ' data-reveal-d="1"' : ''}><span class="card__icon">${icon(w.ic)}</span><h3>${w.name}</h3><p>${w.text}</p><span class="link-arrow">Öffnen${icon('arrow-right')}</span></a>`).join('')}</div>
+</div></section>
 <section class="sec sec--surface" aria-labelledby="glos-t"><div class="container split">
   <div>${secHead({ eyebrow: 'Glossar', id: 'glos-t', title: 'Begriffe kurz erklärt', stack: true, text: 'Kühlzelle, Kühlraum, Kühlhaus: Die drei Begriffe werden oft gleich verwendet. Hier steht, was jeweils gemeint ist.' })}</div>
   <dl class="glossary" data-reveal>${GLOSSAR.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl>

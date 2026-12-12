@@ -20,4 +20,11 @@ const res = await build({
 });
 const lic = (p) => { try { return fs.readFileSync(path.join(ROOT, 'node_modules', p), 'utf8'); } catch (e) { return '(Lizenzdatei nicht gefunden)'; } };
 fs.writeFileSync(path.join(out, 'LIZENZEN.txt'), `Drittanbieter-Software im Kühlzellen-Konfigurator von europaneel.de (lokal ausgeliefert, keine Fremdserver)\n\n=== three.js ===\n${lic('three/LICENSE')}\n\n=== jsPDF ===\n${lic('jspdf/LICENSE')}\n\n=== fflate (in jsPDF enthalten) ===\n${lic('fflate/LICENSE')}\n`);
+// Planungshilfen (/rechner/): eine kleine Datei ohne Nachladen, klassisches Skript mit defer
+const tools = await build({
+  entryPoints: [path.join(ROOT, '_build/src/tools/app.js')], outfile: path.join(ROOT, 'assets/js/tools.js'),
+  bundle: true, format: 'iife', minify: true, target: ['es2019'], legalComments: 'none', metafile: true, logLevel: 'warning',
+  banner: { js: '/* (c) Europaneel GmbH, Bottrop – Planungshilfen (Größenfinder, Paneelstärke, Wärmestrom, Kältetechnik). Urheberrechtlich geschützt. */' },
+});
+Object.assign(res.metafile.outputs, tools.metafile.outputs);
 for (const [f, m] of Object.entries(res.metafile.outputs)) console.log(`${path.relative(ROOT, path.resolve(f)).replace(/\\/g, '/')}  ${(m.bytes / 1024).toFixed(1)} kB`);

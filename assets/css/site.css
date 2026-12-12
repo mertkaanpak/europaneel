@@ -1209,6 +1209,68 @@ html:not(.js) :is(.kp__seg,.kp__ctl){display:none}
 @media (min-width:1024px){.related-4 .related{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (min-width:640px) and (max-width:1023px){.related-4 .related{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
+/* 12b · Planungshilfen (Rechner und Berater unter /rechner/) -----------------
+   Formular links, Ergebnis rechts auf dunkler Fläche. Das Ergebnis steht bereits im HTML (Startwerte),
+   das Skript aktualisiert es nur. Keine Animation, keine Verschiebung beim Laden. */
+.tool{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,3vw,48px);align-items:start}
+.tool__form{display:grid;gap:1.2rem;background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(20px,2.4vw,32px);box-shadow:var(--shadow-card)}
+.tool__form h2,.tool__form h3{font-size:1.2rem;line-height:1.3}
+.tool__form>p{color:var(--steel-600);font-size:.95rem;line-height:1.55}
+.tool__row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.tool__grp{display:grid;gap:1.2rem}
+.tool__grp[hidden]{display:none}
+.tool .unit{font-weight:400;color:var(--steel-500);font-size:.86rem}
+.tool .field.is-invalid .err{display:block}
+.tool__foot{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:1.1rem}
+.tool__foot p{font-size:.84rem;color:var(--steel-500);max-width:44ch}
+.tool__out{position:sticky;top:calc(var(--hdr) + 20px);background:var(--graphite);color:var(--on-dark-2);border-radius:var(--r-lg);padding:clamp(22px,2.6vw,38px);min-height:300px;display:grid;grid-template-columns:minmax(0,1fr);gap:.9rem;align-content:start;min-width:0}
+.tool__cta .btn{white-space:normal;text-align:center;max-width:100%}
+.tool__out+.tool__out,.tool__stack{display:grid;gap:clamp(20px,3vw,32px)}
+.tool__stack .tool__out{position:static}
+.tool__kicker{font-size:var(--fs-xs);font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--red-on-dark)}
+.tool__big{font-family:var(--font-head);font-weight:800;font-size:clamp(1.7rem,2vw + 1rem,2.6rem);line-height:1.12;color:#fff;letter-spacing:-.01em}
+.tool__sub{font-size:.95rem;color:var(--on-dark-3);margin-top:-.4rem}
+.tool__text{font-size:1rem;line-height:1.6;color:var(--on-dark-2)}
+.tool__dl{display:grid;border-top:1px solid var(--line-dark)}
+.tool__dl>div{display:flex;gap:1rem;justify-content:space-between;align-items:baseline;padding:.7rem 0;border-bottom:1px solid var(--line-dark)}
+.tool__dl dt{font-size:.92rem;color:var(--on-dark-3)}
+.tool__dl dd{font-weight:600;color:#fff;text-align:right}
+.tool__dl:empty{display:none}
+.tool__weg,.tool__fine{font-size:.88rem;line-height:1.55;color:var(--on-dark-3)}
+.tool__weg b{color:var(--on-dark-2);font-weight:600}
+.tool__hint{border-left:3px solid var(--frost-on-dark);background:rgba(255,255,255,.06);padding:12px 14px;border-radius:0 var(--r-sm) var(--r-sm) 0;font-size:.92rem;line-height:1.55;color:var(--on-dark-2)}
+.tool__hint--warnung{border-left-color:var(--red-on-dark)}
+.tool__hint b{color:#fff}
+.tool__cta{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.3rem}
+.tool__leer{font-size:1.02rem;line-height:1.6;color:var(--on-dark-2);align-self:center}
+.tool__lt{font-weight:600;color:#fff;font-size:.95rem;margin-bottom:-.3rem}
+.tool__gruende{list-style:none;padding:0;display:grid;gap:.5rem}
+.tool__gruende li{position:relative;padding-left:1.15rem;font-size:.95rem;line-height:1.55}
+.tool__gruende li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:2px;background:var(--red-on-dark)}
+.tool__out .table-wrap{border-color:var(--line-dark);background:transparent}
+.tool__tab{min-width:520px;font-size:.9rem}
+.tool__tab th,.tool__tab td{padding:10px 12px;border-bottom-color:var(--line-dark);color:var(--on-dark-2)}
+.tool__tab thead th{background:rgba(255,255,255,.06);color:#fff;border-bottom-color:var(--line-dark);font-size:.86rem;white-space:normal}
+.tool__tab tbody th{background:var(--graphite);color:#fff;min-width:76px}
+.tool__tab tr[data-lage="ueblich"] td:first-of-type{color:#fff;font-weight:600}
+.tool-fragen{display:grid;gap:1.4rem}
+.tool-fragen .choices{display:grid;gap:8px}
+.tool-fragen .choice span{width:100%;min-height:48px;padding:10px 14px;line-height:1.4;align-items:flex-start}
+.tool-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,24px)}
+.tool-card{display:flex;flex-direction:column;gap:.6rem;height:100%;text-decoration:none}
+.tool-card h3{font-size:1.25rem}
+.tool-card .link-arrow{margin-top:auto;align-self:flex-start}
+.tool-card__kann{font-size:.88rem;color:var(--steel-500)}
+.annahmen{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,48px)}
+.annahmen h3{font-size:1.1rem;margin-bottom:.6rem}
+.annahmen ul{padding-left:1.1rem;display:grid;gap:.5rem;color:var(--steel-700);font-size:.97rem;line-height:1.6}
+.toolband{display:flex;flex-wrap:wrap;gap:1rem 1.5rem;align-items:center;justify-content:space-between;border:1px solid var(--line);border-left:3px solid var(--red);border-radius:0 var(--r-md) var(--r-md) 0;background:var(--surface);padding:18px 22px;margin-block:1.6rem}
+.toolband p{margin:0;max-width:60ch;font-size:.98rem;line-height:1.55}
+.toolband b{display:block;font-family:var(--font-head);font-size:1.05rem}
+@media (max-width:1023px){.tool{grid-template-columns:minmax(0,1fr)}.tool__out{position:static;min-height:0}.annahmen{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:639px){.tool__row,.tool-cards{grid-template-columns:minmax(0,1fr)}.tool__tab{min-width:0}.tool__tab th:nth-child(3),.tool__tab td:nth-child(3){display:none}.tool__tab th,.tool__tab td{padding:9px 8px}.tool__dl>div{flex-direction:column;gap:.15rem}.tool__dl dd{text-align:left}}
+@media print{.tool__out{background:#fff;color:#000;border:1px solid #999}.tool__big,.tool__dl dd,.tool__kicker{color:#000}}
+
 /* 13 · Bewegung ------------------------------------------------------------
    Grundsatz: Inhalte sind ohne JavaScript, im Druck und bei reduzierter Bewegung immer sichtbar.
    main.js versteckt nur Elemente, die beim Start unterhalb des Sichtfelds liegen (.rv), und blendet sie

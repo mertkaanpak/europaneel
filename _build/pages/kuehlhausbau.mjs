@@ -136,7 +136,7 @@ ${konfigBand({
   { href: '/kuehlhaustueren/', tag: 'Komponenten', title: 'Schiebetüren ab Lager', text: 'Formate für breite Öffnungen.' },
   { href: '/tiefkuehlzellen/', tag: 'Minusbereich', title: 'Tiefkühlzellen', text: 'Boden, Tür und Druckausgleich.' },
   { href: '/sandwichpaneele/', tag: 'Komponenten', title: 'Sandwichpaneele', text: 'Isolierpaneele ab Lager Bottrop.' },
-  { href: '/ratgeber/kuehlzelle-planen/', tag: 'Ratgeber', title: 'Kühlzelle planen: Checkliste', text: 'Was vor dem Aufmaß geklärt sein sollte.' },
+  { href: '/rechner/', tag: 'Planungshilfen', title: 'Rechner und Berater', text: 'Größe, Paneelstärke, Strom, Kältetechnik.' },
   { href: '/branchen/', tag: 'Branchen', title: 'Kühlräume nach Branche', text: 'Anforderungen von Gastronomie bis Handel.' },
 ])}</div></section>
 

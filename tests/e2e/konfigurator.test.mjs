@@ -366,7 +366,7 @@ test('Touch-Ziele mobil mindestens 44 px (Bedienelemente des Konfigurators)', as
 });
 
 test('Barrierefreiheit (axe-core, WCAG 2.2 A/AA) in allen Schritten und Dialogen', async () => {
-  const p = await oeffne(); await warte3d(p); await p.addScriptTag({ content: AXE });
+  const p = await oeffne(); await warte3d(p); await p.evaluate(AXE); // über die Testschnittstelle, weil die Content-Security-Policy eingeschleuste Inline-Skripte blockiert
   const lauf = async (name) => {
     const r = await p.evaluate(async () => { const x = await window.axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] } }); return x.violations.map((v) => `${v.id} (${v.impact}): ${v.nodes.slice(0, 3).map((n) => n.target.join(' ')).join(' ; ')}`); });
     assert.deepEqual(r, [], name);

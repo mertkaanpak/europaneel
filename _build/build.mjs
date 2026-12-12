@@ -61,9 +61,30 @@ write('assets/icons.svg', sprite);
 const spriteV = hash(sprite);
 
 /* 4) Seiten schreiben */
+// Content-Security-Policy als Meta-Element (GitHub Pages erlaubt keine eigenen Antwort-Header): Skripte nur von der eigenen
+// Adresse, die wenigen Inline-Skripte sind über ihren SHA-256-Wert freigegeben (kein 'unsafe-inline', kein eval).
+// Erlaubt bleiben nur die bereits eingebundenen Dienste: Formularversand (formsubmit.co), Google Maps nach Zustimmung,
+// optional die Statistik, falls in site.config.mjs eine Mess-ID hinterlegt wird.
+function mitCsp(html) {
+  const hashes = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => `'sha256-${crypto.createHash('sha256').update(m[1], 'utf8').digest('base64')}'`);
+  const ga = SITE.ga4 ? ' https://www.googletagmanager.com' : '';
+  const csp = [
+    "default-src 'self'",
+    `script-src 'self'${hashes.length ? ' ' + [...new Set(hashes)].join(' ') : ''}${ga}`,
+    "style-src 'self' 'unsafe-inline'",
+    `img-src 'self' data: blob:${SITE.ga4 ? ' https://*.google-analytics.com https://www.googletagmanager.com' : ''}`,
+    "font-src 'self'",
+    `connect-src 'self'${SITE.ga4 ? ' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com' : ''}`,
+    'frame-src https://maps.google.com https://www.google.com',
+    `form-action 'self' https://formsubmit.co ${SITE.url}`,
+    "base-uri 'self'", "object-src 'none'", "worker-src 'self' blob:",
+  ].join('; ');
+  return html.replace('<meta charset="utf-8">', `<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="${csp}">`);
+}
 const out = new Map();
 for (const r of rendered) {
-  const html = r.html.replaceAll(SPRITE_V, spriteV);
+  const html = mitCsp(r.html.replaceAll(SPRITE_V, spriteV));
   const file = outFile(r.page.path);
   write(file, html);
   out.set(file, { ...r, html });

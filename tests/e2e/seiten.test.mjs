@@ -61,7 +61,7 @@ test('Barrierefreiheit (axe-core, WCAG 2.2 A/AA) auf allen Seiten, Desktop und M
   for (const breite of ['desktop', 'mobil']) {
     const p = await e.page(breite, { reducedMotion: 'reduce' });
     for (const s of SEITEN) {
-      await p.goto(e.base + s, { waitUntil: 'load' }); await p.addScriptTag({ content: AXE });
+      await p.goto(e.base + s, { waitUntil: 'load' }); await p.evaluate(AXE); // über die Testschnittstelle, weil die Content-Security-Policy eingeschleuste Inline-Skripte blockiert
       const v = await p.evaluate(async () => { const x = await window.axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] } }); return x.violations.map((y) => `${y.id} (${y.impact}): ${y.nodes.slice(0, 3).map((n) => n.target.join(' ')).join(' ; ')}`); });
       (bericht.seiten[s] ||= {})['axe_' + breite] = v.length;
       for (const x of v) fehler.push(`${s} [${breite}] ${x}`);

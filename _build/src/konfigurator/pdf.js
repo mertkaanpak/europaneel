@@ -100,10 +100,10 @@ export async function erzeugePdf(d) {
 
   /* Konfiguration */
   let gruppe = '';
-  for (const [g, k, v] of d.zeilen) { if (d.tabelle && g === 'Paneel-Bestellliste') continue; if (g !== gruppe) { gruppe = g; y += 2; titel(g); } zeile(k, v); }
+  for (const [g, k, v] of d.zeilen) { if (d.tabelle && g === 'Paneel-Bestellliste') continue; if (g !== gruppe) { gruppe = g; y += 7; titel(g); } zeile(k, v); }
 
   /* Preisübersicht */
-  y += 4; titel(d.preis.ok ? (d.preis.multi ? 'Richtwert der Einzelzellen (netto, unverbindlich)' : 'Richtpreis (netto, unverbindlich)') : 'Preisübersicht');
+  y += 7; titel(d.preis.ok ? (d.preis.multi ? 'Richtwert der Einzelzellen (netto, unverbindlich)' : 'Richtpreis (netto, unverbindlich)') : 'Preisübersicht');
   for (const p of d.preis.positionen) zeile(p.label, p.wert, { kb: 120, rechts: true });
   zeile(d.preis.ok ? (d.preis.multi ? 'Summe der Einzelzellen netto (Richtwert ohne Trennwand- und Verbindungsdetails)' : 'Richtpreis netto, Paneelstärke 100 mm (Positionen mit Preis)') : 'Gesamt', d.preis.ok ? d.preis.gesamtText : 'Preis auf Anfrage', { kb: 120, rechts: true, fett: true });
   if (d.preis.ok) zeile('inkl. 19 % MwSt.', d.brutto(d.preis.cent), { kb: 120, rechts: true });

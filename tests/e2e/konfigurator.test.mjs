@@ -438,3 +438,25 @@ test('Danke-Seite: zeigt die Konfigurationsnummer aus der Adresse, weist Fremdte
   assert.equal(await p.locator('[data-danke-code]').textContent(), 'EP-261211-ZZ9ZZ');
   assert.deepEqual(p.errors, []); await zu(p);
 });
+
+test('Preisleiste: Preis und Schaltflächen überlappen in keinem Schritt (320 bis 1440 px, auch bei sechsstelligem Preis)', async () => {
+  const fehler = [];
+  for (const view of ['klein', 'mobil', 'tablet', 'desktop']) {
+    const p = await oeffne(view);
+    for (const gross of [false, true]) {
+      if (gross) await p.evaluate(() => { window.EPKonfig.setze({ art: 'tief' }); window.EPKonfig.setzeZelle(0, { L: 30, B: 30 }); });
+      for (const s of ['einsatz', 'masse', 'tueren', 'technik', 'abschluss']) {
+        await p.evaluate((id) => window.EPKonfig.geheZu(id), s); await p.waitForTimeout(60);
+        const r = await p.evaluate(() => {
+          const a = document.querySelector('.kpreis__w').getBoundingClientRect(); const vw = document.documentElement.clientWidth;
+          const kn = [...document.querySelectorAll('.kfg__price button')].filter((b) => b.offsetParent).map((b) => b.getBoundingClientRect());
+          return { preis: document.querySelector('.kpreis__w').textContent, ueber: kn.some((k) => !(k.left >= a.right - 1 || k.right <= a.left + 1)), raus: a.left < 0 || kn.some((k) => k.right > vw + 1) || a.right > vw + 1 };
+        });
+        if (r.ueber) fehler.push(`${view} ${s}: Preis ${r.preis} liegt unter einer Schaltfläche`);
+        if (r.raus) fehler.push(`${view} ${s}: Preisleiste ragt aus dem Bildschirm`);
+      }
+    }
+    await zu(p);
+  }
+  assert.deepEqual(fehler, []);
+});

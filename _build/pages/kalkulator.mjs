@@ -223,7 +223,7 @@ export default {
       <div class="kfg__nav">
         <button type="button" class="btn btn--ghost-light" data-akt="zurueck" hidden>${icon('chevron-left')}<span>Zurück</span></button>
         <button type="button" class="btn btn--primary" data-akt="weiter"><span data-weiter-label>Weiter</span><span class="kweiter-kurz">Weiter</span>${icon('arrow-right')}</button>
-        <button type="button" class="btn btn--primary" data-akt="anfrage" hidden>${icon('send')}<span>Angebot anfordern</span></button>
+        <button type="button" class="btn btn--primary" data-akt="anfrage" hidden>${icon('send')}<span class="kanfrage-lang">Angebot anfordern</span><span class="kanfrage-kurz">Anfragen</span></button>
       </div>
     </div>
   </div>

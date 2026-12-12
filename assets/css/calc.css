@@ -36,7 +36,7 @@ html:not(.js) .kfg-js{display:none}
 .kstep.is-aktiv .kstep__n{background:var(--red);border-color:var(--red);color:#fff}
 .kfg__fort{height:2px;background:var(--k-line);border-radius:2px;margin-top:10px;overflow:hidden}
 .kfg__fort i{display:block;height:100%;background:var(--red);transform-origin:left;transform:scaleX(.2);transition:transform .45s var(--ease)}
-.kfg__jetzt,.kweiter-kurz{display:none}
+.kfg__jetzt,.kweiter-kurz,.kanfrage-kurz{display:none}
 .kfg__tools{display:flex;gap:6px;flex:none;align-self:flex-start}
 .ktool{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:.4rem .8rem;border:1px solid var(--k-line);border-radius:var(--r-sm);background:#fff;color:var(--steel-700);font-size:.85rem;font-weight:600;transition:border-color .2s,color .2s}
 .ktool:hover{border-color:var(--ink);color:var(--ink)}
@@ -325,7 +325,9 @@ html:not(.js) .kfg-js{display:none}
   .kfg__stats,.kfg__disc{display:none}
   .kfg__main{gap:10px}
   [data-weiter-label]{display:none}
-  .kweiter-kurz{display:inline}
+  .kweiter-kurz,.kanfrage-kurz{display:inline}
+  /* Letzter Schritt am Smartphone: kurze Beschriftung, damit der Preis nicht unter den Schaltflächen liegt */
+  .kanfrage-lang{display:none}
   .kfg__panel{padding:16px 14px}
   .kopts--2,.kbsp,.kgrp--2,.kgrp--3,.incl--calc{grid-template-columns:minmax(0,1fr)}
   .kview__bar{padding:8px;gap:5px}

@@ -15,7 +15,7 @@ export function saetze(html) {
 }
 const PAARE = [['/kaelteaggregate/', '/ratgeber/monoblock-oder-split/'], ['/kaelteaggregate/', '/rechner/kaeltetechnik/'], ['/ratgeber/monoblock-oder-split/', '/rechner/kaeltetechnik/'], ['/kuehlhaustueren/', '/ratgeber/kuehlraumtuer-planen/'], ['/ratgeber/paneelstaerke-kuehlzelle/', '/rechner/paneelstaerke/'], ['/sandwichpaneele/', '/rechner/paneelstaerke/'], ['/sandwichpaneele/', '/ratgeber/paneelstaerke-kuehlzelle/'], ['/ratgeber/kuehlzelle-stromverbrauch/', '/rechner/kuehlzelle-stromverbrauch/']];
 // Seitenstandard (Fußzeile der Werkzeuge, CTA-Bänder), der bewusst gleich ist
-const STANDARD = /Cookie|Urheber|schriftliche[ns]? Angebot|Jetzt anfragen|Kühlzelle konfigurieren|Richtpreis sofort|ohne Registrierung|Mo–Fr|Europaneel GmbH/;
+const STANDARD = /Maßgeblich ist das Datenblatt|Richtpreis im Konfigurator bezieht sich|Cookie|Urheber|schriftliche[ns]? Angebot|Jetzt anfragen|Kühlzelle konfigurieren|Richtpreis sofort|ohne Registrierung|Mo–Fr|Europaneel GmbH/;
 const art = process.argv[2] || 'paare';
 if (art === 'paare') {
   for (const [a, b] of PAARE) { const A = saetze(lies(a)), B = saetze(lies(b)); const g = [...A].filter((s) => B.has(s) && !STANDARD.test(s)); console.log(`\n${a} ↔ ${b}: ${g.length} identische Sätze`); for (const s of g) console.log('   · ' + s); }

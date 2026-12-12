@@ -1,12 +1,12 @@
 # Cross-Browser-Prüfung
 
-Stand: 12.12.2026, 11:22:07. Werkzeug: Playwright 1.66.0, `node tests/tools/cross-browser.mjs`. Lokale Vorschau, fremde Server blockiert.
+Stand: 12.12.2026, 16:32:15. Werkzeug: Playwright 1.66.0, `node tests/tools/cross-browser.mjs`. Lokale Vorschau, fremde Server blockiert.
 
 | Motor | Version | Status | Seitenaufrufe | Dauer |
 |---|---|---|---:|---:|
-| Chrome (Chromium) | 158.0.8127.108 | alle Prüfungen bestanden | 70 | 227 s |
-| Firefox (Gecko) | 162.0 | alle Prüfungen bestanden | 70 | 208 s |
-| WebKit (Safari-Motor) | 27.2 | alle Prüfungen bestanden | 70 | 224 s |
+| Chrome (Chromium) | 158.0.8127.108 | alle Prüfungen bestanden | 70 | 235 s |
+| Firefox (Gecko) | 162.0 | alle Prüfungen bestanden | 70 | 214 s |
+| WebKit (Safari-Motor) | 27.2 | alle Prüfungen bestanden | 70 | 231 s |
 
 ## Prüfungen
 
@@ -41,6 +41,10 @@ Stand: 12.12.2026, 11:22:07. Werkzeug: Playwright 1.66.0, `node tests/tools/cros
 | Konfigurator mobil: keine Konsolenfehler | bestanden | bestanden | bestanden |
 | Kontaktformular: Pflichtfelder greifen, Karte lädt erst nach Zustimmung | bestanden | bestanden | bestanden |
 | Planungshilfen: Größenfinder rechnet bei Eingabe neu, Kältetechnik-Berater zeigt eine Tendenz | bestanden | bestanden | bestanden |
+| Mobil 390 px: 3D-Steuerleiste vollständig sichtbar, nichts abgeschnitten, kein Wischen | bestanden | bestanden | bestanden |
+| Mobil 390 und 320 px: Vergleichstabellen als Karten, keine Spalte außerhalb des Bildschirms | bestanden | bestanden | bestanden |
+| Mobil 320 px: Leistungsseiten und Übersicht der Planungshilfen ohne Überlauf und ohne abgeschnittenen Kopfbereich | bestanden | bestanden | bestanden |
+| Tiefkühlung mit 80 mm: Sonderfall-Hinweis mit Bestätigung, Preis unverändert | bestanden | bestanden | bestanden |
 
 3D-Ansicht im Konfigurator je Motor (Desktop / Mobil): Chrome (Chromium): 3d / 3d · Firefox (Gecko): 3d / 3d · WebKit (Safari-Motor): 3d / 3d. „3d“ = WebGL-Ansicht, „ersatz“ = isometrische 2D-Darstellung, weil der Test-Browser kein WebGL bereitstellt.
 
@@ -60,3 +64,11 @@ Stand: 12.12.2026, 11:22:07. Werkzeug: Playwright 1.66.0, `node tests/tools/cros
 
 - Firefox meldet im unsichtbaren Testfenster „Skipped ViewTransition due to document being hidden“. Das ist ein Hinweis des Browsers zur weichen Überblendung zwischen Seiten, kein Fehler der Seite. In einem sichtbaren Fenster tritt er nicht auf. Die Prüfung blendet diese Meldung aus.
 - Browser ohne Unterstützung für die Überblendung zwischen Seiten wechseln die Seite wie gewohnt.
+## Hinweise ohne Handlungsbedarf
+
+- Firefox meldet im unsichtbaren Testfenster „Skipped ViewTransition due to document being hidden“. Das ist ein Hinweis des Browsers zur weichen Überblendung zwischen Seiten, kein Fehler der Seite. In einem sichtbaren Fenster tritt er nicht auf. Die Prüfung blendet diese Meldung aus.
+- Browser ohne Unterstützung für die Überblendung zwischen Seiten wechseln die Seite wie gewohnt.
+
+## Korrekturrunde 5 (12.12.2026)
+
+Vier Prüfungen sind neu und laufen in allen drei Motoren: 3D-Steuerleiste bei 390 px (alle neun Schaltflächen sichtbar, zwei Zeilen, kein Wischen), Vergleichstabellen als Karten bei 390 und 320 px, Leistungsseiten und Übersicht der Planungshilfen bei 320 px ohne Überlauf, Sonderfall 80 mm im Tiefkühlbereich. Damit sind es 33 Prüfungen je Browser. Bilder: `docs/screens/cross-browser/*-3d-steuerung-390.jpg` und `*-tabelle-karten-390.jpg`.

@@ -26,7 +26,10 @@ Der Build bricht mit Fehlerliste ab, wenn z. B. ein Link ins Leere zeigt, ein Ti
 - **Konfigurator:** `src/konfigurator/` (Katalog der Optionen in `katalog.js`), gebündelt nach `../assets/js/konfig/`
 - **Planungshilfen (`/rechner/`):** Rechenlogik `src/tools/logik.js`, Darstellung `src/tools/ansicht.js`, Seiten `pages/rechner.mjs`, gebündelt nach `../assets/js/tools.js`
 - **Content-Security-Policy:** entsteht in `build.mjs` (`mitCsp`). Nach jeder Änderung an einem Inline-Skript neu bauen
-- **Fotos:** Originale in `src-img/`, Beschreibungen in `images.mjs`
+- **Fotos:** Originale in `src-img/`, Beschreibungen in `images.mjs`. Zuschnitte (zwei Fotos, Rampe nicht mehr im Bild) erzeugt `python _build/zuschnitt.py`, die Originale bleiben unverändert
+- **WhatsApp:** ein Schalter `whatsappAktiv` in `site.config.mjs` für alle Elemente. In Seiten nur `waLink()`, `waText()` und `WA` aus `lib.mjs` verwenden
+- **Vergleichstabellen:** immer über `cmp()` aus `lib.mjs` erzeugen. Der Baustein setzt die Spaltennamen je Zelle (`data-l`), daraus entsteht unter 600 px die Kartenform
+- **Doppelte Sätze und Normverweise prüfen:** `node tests/tools/textvergleich.mjs paare` bzw. `normen`
 
 ## Regeln
 

@@ -1,7 +1,7 @@
 // Vorher/Nachher-Screenshots aller Hauptseiten (Desktop 1440, Tablet 768, Mobil 390) und der Konfigurator-Ansichten.
 // „Vorher“ = veröffentlichter Stand origin/main (a6dbd88), wird einmalig nach _work/vorher entpackt:
 //   git archive a6dbd88 | tar -x -C _work/vorher
-// Aufruf: node tests/tools/vorher-nachher.mjs [vorher] [nachher] [konfig] [review]
+// Aufruf: node tests/tools/vorher-nachher.mjs [vorher] [nachher] [konfig] [mobil] [review]
 //   → docs/screens/vorher, docs/screens/nachher (erster Bildschirm je Seite), docs/screens/konfigurator,
 //     mit „review“ zusätzlich ganze Seiten nach _work/review (zur Sichtprüfung, nicht versioniert).
 import fs from 'node:fs';
@@ -117,6 +117,36 @@ if (will('konfig')) {
       await ctx.close();
     } catch (err) { console.log('PDF-Vorschau nicht abbildbar:', String(err.message).split('\n')[0]); }
   }
+}
+
+// Korrekturrunde 5: Ansichten am Smartphone, die in der Teamprüfung bemängelt wurden (3D-Steuerung, Tabellen, 320 px), und neue Hinweise
+if (will('mobil')) {
+  const ziel = dir('docs/screens/nachher');
+  const zu = async (p, sel, dy = -90) => { await p.locator(sel).first().scrollIntoViewIfNeeded(); await p.evaluate(([s, d]) => { const el = document.querySelector(s); scrollTo(0, Math.max(0, el.getBoundingClientRect().top + scrollY + d)); }, [sel, dy]); await p.waitForTimeout(350); };
+  for (const w of [390, 360, 320]) {
+    const ctx = await kontext(w, w === 320 ? 640 : 844, base); const p = await ctx.newPage();
+    const shot = async (n) => { await p.screenshot({ path: path.join(ziel, `${n}-${w}.jpg`), ...jpg }); console.log('mobil', n, w); };
+    await p.goto(base + '/kalkulator.html', { waitUntil: 'load' }); await p.waitForFunction(() => window.EPKonfig, null, { timeout: 15000 });
+    await p.waitForFunction(() => document.querySelector('[data-view="3d"]').dataset.modus === '3d', null, { timeout: 30000 }).catch(() => console.log('3D nicht geladen', w));
+    await zu(p, '.kfg__views, .kfg__stage', -70); await p.waitForTimeout(600); await shot('konfigurator-3d-steuerung');
+    await laden(p, base + '/sandwichpaneele/'); await zu(p, 'main .table-wrap'); await shot('tabelle-karten');
+    if (w === 390) {
+      await laden(p, base + '/kaelteaggregate/'); await zu(p, 'main .table-wrap'); await shot('tabelle-karten-kaelteaggregate');
+      await laden(p, base + '/rechner/paneelstaerke/'); await zu(p, '.tool__tab', -160); await shot('paneelberater-tabelle');
+      await laden(p, base + '/rechner/kuehlzelle-groesse/'); await zu(p, '#gf-out', -70); await shot('groessenfinder-hinweis');
+      await laden(p, base + '/rechner/kuehlzelle-stromverbrauch/'); await zu(p, '#sr-uw', -140); await shot('stromrechner-uwert-annahme'); await zu(p, '#sr-out1', -70); await shot('stromrechner-schaetzbereich');
+      await p.goto(base + '/kalkulator.html?typ=tief', { waitUntil: 'load' }); await p.waitForFunction(() => window.EPKonfig, null, { timeout: 15000 });
+      await p.evaluate(() => { window.EPKonfig.setze({ paneel: '80' }); window.EPKonfig.geheZu('masse'); }); await p.waitForTimeout(500); await zu(p, '.ksonder', -260); await shot('konfigurator-tk-80mm-sonderfall');
+    }
+    if (w === 320) { await laden(p, base + '/kuehlzellen/'); await shot('kuehlzellen'); await laden(p, base + '/tiefkuehlzellen/'); await zu(p, 'main table.spec'); await shot('tiefkuehlzellen-datentabelle'); await laden(p, base + '/sandwichpaneele/'); await zu(p, 'main .btn-row .btn[href*="modus=paneele"], main .btn-row', -200); await shot('sandwichpaneele-schaltflaechen'); }
+    await ctx.close();
+  }
+  const ctx = await kontext(1440, 900, base); const p = await ctx.newPage();
+  await p.goto(base + '/kalkulator.html?typ=tief', { waitUntil: 'load' }); await p.waitForFunction(() => window.EPKonfig, null, { timeout: 15000 });
+  await p.waitForFunction(() => document.querySelector('[data-view="3d"]').dataset.modus === '3d', null, { timeout: 30000 }).catch(() => {});
+  await p.evaluate(() => { window.EPKonfig.setze({ paneel: '80' }); window.EPKonfig.geheZu('masse'); }); await p.waitForTimeout(500); await zu(p, '.ksonder', -420); await p.waitForTimeout(600);
+  await p.screenshot({ path: path.join(ziel, 'konfigurator-tk-80mm-sonderfall-1440.jpg'), ...jpg }); console.log('mobil', 'tk80', 1440);
+  await ctx.close();
 }
 await browser.close(); srv.close();
 process.exit(0);

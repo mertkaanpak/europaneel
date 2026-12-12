@@ -115,3 +115,40 @@ Die Website ist statisch, der Richtpreis wird im Browser berechnet. Ein Besucher
 - Verhalten der veröffentlichten Seite bei GitHub Pages (Antwort-Header, HTTPS-Erzwingung, tatsächliche Ausschlüsse): erst nach Veröffentlichung prüfbar.
 - Sicherheit und Datenschutz des Dienstes formsubmit.co selbst und des E-Mail-Postfachs.
 - Rechtliche Bewertung (DSGVO-Texte, Auftragsverarbeitung): nicht Teil dieser technischen Prüfung.
+
+## Nachtrag Korrekturrunde 5 (12.12.2026): Grenzen der Schutzwirkung
+
+Anlass: Befund aus der Gegenprüfung (Jan). Dieser Abschnitt sagt klar, was die Maßnahmen leisten und was nicht, damit keine stärkere Schutzwirkung angenommen wird, als tatsächlich besteht.
+
+### Content-Security-Policy als Meta-Element
+
+- GitHub Pages erlaubt keine eigenen Antwort-Header. Die Richtlinie steht deshalb als `<meta http-equiv="Content-Security-Policy">` in jeder Seite.
+- **Per Meta-Element nicht möglich** (der Browser ignoriert diese Angaben dort): `frame-ancestors` (Schutz gegen Einbettung in fremde Rahmen), `report-uri` und `report-to` (Meldungen über Verstöße), `sandbox`.
+- **Nur als Header möglich und deshalb nicht gesetzt:** `Strict-Transport-Security` (HSTS), `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy` als Header, `Permissions-Policy`.
+- Folge für die Einbettung in fremde Rahmen: Es gibt keinen Schutz auf Protokollebene. Der Preiskern verweigert in einem fremden Rahmen und auf fremden Domains die Preisausgabe (Unit-Test „Lizenzsperre“). Das schützt die Preislogik, ist aber kein allgemeiner Schutz gegen Clickjacking.
+- Folge für HTTPS: GitHub Pages leitet mit der Einstellung „Enforce HTTPS“ auf `https://` um. Ein HSTS-Header der eigenen Domain lässt sich dort nicht einstellen. Ob und welche Header GitHub selbst sendet, ist erst an der Live-Seite prüfbar (Prüfliste in `docs/DEPLOYMENT-ROLLBACK.md`).
+- `style-src` enthält `'unsafe-inline'` (Inline-Styles des Bestands und der Bibliotheken). Skripte sind davon nicht betroffen: `script-src` erlaubt nur eigene Dateien und einzelne Inline-Skripte über ihren SHA-256-Prüfwert.
+- Die Meta-Richtlinie wirkt erst ab der Stelle im Dokument, an der sie steht. Sie steht deshalb als zweites Element im `<head>`, direkt nach der Zeichensatz-Angabe.
+- Wer mehr braucht (Header, HSTS, `frame-ancestors`): Das geht nur mit einem vorgeschalteten Dienst oder anderem Hosting. Beides ist eine Entscheidung von Mert und nicht Teil dieses Projekts.
+
+### Spam-Schutz der Formulare
+
+- Vorhanden: ein für Menschen unsichtbares Feld `_honey` (Honeypot). Füllt ein Automat es aus, verwirft der Formulardienst die Anfrage.
+- `_captcha=false` ist die **Vorgabe des bestehenden Formulardienstes in der bisherigen Einrichtung** und wurde unverändert übernommen. Das Captcha des Dienstes ist damit aus.
+- Grenze: Die Prüfung der Pflichtfelder läuft im Browser. Wer das Formular umgeht und direkt an die Adresse des Dienstes sendet, wird davon nicht aufgehalten. Dagegen wirken nur der Honeypot und die Filter des Dienstes selbst.
+- Die Empfängeradresse `info@europaneel.de` steht im Quelltext der Seite (Formularziel). Das ist bei diesem Dienst nicht vermeidbar und war schon bisher so.
+- Bei mehr Spam: `_captcha` in beiden Formularen auf `true` setzen (eine Zeile je Formular in `_build/pages/kontakt.mjs` und `_build/pages/kalkulator.mjs`). Der Besucher muss dann beim Dienst ein Captcha lösen, das von einem Dritten kommt: vorher mit der Datenschutzerklärung abgleichen (`docs/RECHT-ANPASSUNGEN.md`).
+- Ungeprüft: echter Versand und Zustellung. Getestet ist nur gegen eine Attrappe, es wurde keine Anfrage an echte Empfänger gesendet.
+
+### Preisabsicherung
+
+- Die Website ist statisch. Der Richtpreis wird im Browser des Besuchers berechnet, es gibt keinen Server, der ihn nachrechnet.
+- Wer den Browser manipuliert, kann sich einen beliebigen Betrag anzeigen lassen und in die Felder `Kalkulierter_Preis` und `Preisuebersicht` der Anfrage schreiben. **Diese Felder sind deshalb nie eine Preiszusage.**
+- **Die Preisabsicherung erfolgt ausschließlich über die spätere Angebotsprüfung durch Europaneel:** Jede Anfrage wird anhand der Konfiguration (Maße, Boden, Tür) neu kalkuliert, verbindlich ist nur das schriftliche Angebot. So steht es auch im Konfigurator, im PDF und in der Anfrage („unverbindlich, im Browser berechnet“).
+- Was die Tests absichern, ist etwas anderes: dass die unveränderte Seite denselben Preis zeigt wie die bisherige Online-Logik (62.374 Kombinationen, 0 Cent Abweichung).
+- Die Verschleierung von `assets/js/calc.js` erschwert das Abschreiben der Formel, verhindert es aber nicht. Die lesbare Quelle liegt nicht im Repository.
+
+### Planungshilfen und Konfigurator-Hinweise
+
+- Die Bestätigung „Bitte im Angebot prüfen lassen“ (80 mm im Tiefkühlbereich) läuft ebenfalls nur im Browser. Sie ist ein Hinweis für den Besucher und eine Notiz in der Anfrage, keine technische Sperre.
+- Die Planungshilfen rechnen im Browser, übertragen und speichern nichts.

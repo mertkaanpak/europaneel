@@ -159,6 +159,45 @@ for (const name of liste) {
       const sauber = p.errors.length === 0; await p.context().close(); return vor !== nach && t === 'split' && sauber;
     });
   }
+  // Korrekturrunde 5: Mobil-Ansichten aus der Teamprüfung
+  await versuch('Mobil 390 px: 3D-Steuerleiste vollständig sichtbar, nichts abgeschnitten, kein Wischen', async () => {
+    const p = await seite('mobil'); await p.goto(base + '/kalkulator.html', { waitUntil: 'load' }); await p.waitForFunction(() => window.EPKonfig, null, { timeout: 20000 });
+    await p.waitForFunction(() => document.querySelector('[data-view="3d"]').dataset.modus !== 'laedt', null, { timeout: 30000 }).catch(() => {});
+    const d = await p.evaluate(() => { const bar = document.querySelector('.kview__bar'), vw = document.documentElement.clientWidth; const c = [...bar.querySelectorAll('.kchip')].filter((x) => x.offsetParent).map((x) => x.getBoundingClientRect()); const bild = document.querySelector('.kview__canvas').getBoundingClientRect(); return { n: c.length, modus: document.querySelector('[data-view="3d"]').dataset.modus, aussen: c.filter((b) => b.left < 0 || b.right > vw + 0.5).length, zeilen: new Set(c.map((b) => Math.round(b.top))).size, wischen: bar.scrollWidth > bar.clientWidth + 1, ueberBild: bar.getBoundingClientRect().top < bild.bottom - 1 }; });
+    await p.locator('.kview__bar').scrollIntoViewIfNeeded(); await p.screenshot({ path: path.join(shots, `${name}-3d-steuerung-390.jpg`), type: 'jpeg', quality: 80 });
+    await p.context().close(); const soll = d.modus === '3d' ? 9 : 1;
+    return d.n === soll && d.aussen === 0 && !d.wischen && !d.ueberBild && d.zeilen <= 2 ? `${d.n} Schaltflächen in ${d.zeilen} Zeilen, Modus „${d.modus}“` : false;
+  });
+  await versuch('Mobil 390 und 320 px: Vergleichstabellen als Karten, keine Spalte außerhalb des Bildschirms', async () => {
+    let karten = 0;
+    for (const v of [{ width: 390, height: 844 }, { width: 320, height: 640 }]) {
+      const p = await seite('mobil', { viewport: v });
+      for (const s of ['/sandwichpaneele/', '/kaelteaggregate/', '/kuehlhaustueren/', '/rechner/paneelstaerke/', '/ratgeber/monoblock-oder-split/']) {
+        await p.goto(base + s, { waitUntil: 'load' });
+        const d = await p.evaluate(() => { const vw = document.documentElement.clientWidth; const z = [...document.querySelectorAll('main .table-wrap td')].filter((c) => c.offsetParent); return { n: z.length, aussen: z.filter((c) => { const b = c.getBoundingClientRect(); return b.right > vw + 1 || b.left < -1 || b.width === 0; }).length, wischen: [...document.querySelectorAll('main .table-wrap')].some((w) => w.scrollWidth > w.clientWidth + 1), namen: z.filter((c) => c.dataset.l).every((c) => getComputedStyle(c, '::before').content.length > 2), seite: document.documentElement.scrollWidth - vw }; });
+        if (!d.n || d.aussen || d.wischen || !d.namen || d.seite > 1) throw new Error(`${s} bei ${v.width}: ${JSON.stringify(d)}`); karten += d.n;
+        if (s === '/sandwichpaneele/' && v.width === 390) { await p.locator('main .table-wrap').first().scrollIntoViewIfNeeded(); await p.screenshot({ path: path.join(shots, `${name}-tabelle-karten-390.jpg`), type: 'jpeg', quality: 80 }); }
+      }
+      await p.context().close();
+    }
+    return `${karten} Zellen geprüft`;
+  });
+  await versuch('Mobil 320 px: Leistungsseiten und Übersicht der Planungshilfen ohne Überlauf und ohne abgeschnittenen Kopfbereich', async () => {
+    const p = await seite('mobil', { viewport: { width: 320, height: 640 } });
+    for (const s of ['/kuehlzellen/', '/tiefkuehlzellen/', '/sandwichpaneele/', '/branchen/lebensmittelhandel-hofladen/', '/rechner/', '/kontakt.html']) {
+      await p.goto(base + s, { waitUntil: 'load' });
+      const d = await p.evaluate(() => { const vw = document.documentElement.clientWidth; return { seite: document.documentElement.scrollWidth - vw, breit: [...document.querySelectorAll('main :is(h1, p, .btn, .btn-row, table, .eyebrow)')].filter((el) => { const b = el.getBoundingClientRect(); return b.width > 0 && b.right > vw + 1 && !el.closest('[hidden],.sr-only,.table-wrap'); }).length }; });
+      if (d.seite > 1 || d.breit) throw new Error(`${s}: ${JSON.stringify(d)}`);
+    }
+    await p.context().close(); return true;
+  });
+  await versuch('Tiefkühlung mit 80 mm: Sonderfall-Hinweis mit Bestätigung, Preis unverändert', async () => {
+    const p = await seite('desktop'); await p.goto(base + '/kalkulator.html?typ=tief', { waitUntil: 'load' }); await p.waitForFunction(() => window.EPKonfig, null, { timeout: 20000 });
+    await p.evaluate(() => { window.EPKonfig.setze({ paneel: '100' }); window.EPKonfig.geheZu('masse'); }); const preis = () => p.evaluate(() => document.querySelector('.kfg__price [data-preis]').textContent);
+    const p100 = await preis(); await p.evaluate(() => window.EPKonfig.setze({ paneel: '80' })); await p.waitForTimeout(200);
+    const sichtbar = await p.locator('.ksonder').isVisible(); await p.locator('input[name="tk80ok"]').check(); const okk = await p.evaluate(() => window.EPKonfig.zustand().tk80ok);
+    const p80 = await preis(); const sauber = p.errors.length === 0; await p.context().close(); return sichtbar && okk && p100 === p80 && sauber ? p80 : false;
+  });
   r.dauer = Math.round((Date.now() - r.start) / 1000);
   await browser.close();
 }

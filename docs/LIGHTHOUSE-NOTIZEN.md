@@ -24,3 +24,9 @@ Die 3D-Ansicht (three.js, rund 130 KB komprimiert) wird im Konfigurator automati
 - **FCP mobil rund 2,0 s** auf allen Seiten (Prüfpunkt „first-contentful-paint“ erscheint deshalb teils als offen): Lighthouse simuliert ein langsames 4G-Netz, darin kosten HTML und die beiden Stylesheets zusammen etwa zwei Sekunden. Das Stylesheet inline zu setzen würde den Wert etwas senken, aber das Caching über alle Seiten verschlechtern. Bewusst nicht gemacht.
 - **Einzelne Seiten mobil mit LCP 2,5 bis 2,6 s** (Ziel ≤ 2,5 s): liegt im Rahmen der Messschwankung von Lauf zu Lauf. Das Hero-Foto ist dort bereits vorab angekündigt (`preload`, passende Bildgröße).
 - **Felddaten fehlen:** Alle Werte sind Laborwerte gegen den lokalen Vorschau-Server. INP ist im Labor nicht messbar (TBT dient als Näherung). Echte Core Web Vitals gibt es erst nach Veröffentlichung in der Search Console.
+
+## Korrekturrunde 5 (12.12.2026): Layout-Verschiebung durch die neue 3D-Steuerleiste gefunden und behoben
+
+Nach dem Umbau der 3D-Steuerleiste am Smartphone (Leiste unter dem Bild, mit Umbruch) fiel `/kalkulator.html` mobil in der ersten Messung auf Leistung 92, CLS 0,091. Ursache: Die Schaltflächen der Kameras erscheinen erst, wenn die 3D-Ansicht geladen ist. Dadurch wuchs die Leiste von einer auf zwei Zeilen (55 auf 98 px, unter 375 px auf 141 px) und schob den Inhalt darunter nach unten.
+
+Behoben: Die Höhe der Leiste ist im Ladezustand bereits reserviert (`assets/css/calc.css`, `min-height` für die Zustände „lädt“ und „3D“). Ergebnis in der Messung danach: Leistung 97, CLS 0,004. Ein Test prüft bei 412, 390, 375, 360 und 320 px, dass die Leiste im Ladezustand genauso hoch ist wie danach (`tests/e2e/konfigurator.test.mjs`). Alle Zahlen in der Tabelle oben stammen aus dem vollständigen Lauf nach dieser Behebung.

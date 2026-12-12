@@ -330,6 +330,8 @@ html:not(.js) .kfg-js{display:none}
   .kview:not(.kview--plan) :is(.kview__canvas,.kview__iso){inset:0 0 auto;height:var(--kvh)}
   .kview:not(.kview--plan) .kview__iso{padding-bottom:18px}
   .kview__bar{position:static;justify-content:flex-start;background:#fff;border-top:1px solid var(--k-line)}
+  /* Platz der Leiste schon reservieren, solange die 3D-Ansicht lädt: sonst verschiebt die zweite Zeile den Inhalt (CLS) */
+  .kview:is([data-modus="laedt"],[data-modus="3d"]) .kview__bar{min-height:98px;align-content:flex-start}
   .kview__zoom{flex-direction:row;top:8px;right:8px}
   .kfg__stats,.kfg__disc{display:none}
   .kfg__main{gap:10px}
@@ -351,6 +353,9 @@ html:not(.js) .kfg-js{display:none}
   .kpreis__w{font-size:1.3rem}
   .kpreis__l{font-size:.66rem}
   .kfg__nav .btn{font-size:.9rem;padding-inline:.85rem}
+}
+@media (max-width:374px){
+  .kview:is([data-modus="laedt"],[data-modus="3d"]) .kview__bar{min-height:141px}
 }
 /* Paneel-Bestellliste: unter 900 px als Karten, damit Auswahlfelder und Zahlen nie abgeschnitten werden */
 @media (max-width:899px){

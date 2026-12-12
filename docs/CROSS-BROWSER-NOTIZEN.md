@@ -14,3 +14,7 @@
 
 - Firefox meldet im unsichtbaren Testfenster „Skipped ViewTransition due to document being hidden“. Das ist ein Hinweis des Browsers zur weichen Überblendung zwischen Seiten, kein Fehler der Seite. In einem sichtbaren Fenster tritt er nicht auf. Die Prüfung blendet diese Meldung aus.
 - Browser ohne Unterstützung für die Überblendung zwischen Seiten wechseln die Seite wie gewohnt.
+
+## Korrekturrunde 5 (12.12.2026)
+
+Vier Prüfungen sind neu und laufen in allen drei Motoren: 3D-Steuerleiste bei 390 px (alle neun Schaltflächen sichtbar, zwei Zeilen, kein Wischen), Vergleichstabellen als Karten bei 390 und 320 px, Leistungsseiten und Übersicht der Planungshilfen bei 320 px ohne Überlauf, Sonderfall 80 mm im Tiefkühlbereich. Damit sind es 33 Prüfungen je Browser. Bilder: `docs/screens/cross-browser/*-3d-steuerung-390.jpg` und `*-tabelle-karten-390.jpg`.

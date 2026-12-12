@@ -1,6 +1,6 @@
 # Screenshots: Vorher und Nachher
 
-Stand: 12.12.2026. Echte Browser-Renderings (Chrome), erzeugt mit `node tests/tools/vorher-nachher.mjs`.
+Stand: 12.12.2026, nach Korrekturrunde 5 neu erzeugt (`nachher/`, `konfigurator/`, `cross-browser/`). Echte Browser-Renderings (Chrome), erzeugt mit `node tests/tools/vorher-nachher.mjs`. Nur neu aufnehmen: `node tests/tools/vorher-nachher.mjs nachher konfig mobil`.
 
 - **Vorher** = veröffentlichter Stand `origin/main` (Commit `a6dbd88`), lokal ausgeliefert.
 - **Nachher** = Arbeitsstand im Zweig `fable/konfigurator-2-20261211`, lokale Vorschau.
@@ -17,6 +17,21 @@ Stand: 12.12.2026. Echte Browser-Renderings (Chrome), erzeugt mit `node tests/to
 | `cross-browser/` | Firefox, WebKit und Chrome: Menü, Galerie, Konfigurator (siehe `docs/CROSS-BROWSER.md`) |
 
 Dateiname: `<seite>-<breite>.jpg`. Seiten: `start`, `kuehlzellen`, `tiefkuehlzellen`, `kuehlhausbau`, `sandwichpaneele`, `kuehlhaustueren`, `kaelteaggregate`, `montage`, `branchen`, `branche-gastronomie`, `referenzen`, `ratgeber`, `ratgeber-kosten`, `unternehmen`, `kontakt`, `konfigurator`.
+
+## Korrekturrunde 5: Ansichten am Smartphone und neue Hinweise (`nachher/`)
+
+| Datei | Zeigt |
+|---|---|
+| `konfigurator-3d-steuerung-390.jpg`, `-360`, `-320` | 3D-Ansicht mit Steuerleiste unter dem Bild: alle neun Schaltflächen sichtbar, 390 px zwei Zeilen, schmaler drei |
+| `tabelle-karten-390.jpg`, `-360`, `-320` | Vergleichstabelle auf `/sandwichpaneele/` als Karten, Spaltenname über jedem Wert |
+| `tabelle-karten-kaelteaggregate-390.jpg` | dieselbe Form bei vier Spalten (`/kaelteaggregate/`) |
+| `paneelberater-tabelle-390.jpg` | Ergebnistabelle des Paneelstärken-Beraters mit U-Wert als „typischer Richtwert“ |
+| `groessenfinder-hinweis-390.jpg` | Hinweis „Nur Platzgeometrie …“ direkt unter dem Ergebnis |
+| `stromrechner-uwert-annahme-390.jpg`, `stromrechner-schaetzbereich-390.jpg` | U-Wert als sichtbares, änderbares Feld und Ergebnis als Schätzbereich |
+| `konfigurator-tk-80mm-sonderfall-390.jpg`, `-1440.jpg` | 80 mm im Tiefkühlbereich: Hinweis mit Bestätigung „Bitte im Angebot prüfen lassen“ |
+| `kuehlzellen-320.jpg`, `tiefkuehlzellen-datentabelle-320.jpg`, `sandwichpaneele-schaltflaechen-320.jpg` | 320 px: Kopfbereich, Datentabelle und Schaltflächen ohne Überlauf |
+| `planungshilfen-*.jpg` | Übersicht der Planungshilfen mit vier Werkzeug-Karten im ersten Bildschirm |
+| `kontakt-*.jpg` | Kontaktseite mit Foto des Firmengeländes |
 
 ## Konfigurator (`konfigurator/`)
 
@@ -43,7 +58,16 @@ Dateiname: `<seite>-<breite>.jpg`. Seiten: `start`, `kuehlzellen`, `tiefkuehlzel
 
 Für die ersten beiden Punkte gibt es Regressionstests in `tests/e2e/konfigurator.test.mjs`.
 
+### Korrekturrunde 5 (Befunde von Selin und Deniz)
+
+5. Tabellen am Smartphone ragten ohne Hinweis aus dem Bild. Jetzt Karten unter 600 px.
+6. 3D-Steuerleiste am Smartphone war abgeschnitten („Ma…“). Jetzt unter dem Bild mit Umbruch.
+7. 320 px: Schaltflächen auf `/sandwichpaneele/` und die Datentabelle auf `/tiefkuehlzellen/` liefen über, der Kopfbereich von `/kuehlzellen/` war abgeschnitten. Behoben.
+8. Übersicht der Planungshilfen hatte viel leere Fläche, die Kontaktseite kein Foto. Beides ergänzt.
+
+Für alle vier Punkte gibt es Tests in `tests/e2e/seiten.test.mjs`, `konfigurator.test.mjs` und `planungshilfen.test.mjs`.
+
 ## Bekannte Grenzen
 
-- Zwei Titelfotos (Kälteaggregate, Kühlhausbau) zeigen eine Auffahrrampe an der Tür. Die Frage, ob die Fotos bleiben, steht in `docs/OFFENE-FRAGEN.md`.
+- Die Bilder in `vorher/` zeigen den Live-Stand und damit auch die beiden Fotos mit Rampe. In `nachher/` sind sie durch Zuschnitte ohne Rampe ersetzt (`docs/ENTSCHEIDUNGEN.md`, Nr. 39).
 - Die Bilder zeigen den ersten Bildschirm. Ganze Seiten wurden zur Prüfung zusätzlich erzeugt (`_work/review`, nicht versioniert) und automatisch auf Überlauf, fehlende Bilder und unsichtbare Elemente geprüft (`tests/e2e/seiten.test.mjs`).

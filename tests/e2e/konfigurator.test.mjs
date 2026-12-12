@@ -473,8 +473,8 @@ test('Paneel-Bestellliste: Auswahlfelder zeigen ihre Beschriftung vollständig (
   }
 });
 
-test('Korrekturrunde 5: 3D-Steuerleiste mobil vollständig erreichbar (390, 360, 320 px), nichts abgeschnitten, kein Wischen nötig', async () => {
-  for (const breite of [390, 360, 320]) {
+test('Korrekturrunde 5: 3D-Steuerleiste mobil vollständig erreichbar (412 bis 320 px), nichts abgeschnitten, kein Wischen nötig, keine Verschiebung beim Laden', async () => {
+  for (const breite of [412, 390, 375, 360, 320]) {
     const p = await oeffne({ width: breite, height: 844 }); await warte3d(p);
     assert.equal(await p.evaluate(() => document.querySelector('[data-view="3d"]').dataset.modus), '3d');
     const r = await p.evaluate(() => {
@@ -486,7 +486,10 @@ test('Korrekturrunde 5: 3D-Steuerleiste mobil vollständig erreichbar (390, 360,
     assert.deepEqual(r.chips.map((c) => c.t), ['Perspektive', 'Front', 'Von oben', 'Innen', 'Maße', 'Tür öffnen', 'Transparent', 'Schnitt', 'Explosion'], `${breite}: alle neun Schaltflächen sichtbar`);
     for (const c of r.chips) { assert.ok(c.l >= 0 && c.r <= r.vw + 0.5, `${breite}: „${c.t}“ ragt aus dem Bild (${Math.round(c.l)}–${Math.round(c.r)})`); assert.equal(c.abgeschnitten, false, `${breite}: „${c.t}“ abgeschnitten`); assert.ok(c.h >= 36, `${breite}: „${c.t}“ zu klein`); }
     assert.equal(r.scrollbar, false, `${breite}: Leiste muss nicht gewischt werden`); assert.equal(r.ueberBild, false, `${breite}: Leiste verdeckt das Bild nicht`);
-    assert.ok(r.zeilen <= (breite >= 390 ? 2 : 3), `${breite}: ${r.zeilen} Zeilen`); assert.ok(r.bildHoehe >= 180, `${breite}: Bildhöhe ${r.bildHoehe}`); assert.ok(r.ueberlauf <= 1, `${breite}: Überlauf`);
+    assert.ok(r.zeilen <= (breite >= 375 ? 2 : 3), `${breite}: ${r.zeilen} Zeilen`); assert.ok(r.bildHoehe >= 180, `${breite}: Bildhöhe ${r.bildHoehe}`); assert.ok(r.ueberlauf <= 1, `${breite}: Überlauf`);
+    // Keine Layout-Verschiebung beim Nachladen der 3D-Ansicht: Die Leiste ist im Ladezustand schon so hoch wie danach
+    const hoehen = await p.evaluate(() => { const v = document.querySelector('[data-view="3d"]'), bar = v.querySelector('.kview__bar'); const fertig = bar.offsetHeight; v.dataset.modus = 'laedt'; const laedt = bar.offsetHeight; v.dataset.modus = '3d'; return { fertig, laedt }; });
+    assert.equal(hoehen.laedt, hoehen.fertig, `${breite}: Leiste wächst beim Laden von ${hoehen.laedt} auf ${hoehen.fertig} px`);
     // Bedienung: letzte Schaltfläche der Leiste lässt sich antippen
     await p.locator('.kchip[data-schalter="explosion"]').tap(); assert.equal(await p.getAttribute('.kchip[data-schalter="explosion"]', 'aria-pressed'), 'true');
     await p.locator('.kchip[data-kamera="innen"]').tap(); assert.equal(await p.getAttribute('.kchip[data-kamera="innen"]', 'aria-pressed'), 'true');

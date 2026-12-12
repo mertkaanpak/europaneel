@@ -456,12 +456,12 @@ const GLOSSAR = [
 const hub = {
   path: '/ratgeber/', title: 'Kühlzellen-Ratgeber: Kosten, Technik, Planung | Europaneel',
   description: 'Fachwissen zu Kühlzellen und Kühlräumen: Kosten, Paneelstärke, Planung, Türen, Kältetechnik und Stromverbrauch. Sachlich erklärt von Europaneel.',
-  updated: UPD, pageType: 'CollectionPage', crumbs: [['Ratgeber', '/ratgeber/']], ogPhoto: 'kuehlanlage-mehrzellig-montage',
+  updated: UPD, pageType: 'CollectionPage', crumbs: [['Ratgeber', '/ratgeber/']], ogPhoto: 'kuehlanlage-schiebetuer-praxis',
   render: () => `${serviceHero({
     eyebrow: 'Ratgeber',
     title: 'Fachwissen rund um Kühlzellen und Kühlräume',
     lead: 'Antworten auf die Fragen, die vor jedem Kühlzellen-Projekt stehen: Was kostet das, welche Paneelstärke passt, welche Tür, welches Aggregat? Sachlich, nachvollziehbar und ohne Verkaufsfloskeln.',
-    photo: 'kuehlanlage-mehrzellig-montage', cap: 'Mehrzellige Kühlanlage während der Montage',
+    photo: 'kuehlanlage-schiebetuer-praxis', cap: 'Mehrteilige Kühlanlage mit Schiebetür in einer Halle',
     facts: [
       ['Umfang', `${ARTICLES.length} Fachartikel`],
       ['Themen', 'Kosten, Technik, Planung'],

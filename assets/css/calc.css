@@ -202,7 +202,10 @@ html:not(.js) .kfg-js{display:none}
 .kpl__t tbody th{font-family:var(--font-head);font-weight:800;width:1%;padding-left:.9rem}
 .kpl__t thead th:first-child{padding-left:.9rem}
 .kpl__t .input,.kpl__t .select{width:100%;min-height:44px;min-width:0}
-.kpl__t td:nth-child(4),.kpl__t td:nth-child(5){width:17%}
+.kpl__t td:nth-child(4),.kpl__t td:nth-child(5){width:15%;min-width:84px}
+/* Auswahlfelder für Typ und Stärke brauchen eine Mindestbreite, sonst wird die Beschriftung am Tablet abgeschnitten */
+.kpl__t td:nth-child(2){min-width:158px}.kpl__t td:nth-child(3){min-width:116px}
+.kpl__t .select{padding-inline:12px 32px;background-position:right 10px center}
 .kpl__t td:nth-child(4) .input,.kpl__t td:nth-child(5) .input{text-align:right;font-weight:600}
 .kpl__sum{text-align:right!important;white-space:nowrap;font-weight:700!important}
 .kpl__akt{width:1%;padding-right:.5rem!important}
@@ -342,7 +345,9 @@ html:not(.js) .kfg-js{display:none}
   .kpreis__w{font-size:1.3rem}
   .kpreis__l{font-size:.66rem}
   .kfg__nav .btn{font-size:.9rem;padding-inline:.85rem}
-  /* Bestellliste als Karten */
+}
+/* Paneel-Bestellliste: unter 900 px als Karten, damit Auswahlfelder und Zahlen nie abgeschnitten werden */
+@media (max-width:899px){
   .kpl{border:0;border-radius:0;overflow:visible}
   .kpl__t,.kpl__t tbody,.kpl__t tfoot,.kpl__t tr,.kpl__t td,.kpl__t th{display:block}
   .kpl__t thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}

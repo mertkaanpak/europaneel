@@ -44,13 +44,13 @@ export default {
   updated: '2026-12-11',
   pageType: 'CollectionPage',
   crumbs: [['Referenzen', '/referenzen/']],
-  ogPhoto: 'kuehlanlage-mehrzellig-montage',
+  ogPhoto: 'kuehlzellen-schiebetueren-halle',
   render() {
     return `${serviceHero({
       eyebrow: 'Referenzen',
       title: 'Kühlzellen und Kühlanlagen aus unserer Praxis',
       lead: 'Über 1.000 Kühlzellen haben wir bereits montiert. Hier zeigen wir eine Auswahl, fotografiert auf der Baustelle und nicht gerendert: von der kompakten Zelle mit Drehtür bis zur mehrzelligen Anlage mit Schiebetüren und Kältetechnik.',
-      photo: 'kuehlanlage-mehrzellig-montage', cap: 'Mehrzellige Anlage in der Montagephase',
+      photo: 'kuehlzellen-schiebetueren-halle', cap: 'Zwei große Kühlzellen mit Schiebetüren in einer Industriehalle',
       lead2nd: true, secondaryLabel: 'Ähnliches Projekt anfragen',
       facts: [
         ['Montiert', '<b data-count="1000" data-suffix="+">1.000+</b> Kühlzellen'],

@@ -45,7 +45,7 @@ export async function erzeugePdf(d) {
     }
   };
   const platz = (h) => { if (y + h > H - 24) { doc.addPage(); y = 20; } };
-  const titel = (t) => { platz(14); doc.setFont('helvetica', 'bold'); doc.setFontSize(11); doc.setTextColor(...ink); doc.text(tx(t), mL, y); doc.setDrawColor(...rot); doc.setLineWidth(0.5); doc.line(mL, y + 1.8, mL + 12, y + 1.8); y += 7.5; };
+  const titel = (t) => { platz(14); doc.setFont('helvetica', 'bold'); doc.setFontSize(11); doc.setTextColor(...ink); doc.text(tx(t), mL, y); doc.setDrawColor(...rot); doc.setLineWidth(0.5); doc.line(mL, y + 1.8, mL + 12, y + 1.8); y += 7.5; doc.setFont('helvetica', 'normal'); };
   const zeile = (k, v, o = {}) => {
     doc.setFontSize(9); doc.setFont('helvetica', 'normal');
     const kb = o.kb || 62; const vz = doc.splitTextToSize(tx(v), bw - kb - 2); const kz = doc.splitTextToSize(tx(k), kb - 3);
@@ -114,7 +114,7 @@ export async function erzeugePdf(d) {
   if (d.hinweise && d.hinweise.length) { titel('Hinweise zur Prüfung'); for (const h of d.hinweise) { const z = doc.splitTextToSize(tx('- ' + h), bw); platz(z.length * 4.2 + 2); doc.setFontSize(9); doc.setTextColor(...ink); doc.text(z, mL, y + 3.4); y += z.length * 4.2 + 2; } y += 3; }
 
   /* So geht es weiter */
-  titel('So geht es weiter');
+  y += 4; titel('So geht es weiter');
   const w = doc.splitTextToSize(tx(`Senden Sie die Konfiguration über den Konfigurator als Anfrage oder nennen Sie uns die Konfigurationsnummer ${d.nummer} am Telefon (${FIRMA.tel}) oder per E-Mail (${FIRMA.mail}). Sie erhalten ein schriftliches Angebot${d.paneele ? '' : ', auf Wunsch mit Kältetechnik, Lieferung und Montage'}.`), bw);
   platz(w.length * 4.3 + 12); doc.setFontSize(9); doc.setTextColor(...ink); doc.text(w, mL, y + 3.4); y += w.length * 4.3 + 5;
   doc.setFontSize(8); doc.setTextColor(...steel); platz(8); doc.text(tx('Konfiguration erneut öffnen:'), mL, y + 3);

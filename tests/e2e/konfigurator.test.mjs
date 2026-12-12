@@ -445,8 +445,9 @@ test('Preisleiste: Preis und Schaltflächen überlappen in keinem Schritt (320 b
     const p = await oeffne(view);
     for (const gross of [false, true]) {
       if (gross) await p.evaluate(() => { window.EPKonfig.setze({ art: 'tief' }); window.EPKonfig.setzeZelle(0, { L: 30, B: 30 }); });
-      for (const s of ['einsatz', 'masse', 'tueren', 'technik', 'abschluss']) {
+      for (const s of ['einsatz', 'masse', 'tuer', 'technik', 'abschluss']) {
         await p.evaluate((id) => window.EPKonfig.geheZu(id), s); await p.waitForTimeout(60);
+        assert.equal(await p.evaluate(() => window.EPKonfig.schritt()), s);
         const r = await p.evaluate(() => {
           const a = document.querySelector('.kpreis__w').getBoundingClientRect(); const vw = document.documentElement.clientWidth;
           const kn = [...document.querySelectorAll('.kfg__price button')].filter((b) => b.offsetParent).map((b) => b.getBoundingClientRect());
@@ -459,4 +460,15 @@ test('Preisleiste: Preis und Schaltflächen überlappen in keinem Schritt (320 b
     await zu(p);
   }
   assert.deepEqual(fehler, []);
+});
+
+test('Paneel-Bestellliste: Auswahlfelder zeigen ihre Beschriftung vollständig (Tablet, Laptop, Desktop)', async () => {
+  for (const view of ['tablet', 'laptop', 'desktop']) {
+    const p = await oeffne(view, '/kalkulator.html?modus=paneele');
+    await p.evaluate(() => { window.EPKonfig.setze({ pl: [{ t: 'dach', mm: 100, l: 3, n: 12 }, { t: 'wand', mm: 120, l: 2.5, n: 8 }] }); window.EPKonfig.geheZu('paneele'); });
+    const eng = await p.evaluate(() => [...document.querySelectorAll('[data-pl] tbody select')].map((s) => { const c = document.createElement('canvas').getContext('2d'); const cs = getComputedStyle(s); c.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; const text = c.measureText(s.options[s.selectedIndex].text).width; const platz = s.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight); return { text: s.options[s.selectedIndex].text, fehlt: Math.round(text - platz) }; }).filter((x) => x.fehlt > 0));
+    assert.deepEqual(eng, [], `${view}: abgeschnittene Auswahlfelder`);
+    assert.ok((await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)) <= 1, `${view}: kein Überlauf`);
+    await zu(p);
+  }
 });

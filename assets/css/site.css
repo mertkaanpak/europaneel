@@ -1212,6 +1212,12 @@ html:not(.js) :is(.kp__seg,.kp__ctl){display:none}
 /* 12b · Planungshilfen (Rechner und Berater unter /rechner/) -----------------
    Formular links, Ergebnis rechts auf dunkler Fläche. Das Ergebnis steht bereits im HTML (Startwerte),
    das Skript aktualisiert es nur. Keine Animation, keine Verschiebung beim Laden. */
+/* Werkzeugseiten: kompakter Kopf, damit Formular und Ergebnis im ersten Bildschirm beginnen */
+.page-tool .phero{padding-bottom:clamp(20px,2.4vw,36px)}
+.page-tool .phero h1{font-size:clamp(1.75rem,1.6vw + 1.2rem,2.6rem)}
+.page-tool .phero .lead{font-size:1.02rem;max-width:68ch}
+.page-tool .phero__grid{padding-top:clamp(8px,1.2vw,18px)}
+.page-tool .phero+.sec,.page-tool .phero+.sec--sm{padding-top:clamp(24px,3vw,44px)}
 .tool{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,3vw,48px);align-items:start}
 .tool__form{display:grid;gap:1.2rem;background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(20px,2.4vw,32px);box-shadow:var(--shadow-card)}
 .tool__form h2,.tool__form h3{font-size:1.2rem;line-height:1.3}

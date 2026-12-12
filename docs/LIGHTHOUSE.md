@@ -1,67 +1,77 @@
 # Lighthouse-Messung (Labor, lokale Vorschau)
 
-Stand: 12.12.2026, 08:49:23. Werkzeug: Lighthouse 12.8.2, Chrome, `node tests/tools/lighthouse.mjs`.
+Stand: 12.12.2026, 11:11:07. Werkzeug: Lighthouse 12.8.2, Chrome, `node tests/tools/lighthouse.mjs`.
 
 **Einordnung:** Das sind Laborwerte auf dem Entwicklungsrechner gegen den lokalen Vorschau-Server (gzip wie bei GitHub Pages, ohne echtes Netz). Sie schwanken von Lauf zu Lauf um einige Punkte. Felddaten echter Besucher (Core Web Vitals in der Search Console) gibt es erst nach der Veröffentlichung. „Mobil“ simuliert ein langsames Smartphone mit gedrosseltem Netz.
 
 **Ziele:** Desktop Leistung ≥ 95, Mobil ≥ 90 auf Inhaltsseiten, Barrierefreiheit ≥ 95, Best Practices ≥ 95, SEO rund 100.
 
-**Niedrigste Werte:** Desktop Leistung 100, Mobil Leistung 95, Barrierefreiheit 100, Best Practices 100, SEO 100.
+**Niedrigste Werte:** Desktop Leistung 100, Mobil Leistung 94, Barrierefreiheit 100, Best Practices 100, SEO 100.
 
 | Seite | Modus | Leistung | Barrierefreiheit | Best Practices | SEO | LCP | CLS | TBT | Übertragen | Offene Prüfpunkte |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| `/branchen/` | desktop | 100 | 100 | 100 | 100 | 0,4 s | 0 | 0 ms | 181 KB | – |
-| `/branchen/` | mobil | 98 | 100 | 100 | 100 | 2,0 s | 0 | 100 ms | 181 KB | – |
-| `/branchen/gastronomie/` | desktop | 100 | 100 | 100 | 100 | 0,5 s | 0 | 0 ms | 212 KB | – |
-| `/branchen/gastronomie/` | mobil | 97 | 100 | 100 | 100 | 2,3 s | 0 | 127 ms | 212 KB | – |
-| `/branchen/metzgerei/` | desktop | 100 | 100 | 100 | 100 | 0,5 s | 0 | 0 ms | 235 KB | – |
-| `/branchen/metzgerei/` | mobil | 98 | 100 | 100 | 100 | 2,3 s | 0 | 0 ms | 212 KB | – |
-| `/branchen/baeckerei-konditorei/` | desktop | 100 | 100 | 100 | 100 | 0,5 s | 0 | 0 ms | 214 KB | – |
-| `/branchen/baeckerei-konditorei/` | mobil | 98 | 100 | 100 | 100 | 2,1 s | 0 | 0 ms | 214 KB | – |
-| `/branchen/lebensmittelhandel-hofladen/` | desktop | 100 | 100 | 100 | 100 | 0,4 s | 0 | 0 ms | 178 KB | – |
-| `/branchen/lebensmittelhandel-hofladen/` | mobil | 98 | 100 | 100 | 100 | 2,0 s | 0 | 141 ms | 178 KB | – |
-| `/` | desktop | 100 | 100 | 100 | 100 | 0,6 s | 0,001 | 1 ms | 295 KB | – |
-| `/` | mobil | 95 | 100 | 100 | 100 | 2,4 s | 0,001 | 155 ms | 294 KB | – |
-| `/kaelteaggregate/` | desktop | 100 | 100 | 100 | 100 | 0,5 s | 0 | 0 ms | 246 KB | – |
-| `/kaelteaggregate/` | mobil | 97 | 100 | 100 | 100 | 2,3 s | 0 | 121 ms | 246 KB | – |
-| `/kalkulator.html` | desktop | 100 | 100 | 100 | 100 | 0,5 s | 0,008 | 17 ms | 373 KB | – |
-| `/kalkulator.html` | mobil | 96 | 100 | 100 | 100 | 2,4 s | 0,005 | 94 ms | 364 KB | first-contentful-paint |
-| `/kontakt.html` | desktop | 100 | 100 | 100 | 100 | 0,4 s | 0 | 0 ms | 172 KB | – |
-| `/kontakt.html` | mobil | 99 | 100 | 100 | 100 | 2,0 s | 0 | 0 ms | 163 KB | – |
-| `/kuehlhausbau/` | desktop | 100 | 100 | 100 | 100 | 0,4 s | 0 | 0 ms | 239 KB | – |
-| `/kuehlhausbau/` | mobil | 98 | 100 | 100 | 100 | 2,2 s | 0 | 120 ms | 239 KB | – |
-| `/kuehlhaustueren/` | desktop | 100 | 100 | 100 | 100 | 0,5 s | 0 | 0 ms | 251 KB | – |
-| `/kuehlhaustueren/` | mobil | 97 | 100 | 100 | 100 | 2,3 s | 0 | 119 ms | 212 KB | – |
-| `/kuehlzellen-montage/` | desktop | 100 | 100 | 100 | 100 | 0,5 s | 0 | 0 ms | 224 KB | – |
-| `/kuehlzellen-montage/` | mobil | 98 | 100 | 100 | 100 | 2,1 s | 0 | 107 ms | 192 KB | – |
-| `/kuehlzellen/` | desktop | 100 | 100 | 100 | 100 | 0,5 s | 0 | 0 ms | 301 KB | – |
-| `/kuehlzellen/` | mobil | 98 | 100 | 100 | 100 | 2,1 s | 0,002 | 0 ms | 203 KB | – |
-| `/ratgeber/` | desktop | 100 | 100 | 100 | 100 | 0,5 s | 0 | 0 ms | 273 KB | – |
-| `/ratgeber/` | mobil | 99 | 100 | 100 | 100 | 2,1 s | 0 | 0 ms | 319 KB | – |
-| `/ratgeber/kuehlzelle-kosten/` | desktop | 100 | 100 | 100 | 100 | 0,4 s | 0 | 0 ms | 212 KB | – |
-| `/ratgeber/kuehlzelle-kosten/` | mobil | 97 | 100 | 100 | 100 | 2,3 s | 0 | 102 ms | 212 KB | – |
-| `/ratgeber/kuehlzelle-planen/` | desktop | 100 | 100 | 100 | 100 | 0,5 s | 0 | 0 ms | 215 KB | – |
-| `/ratgeber/kuehlzelle-planen/` | mobil | 98 | 100 | 100 | 100 | 2,1 s | 0 | 0 ms | 215 KB | – |
-| `/ratgeber/paneelstaerke-kuehlzelle/` | desktop | 100 | 100 | 100 | 100 | 0,5 s | 0 | 0 ms | 246 KB | – |
-| `/ratgeber/paneelstaerke-kuehlzelle/` | mobil | 97 | 100 | 100 | 100 | 2,4 s | 0 | 0 ms | 246 KB | – |
-| `/ratgeber/monoblock-oder-split/` | desktop | 100 | 100 | 100 | 100 | 0,5 s | 0 | 0 ms | 212 KB | – |
-| `/ratgeber/monoblock-oder-split/` | mobil | 98 | 100 | 100 | 100 | 2,1 s | 0 | 0 ms | 212 KB | – |
-| `/ratgeber/kuehlraumtuer-planen/` | desktop | 100 | 100 | 100 | 100 | 0,5 s | 0 | 0 ms | 210 KB | – |
-| `/ratgeber/kuehlraumtuer-planen/` | mobil | 98 | 100 | 100 | 100 | 2,3 s | 0 | 85 ms | 210 KB | – |
-| `/ratgeber/kuehlzelle-stromverbrauch/` | desktop | 100 | 100 | 100 | 100 | 0,4 s | 0 | 0 ms | 203 KB | – |
-| `/ratgeber/kuehlzelle-stromverbrauch/` | mobil | 99 | 100 | 100 | 100 | 2,0 s | 0 | 0 ms | 203 KB | – |
-| `/ratgeber/kuehlzelle-fehler-vermeiden/` | desktop | 100 | 100 | 100 | 100 | 0,5 s | 0 | 0 ms | 204 KB | – |
-| `/ratgeber/kuehlzelle-fehler-vermeiden/` | mobil | 98 | 100 | 100 | 100 | 2,1 s | 0 | 0 ms | 204 KB | – |
-| `/ratgeber/kuehlraum-bauen/` | desktop | 100 | 100 | 100 | 100 | 0,4 s | 0 | 0 ms | 198 KB | – |
-| `/ratgeber/kuehlraum-bauen/` | mobil | 98 | 100 | 100 | 100 | 2,1 s | 0 | 0 ms | 198 KB | – |
+| `/branchen/` | desktop | 100 | 100 | 100 | 100 | 0,4 s | 0 | 0 ms | 182 KB | – |
+| `/branchen/` | mobil | 99 | 100 | 100 | 100 | 1,9 s | 0 | 0 ms | 182 KB | – |
+| `/branchen/gastronomie/` | desktop | 100 | 100 | 100 | 100 | 0,5 s | 0 | 0 ms | 214 KB | – |
+| `/branchen/gastronomie/` | mobil | 98 | 100 | 100 | 100 | 2,3 s | 0 | 0 ms | 214 KB | – |
+| `/branchen/metzgerei/` | desktop | 100 | 100 | 100 | 100 | 0,5 s | 0 | 0 ms | 236 KB | – |
+| `/branchen/metzgerei/` | mobil | 98 | 100 | 100 | 100 | 2,1 s | 0 | 0 ms | 214 KB | – |
+| `/branchen/baeckerei-konditorei/` | desktop | 100 | 100 | 100 | 100 | 0,4 s | 0 | 0 ms | 216 KB | – |
+| `/branchen/baeckerei-konditorei/` | mobil | 99 | 100 | 100 | 100 | 2,0 s | 0 | 0 ms | 216 KB | – |
+| `/branchen/lebensmittelhandel-hofladen/` | desktop | 100 | 100 | 100 | 100 | 0,4 s | 0 | 0 ms | 179 KB | – |
+| `/branchen/lebensmittelhandel-hofladen/` | mobil | 99 | 100 | 100 | 100 | 2,0 s | 0 | 0 ms | 179 KB | – |
+| `/` | desktop | 100 | 100 | 100 | 100 | 0,6 s | 0,001 | 1 ms | 296 KB | – |
+| `/` | mobil | 98 | 100 | 100 | 100 | 2,3 s | 0,001 | 0 ms | 296 KB | – |
+| `/kaelteaggregate/` | desktop | 100 | 100 | 100 | 100 | 0,4 s | 0 | 0 ms | 248 KB | – |
+| `/kaelteaggregate/` | mobil | 98 | 100 | 100 | 100 | 2,2 s | 0 | 0 ms | 248 KB | – |
+| `/kalkulator.html` | desktop | 100 | 100 | 100 | 100 | 0,5 s | 0,008 | 18 ms | 375 KB | – |
+| `/kalkulator.html` | mobil | 94 | 100 | 100 | 100 | 2,3 s | 0,005 | 185 ms | 366 KB | first-contentful-paint |
+| `/kontakt.html` | desktop | 100 | 100 | 100 | 100 | 0,4 s | 0 | 0 ms | 173 KB | – |
+| `/kontakt.html` | mobil | 99 | 100 | 100 | 100 | 2,0 s | 0 | 0 ms | 164 KB | – |
+| `/kuehlhausbau/` | desktop | 100 | 100 | 100 | 100 | 0,4 s | 0 | 0 ms | 240 KB | – |
+| `/kuehlhausbau/` | mobil | 99 | 100 | 100 | 100 | 2,2 s | 0 | 0 ms | 240 KB | – |
+| `/kuehlhaustueren/` | desktop | 100 | 100 | 100 | 100 | 0,4 s | 0 | 0 ms | 252 KB | – |
+| `/kuehlhaustueren/` | mobil | 98 | 100 | 100 | 100 | 2,1 s | 0 | 0 ms | 213 KB | – |
+| `/kuehlzellen-montage/` | desktop | 100 | 100 | 100 | 100 | 0,5 s | 0 | 0 ms | 225 KB | – |
+| `/kuehlzellen-montage/` | mobil | 99 | 100 | 100 | 100 | 2,0 s | 0 | 0 ms | 193 KB | – |
+| `/kuehlzellen/` | desktop | 100 | 100 | 100 | 100 | 0,4 s | 0 | 0 ms | 302 KB | – |
+| `/kuehlzellen/` | mobil | 98 | 100 | 100 | 100 | 2,1 s | 0,002 | 0 ms | 204 KB | – |
+| `/ratgeber/` | desktop | 100 | 100 | 100 | 100 | 0,4 s | 0 | 0 ms | 274 KB | – |
+| `/ratgeber/` | mobil | 99 | 100 | 100 | 100 | 2,1 s | 0 | 0 ms | 334 KB | – |
+| `/ratgeber/kuehlzelle-kosten/` | desktop | 100 | 100 | 100 | 100 | 0,4 s | 0 | 0 ms | 213 KB | – |
+| `/ratgeber/kuehlzelle-kosten/` | mobil | 99 | 100 | 100 | 100 | 2,0 s | 0 | 0 ms | 213 KB | – |
+| `/ratgeber/kuehlzelle-planen/` | desktop | 100 | 100 | 100 | 100 | 0,4 s | 0 | 0 ms | 217 KB | – |
+| `/ratgeber/kuehlzelle-planen/` | mobil | 98 | 100 | 100 | 100 | 2,1 s | 0 | 0 ms | 217 KB | – |
+| `/ratgeber/paneelstaerke-kuehlzelle/` | desktop | 100 | 100 | 100 | 100 | 0,5 s | 0 | 0 ms | 248 KB | – |
+| `/ratgeber/paneelstaerke-kuehlzelle/` | mobil | 97 | 100 | 100 | 100 | 2,4 s | 0 | 0 ms | 248 KB | – |
+| `/ratgeber/monoblock-oder-split/` | desktop | 100 | 100 | 100 | 100 | 0,5 s | 0 | 0 ms | 214 KB | – |
+| `/ratgeber/monoblock-oder-split/` | mobil | 98 | 100 | 100 | 100 | 2,1 s | 0 | 0 ms | 214 KB | – |
+| `/ratgeber/kuehlraumtuer-planen/` | desktop | 100 | 100 | 100 | 100 | 0,4 s | 0 | 0 ms | 211 KB | – |
+| `/ratgeber/kuehlraumtuer-planen/` | mobil | 99 | 100 | 100 | 100 | 2,0 s | 0 | 0 ms | 211 KB | – |
+| `/ratgeber/kuehlzelle-stromverbrauch/` | desktop | 100 | 100 | 100 | 100 | 0,4 s | 0 | 0 ms | 205 KB | – |
+| `/ratgeber/kuehlzelle-stromverbrauch/` | mobil | 99 | 100 | 100 | 100 | 2,0 s | 0 | 0 ms | 205 KB | – |
+| `/ratgeber/kuehlzelle-fehler-vermeiden/` | desktop | 100 | 100 | 100 | 100 | 0,4 s | 0 | 0 ms | 206 KB | – |
+| `/ratgeber/kuehlzelle-fehler-vermeiden/` | mobil | 99 | 100 | 100 | 100 | 2,0 s | 0 | 0 ms | 206 KB | – |
+| `/ratgeber/kuehlraum-bauen/` | desktop | 100 | 100 | 100 | 100 | 0,4 s | 0 | 0 ms | 200 KB | – |
+| `/ratgeber/kuehlraum-bauen/` | mobil | 99 | 100 | 100 | 100 | 2,0 s | 0 | 0 ms | 200 KB | – |
+| `/rechner/` | desktop | 100 | 100 | 100 | 100 | 0,4 s | 0 | 0 ms | 172 KB | – |
+| `/rechner/` | mobil | 99 | 100 | 100 | 100 | 1,9 s | 0 | 0 ms | 163 KB | – |
+| `/rechner/kuehlzelle-groesse/` | desktop | 100 | 100 | 100 | 100 | 0,4 s | 0 | 0 ms | 204 KB | – |
+| `/rechner/kuehlzelle-groesse/` | mobil | 99 | 100 | 100 | 100 | 2,0 s | 0 | 0 ms | 195 KB | – |
+| `/rechner/paneelstaerke/` | desktop | 100 | 100 | 100 | 100 | 0,4 s | 0 | 0 ms | 204 KB | – |
+| `/rechner/paneelstaerke/` | mobil | 98 | 100 | 100 | 100 | 2,1 s | 0 | 0 ms | 195 KB | – |
+| `/rechner/kuehlzelle-stromverbrauch/` | desktop | 100 | 100 | 100 | 100 | 0,4 s | 0 | 0 ms | 196 KB | – |
+| `/rechner/kuehlzelle-stromverbrauch/` | mobil | 99 | 100 | 100 | 100 | 2,0 s | 0 | 0 ms | 196 KB | – |
+| `/rechner/kaeltetechnik/` | desktop | 100 | 100 | 100 | 100 | 0,4 s | 0 | 0 ms | 171 KB | – |
+| `/rechner/kaeltetechnik/` | mobil | 99 | 100 | 100 | 100 | 2,0 s | 0 | 0 ms | 171 KB | – |
 | `/referenzen/` | desktop | 100 | 100 | 100 | 100 | 0,5 s | 0 | 0 ms | 421 KB | – |
-| `/referenzen/` | mobil | 98 | 100 | 100 | 100 | 2,2 s | 0 | 0 ms | 302 KB | – |
-| `/sandwichpaneele/` | desktop | 100 | 100 | 100 | 100 | 0,5 s | 0 | 0 ms | 295 KB | – |
-| `/sandwichpaneele/` | mobil | 96 | 100 | 100 | 100 | 2,6 s | 0 | 0 ms | 250 KB | largest-contentful-paint |
-| `/tiefkuehlzellen/` | desktop | 100 | 100 | 100 | 100 | 0,5 s | 0 | 0 ms | 239 KB | – |
-| `/tiefkuehlzellen/` | mobil | 96 | 100 | 100 | 100 | 2,4 s | 0 | 126 ms | 239 KB | – |
-| `/unternehmen/` | desktop | 100 | 100 | 100 | 100 | 0,5 s | 0 | 0 ms | 285 KB | – |
-| `/unternehmen/` | mobil | 97 | 100 | 100 | 100 | 2,6 s | 0 | 76 ms | 339 KB | largest-contentful-paint |
+| `/referenzen/` | mobil | 99 | 100 | 100 | 100 | 2,2 s | 0 | 0 ms | 326 KB | – |
+| `/sandwichpaneele/` | desktop | 100 | 100 | 100 | 100 | 0,5 s | 0 | 0 ms | 296 KB | – |
+| `/sandwichpaneele/` | mobil | 97 | 100 | 100 | 100 | 2,5 s | 0 | 0 ms | 251 KB | – |
+| `/tiefkuehlzellen/` | desktop | 100 | 100 | 100 | 100 | 0,5 s | 0 | 0 ms | 240 KB | – |
+| `/tiefkuehlzellen/` | mobil | 98 | 100 | 100 | 100 | 2,3 s | 0 | 0 ms | 240 KB | – |
+| `/unternehmen/` | desktop | 100 | 100 | 100 | 100 | 0,5 s | 0 | 0 ms | 286 KB | – |
+| `/unternehmen/` | mobil | 97 | 100 | 100 | 100 | 2,6 s | 0 | 0 ms | 341 KB | largest-contentful-paint |
 
 ## Befund und Behebung: Mobil Leistung 87 auf `/kalkulator.html` (12.12.2026)
 
@@ -78,7 +88,7 @@ Behoben:
 - Der Konfigurator startet einen Moment nach dem ersten Bild (`_build/src/konfigurator/app.js`), das HTML ist vorher schon vollständig sichtbar.
 - Bereits am 11.12. umgesetzt: `modulepreload` für die fest importierten Teile, 3D-Bibliothek erst nach dem Laden der Seite und in einer Leerlaufphase.
 
-Ergebnis für `/kalkulator.html` mobil: Leistung 87 auf 95, LCP 3,4 s auf 2,4 s, CLS 0,024 auf 0,005. Die Preisberechnung ist davon nicht berührt (Preisraster weiterhin 0 Cent Abweichung).
+Ergebnis für `/kalkulator.html` mobil: Leistung 87 auf 94 bis 96 (drei Messläufe am 12.12., der Wert schwankt mit der blockierten Zeit), LCP 3,4 s auf 2,3 bis 2,4 s, CLS 0,024 auf 0,005. Die Preisberechnung ist davon nicht berührt (Preisraster weiterhin 0 Cent Abweichung).
 
 ## Konfigurator mit geladenem 3D
 

@@ -1,18 +1,18 @@
 # Cross-Browser-Prüfung
 
-Stand: 12.12.2026, 09:40:39. Werkzeug: Playwright 1.66.0, `node tests/tools/cross-browser.mjs`. Lokale Vorschau, fremde Server blockiert.
+Stand: 12.12.2026, 11:22:07. Werkzeug: Playwright 1.66.0, `node tests/tools/cross-browser.mjs`. Lokale Vorschau, fremde Server blockiert.
 
 | Motor | Version | Status | Seitenaufrufe | Dauer |
 |---|---|---|---:|---:|
-| Chrome (Chromium) | 158.0.8127.108 | alle Prüfungen bestanden | 60 | 204 s |
-| Firefox (Gecko) | 162.0 | alle Prüfungen bestanden | 60 | 183 s |
-| WebKit (Safari-Motor) | 27.2 | alle Prüfungen bestanden | 60 | 198 s |
+| Chrome (Chromium) | 158.0.8127.108 | alle Prüfungen bestanden | 70 | 227 s |
+| Firefox (Gecko) | 162.0 | alle Prüfungen bestanden | 70 | 208 s |
+| WebKit (Safari-Motor) | 27.2 | alle Prüfungen bestanden | 70 | 224 s |
 
 ## Prüfungen
 
 | Prüfung | Chrome (Chromium) | Firefox (Gecko) | WebKit (Safari-Motor) |
 |---|---|---|---|
-| 30 Seiten × 2 Breiten ohne Konsolenfehler, Überlauf, fehlende Bilder | bestanden | bestanden | bestanden |
+| 35 Seiten × 2 Breiten ohne Konsolenfehler, Überlauf, fehlende Bilder | bestanden | bestanden | bestanden |
 | Mega-Menü öffnet per Klick und schließt mit Esc | bestanden | bestanden | bestanden |
 | Mobilmenü öffnet und schließt, Kontaktleiste erscheint nach dem Scrollen | bestanden | bestanden | bestanden |
 | Referenzen: Filter und Lightbox (Öffnen, Weiter, Esc) | bestanden | bestanden | bestanden |
@@ -40,6 +40,7 @@ Stand: 12.12.2026, 09:40:39. Werkzeug: Playwright 1.66.0, `node tests/tools/cros
 | Konfigurator mobil: leeres Formular wird nicht gesendet (Pflichtfelder) | bestanden | bestanden | bestanden |
 | Konfigurator mobil: keine Konsolenfehler | bestanden | bestanden | bestanden |
 | Kontaktformular: Pflichtfelder greifen, Karte lädt erst nach Zustimmung | bestanden | bestanden | bestanden |
+| Planungshilfen: Größenfinder rechnet bei Eingabe neu, Kältetechnik-Berater zeigt eine Tendenz | bestanden | bestanden | bestanden |
 
 3D-Ansicht im Konfigurator je Motor (Desktop / Mobil): Chrome (Chromium): 3d / 3d · Firefox (Gecko): 3d / 3d · WebKit (Safari-Motor): 3d / 3d. „3d“ = WebGL-Ansicht, „ersatz“ = isometrische 2D-Darstellung, weil der Test-Browser kein WebGL bereitstellt.
 

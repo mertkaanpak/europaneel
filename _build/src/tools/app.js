@@ -24,7 +24,8 @@ function starte(form) {
     form.querySelectorAll('[data-wenn]').forEach((g) => { const [k, v] = g.getAttribute('data-wenn').split('='); g.hidden = e[k] !== v; });
     const r = RECHNER[art](e); const fehler = r.fehler || [];
     form.querySelectorAll('[data-feld]').forEach((f) => {
-      const name = f.getAttribute('data-feld'); const input = f.querySelector('input,select'); const leer = input && String(input.value).trim() === '';
+      const name = f.getAttribute('data-feld'); const input = f.querySelector('input:not([type=radio]),select'); if (!input) return; // Auswahlfragen werden nicht als fehlerhaft markiert, solange sie offen sind
+      const leer = String(input.value).trim() === '';
       const falsch = fehler.includes(name) && (!leer || beruehrt.has(name)) && !f.closest('[hidden]');
       f.classList.toggle('is-invalid', falsch); if (input) { if (falsch) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid'); }
     });

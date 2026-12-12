@@ -25,7 +25,7 @@ test('Größenfinder: rechnet bei jeder Eingabe, Komma und Punkt, Regale und Pal
   assert.equal(await text(p, '[data-wert="aussen"]'), '3,2 × 2,1 m');
   await p.fill('#gf-rm', '12'); assert.equal(await text(p, '[data-wert="aussen"]'), '6,2 × 2,1 m');
   await p.fill('#gf-rt', '0.6'); assert.equal(await text(p, '[data-wert="aussen"]'), '6,2 × 2,3 m');
-  await p.locator('input[name="anordnung"][value="einseitig"]').check({ force: true }); assert.equal(await text(p, '[data-wert="aussen"]'), '12,2 × 1,7 m');
+  await p.locator('label.choice:has(input[name="anordnung"][value="einseitig"])').click(); assert.equal(await text(p, '[data-wert="aussen"]'), '12,2 × 1,7 m');
   assert.match(await text(p, '#gf-out'), /Ab 12 m Seitenlänge empfehlen wir die persönliche Planung/);
   await p.selectOption('#gf-p', '120'); assert.equal(await text(p, '[data-wert="aussen"]'), '12,3 × 1,8 m');
   // ungültige Eingabe: Feld markiert, verständlicher Hinweis, kein altes Ergebnis
@@ -34,7 +34,7 @@ test('Größenfinder: rechnet bei jeder Eingabe, Komma und Punkt, Regale und Pal
   assert.equal(await p.getAttribute('#gf-rm', 'aria-invalid'), 'true');
   assert.match(await text(p, '#gf-out'), /Bitte prüfen Sie die markierten Eingaben/); assert.equal(await p.locator('[data-wert="aussen"]').count(), 0);
   // Paletten
-  await p.locator('input[name="modus"][value="palette"]').check({ force: true });
+  await p.locator('label.choice:has(input[name="modus"][value="palette"])').click();
   assert.equal(await p.locator('#gf-n').isVisible(), true); assert.equal(await p.locator('#gf-rm').isVisible(), false);
   assert.equal(await text(p, '[data-wert="aussen"]'), '4,0 × 3,2 m'); // 4 Paletten, 120 mm
   await p.selectOption('#gf-typ', 'tief');
@@ -42,7 +42,7 @@ test('Größenfinder: rechnet bei jeder Eingabe, Komma und Punkt, Regale und Pal
   // Zurücksetzen stellt die Startwerte her
   await p.click('button[type="reset"]'); await p.waitForTimeout(100); assert.equal(await text(p, '[data-wert="aussen"]'), '3,2 × 2,1 m');
   // Übergabe: der Konfigurator startet mit genau diesen Maßen
-  await p.locator('input[name="modus"][value="palette"]').check({ force: true }); await p.selectOption('#gf-typ', 'tief');
+  await p.locator('label.choice:has(input[name="modus"][value="palette"])').click(); await p.selectOption('#gf-typ', 'tief');
   await Promise.all([p.waitForURL(/kalkulator\.html/), p.click('[data-tool-link]')]);
   await p.waitForFunction(() => window.EPKonfig, null, { timeout: 10000 });
   const z = await p.evaluate(() => window.EPKonfig.zustand());
@@ -69,7 +69,7 @@ test('Stromverbrauchsrechner: Schätzwert der Hülle, Stromkosten nur aus eigene
   const p = await oeffne('/rechner/kuehlzelle-stromverbrauch/');
   assert.equal(await text(p, '#sr-out1 [data-wert="watt"]'), 'rund 148 bis 181 W');
   assert.match(await text(p, '#sr-out1'), /Schätzwert, nur die Hülle/); assert.match(await text(p, '#sr-out1'), /Nicht enthalten:/); assert.match(await text(p, '#sr-out1'), /kein Stromverbrauch und keine Auslegung/);
-  await p.locator('input[name="boden"][value="nein"]').check({ force: true });
+  await p.locator('label.choice:has(input[name="boden"][value="nein"])').click();
   assert.equal(await text(p, '#sr-out1 [data-wert="watt"]'), 'rund 120 bis 146 W'); assert.match(await text(p, '#sr-out1'), /Ohne Bodenelement wird der Boden nicht mitgerechnet/);
   await p.selectOption('#sr-p', '120'); assert.equal(await text(p, '#sr-out1 [data-wert="watt"]'), 'rund 113 bis 120 W');
   assert.equal(await p.locator('#sr-out1').getByText('Stromanteil der Hülle je Jahr').count(), 0, 'ohne Leistungszahl kein Stromanteil');
@@ -90,7 +90,7 @@ test('Stromverbrauchsrechner: Schätzwert der Hülle, Stromkosten nur aus eigene
 test('Kältetechnik-Berater: vier Fragen, Tendenz mit Gründen, Zielkonflikt, kein Gerät', async () => {
   const p = await oeffne('/rechner/kaeltetechnik/');
   assert.match(await text(p, '#kb-out'), /Beantworten Sie die vier Fragen/);
-  const wahl = async (n, v) => p.locator(`input[name="${n}"][value="${v}"]`).check({ force: true });
+  const wahl = async (n, v) => p.locator(`label.choice:has(input[name="${n}"][value="${v}"])`).click();
   await wahl('raum', 'belueftet'); await wahl('leise', 'nein'); await wahl('bedarf', 'klein');
   assert.match(await text(p, '#kb-out'), /Beantworten Sie die vier Fragen/, 'erst nach allen vier Antworten');
   await wahl('montage', 'einfach');
@@ -127,7 +127,7 @@ test('Planungshilfen: Barrierefreiheit (axe-core, WCAG 2.2 A/AA) mit Start- und 
   const fehler = [];
   for (const view of ['desktop', 'mobil']) for (const s of SEITEN) {
     const p = await oeffne(s, view);
-    if (s.includes('kaeltetechnik')) for (const [n, v] of [['raum', 'kritisch'], ['leise', 'ja'], ['bedarf', 'gross'], ['montage', 'einfach']]) await p.locator(`input[name="${n}"][value="${v}"]`).check({ force: true });
+    if (s.includes('kaeltetechnik')) for (const [n, v] of [['raum', 'kritisch'], ['leise', 'ja'], ['bedarf', 'gross'], ['montage', 'einfach']]) await p.locator(`label.choice:has(input[name="${n}"][value="${v}"])`).click();
     if (s.includes('stromverbrauch')) { await p.fill('#sr-kw', '1,2'); await p.fill('#sr-st', '14'); await p.fill('#sr-pr', '30'); await p.fill('#sr-c', '99'); }
     await p.evaluate(AXE);
     const r = await p.evaluate(async () => (await window.axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] } })).violations.map((v) => `${v.id}: ${v.nodes.slice(0, 2).map((n) => n.target.join(' ')).join(' | ')}`));

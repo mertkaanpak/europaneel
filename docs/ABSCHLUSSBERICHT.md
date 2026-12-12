@@ -1,6 +1,6 @@
 # Abschlussbericht Europaneel Relaunch 2026
 
-Stand: 12.12.2026. Zweig `fable/konfigurator-2-20261211`, nur lokal. **Nichts ist veröffentlicht:** kein Push, kein Merge, keine Anfrage an echte Empfänger. Die Live-Seite steht unverändert auf `a6dbd88`. Freigabe nur durch Mert.
+Stand: 12.12.2026 (ergänzt um die Planungshilfen). Zweig `fable/konfigurator-2-20261211`, nur lokal. **Nichts ist veröffentlicht:** kein Push, kein Merge, keine Anfrage an echte Empfänger. Die Live-Seite steht unverändert auf `a6dbd88`. Freigabe nur durch Mert.
 
 Dieser Bericht nennt nur als fertig, was getestet wurde. Ungeprüftes und Offenes steht in den Abschnitten 12 und 13.
 
@@ -8,8 +8,9 @@ Dieser Bericht nennt nur als fertig, was getestet wurde. Ungeprüftes und Offene
 
 - **Konfigurator 2.0** unter der bisherigen Adresse `/kalkulator.html`: fünf Schritte, Kühlzelle, Tiefkühlzelle, Kombizelle, mehrzellige Anlage bis vier Zellen, Paneel-Bestellliste, 3D-Ansicht, Grundriss mit verschiebbarer Tür, Live-Richtpreis, Zwischenspeicherung, teilbarer Link, PDF, Anfrage über das bestehende Formular.
 - **Preise unverändert:** 62.374 Kombinationen gegen die bisherige Online-Logik geprüft, 0 Cent Abweichung.
+- **Vier Planungshilfen** unter `/rechner/`: Größenfinder, Paneelstärken-Berater, Stromverbrauchsrechner, Kältetechnik-Berater, mit offenen Annahmen und ohne Preise.
 - **Designsystem 3.1**, neue Navigation mit Mega-Menü, Startseite, acht Leistungsseiten, fünf Branchenseiten, Referenzen-Galerie mit Filter und Lightbox, acht Ratgeber-Artikel (vier neu).
-- **Qualität gemessen:** Lighthouse Desktop 100 auf allen 26 Seiten, Mobil mindestens 95, Barrierefreiheit, Best Practices und SEO je 100. 23 Unit-Tests und 56 Browser-Tests grün. Firefox und WebKit je 28 von 28 Prüfungen.
+- **Qualität gemessen:** Lighthouse Desktop 100 auf allen 31 Seiten, Mobil mindestens 94, Barrierefreiheit, Best Practices und SEO je 100. 35 Unit-Tests und 63 Browser-Tests grün. Firefox und WebKit je 29 von 29 Prüfungen.
 - **Sicherheit:** keine Zugangsdaten im Repository, interne Ordner nicht erreichbar, kein Fremdserver ohne Zutun des Besuchers, XSS-Tests bestanden, neue Content-Security-Policy.
 - **Offen:** Entscheidungen von Mert (Abschnitt 13), echter Formulartest erst nach Freigabe, Safari auf Apple-Geräten ungeprüft.
 
@@ -19,7 +20,7 @@ Dieser Bericht nennt nur als fertig, was getestet wurde. Ungeprüftes und Offene
 |---|---|
 | Lokale Vorschau | im Projektordner `npm run serve`, dann `http://127.0.0.1:8377/` |
 | Neu bauen | `npm run build` (bündelt den Konfigurator, erzeugt alle Seiten, prüft Links, Titles, H1, Bildmaße) |
-| Tests | `npm test` (Unit), `npm run test:e2e` (Browser, rund 7 Minuten) |
+| Tests | `npm test` (Unit), `npm run test:e2e` (Browser, rund 8 Minuten) |
 | Screenshots | `docs/screens/` mit Übersicht in `docs/screens/README.md` |
 | Öffentlicher Staging-Link | gibt es nicht. Nur mit Merts Ja (GitHub Pages zeigt nur `main`) |
 
@@ -47,8 +48,16 @@ Dieser Bericht nennt nur als fertig, was getestet wurde. Ungeprüftes und Offene
 - PDF im Browser mit jsPDF: Logo, Nummer, Datum, 3D-Bild, Grundriss, alle Angaben, Richtpreis, Hinweise, Link. Ausdrücklich „unverbindliche Übersicht, kein Angebot“.
 - Kein Datei-Upload (mit dem Formulardienst nicht sicher lösbar).
 
+### Planungshilfen (P4)
+- **Größenfinder** (`/rechner/kuehlzelle-groesse/`): aus Regalmetern (eine Wand, beide Wände, U-Form) oder Europaletten das Innenmaß und das Außenmaß berechnen, Übergabe der Maße an den Konfigurator. Reine Geometrie, Beispielwerte gekennzeichnet.
+- **Paneelstärken-Berater** (`/rechner/paneelstaerke/`): Solltemperatur und Umgebung eingeben, Einordnung nach den Richtwerten des Ratgebers, Vergleich 80/100/120 mm mit Wärmestrom je m². Außerhalb der Richtwerte keine Einordnung, sondern „Prüfung im Angebot“.
+- **Stromverbrauchsrechner** (`/rechner/kuehlzelle-stromverbrauch/`): Teil 1 Wärmestrom durch die Hülle als Spanne (Schätzwert, ausdrücklich kein Stromverbrauch), Teil 2 Stromkosten aus Leistungsaufnahme, Laufzeit und Strompreis des Besuchers. Keine Vorgabewerte für Aggregat und Strompreis. Annahmen und Grenzen stehen sichtbar auf der Seite.
+- **Kältetechnik-Berater** (`/rechner/kaeltetechnik/`): vier Fragen, Tendenz zu steckerfertig (Huckepack, Monoblock) oder Split mit Gründen, Zielkonflikte werden benannt, die drei Bauformen werden erklärt. Kein Gerät, keine Leistung.
+- Eingebunden in Mega-Menü, Mobilmenü, Fuß, Ratgeber-Übersicht, vier Ratgeber-Artikel und fünf Leistungsseiten. Startergebnis steht im HTML, auch ohne JavaScript. Nichts wird gespeichert oder übertragen.
+- Fachliche Grundlage sind nur bereits veröffentlichte Richtwerte der Website. Eine Gegenprüfung durch Hakan oder Mert steht aus (Abschnitt 12).
+
 ### Seiten
-- 31 Seiten aus dem Generator, 26 in der Sitemap. Startseite, Kühlzellen, Tiefkühlzellen, Kühlhausbau, Sandwichpaneele, Kühlhaustüren, Kälteaggregate, Planung und Montage, Branchen (Übersicht und vier Branchen), Referenzen, Ratgeber (Übersicht und acht Artikel), Unternehmen, Kontakt, Konfigurator, dazu Danke, 404 und die unveränderten Rechtstexte.
+- 36 Seiten aus dem Generator, 31 in der Sitemap. Startseite, Kühlzellen, Tiefkühlzellen, Kühlhausbau, Sandwichpaneele, Kühlhaustüren, Kälteaggregate, Planung und Montage, Branchen (Übersicht und vier Branchen), Referenzen, Ratgeber (Übersicht und acht Artikel), Planungshilfen (Übersicht und vier Werkzeuge), Unternehmen, Kontakt, Konfigurator, dazu Danke, 404 und die unveränderten Rechtstexte.
 - Navigation: fester Kopf, Mega-Menü mit Fotos, Branchen-Menü, Konfigurator-Schaltfläche, klickbare Telefonnummer, Mobilmenü mit Fokusfalle, mobile Kontaktleiste erst nach dem ersten Bildschirm.
 - Referenzen: 19 echte Fotos, Filter, Lightbox mit Tastatur und Wischgeste.
 
@@ -69,8 +78,8 @@ Dieser Bericht nennt nur als fertig, was getestet wurde. Ungeprüftes und Offene
 
 ## 6. Responsive und Browser
 
-- Automatisch geprüft: 31 Seiten in drei Breiten (1440, 768, 390 px) auf Überlauf, fehlende Bilder, unsichtbare Elemente, Konsolenfehler. Konfigurator zusätzlich bei 320, 1280 und 1920 px, Touch-Ziele mindestens 44 px.
-- Cross-Browser (`docs/CROSS-BROWSER.md`): Chrome 158, Firefox 162, WebKit 27.2 mit je 28 von 28 Prüfungen, darunter 3D, PDF, Link, Anfrage-Dialog.
+- Automatisch geprüft: 36 Seiten in drei Breiten (1440, 768, 390 px) auf Überlauf, fehlende Bilder, unsichtbare Elemente, Konsolenfehler. Konfigurator zusätzlich bei 320, 1280 und 1920 px, Touch-Ziele mindestens 44 px.
+- Cross-Browser (`docs/CROSS-BROWSER.md`): Chrome 158, Firefox 162, WebKit 27.2 mit je 29 von 29 Prüfungen, darunter 3D, PDF, Link, Anfrage-Dialog und die Planungshilfen.
 - Sichtprüfung der Screenshots: vier Fehler gefunden und behoben (`docs/screens/README.md`).
 
 ## 7. Animationen
@@ -84,19 +93,20 @@ Dieser Bericht nennt nur als fertig, was getestet wurde. Ungeprüftes und Offene
 
 | Prüfung | Ergebnis | Quelle |
 |---|---|---|
-| Unit-Tests | 23 von 23 | `npm test` |
-| Browser-Tests | 56 von 56 | `npm run test:e2e` |
+| Unit-Tests | 35 von 35 | `npm test` |
+| Browser-Tests | 63 von 63 | `npm run test:e2e` |
 | davon Konfigurator | 32 Tests: Preise, Bedienung, Tastatur, 3D, ohne WebGL, PDF, Speicherung, Link, Formular-Attrappe, Preisleiste, Paneeltabelle | `tests/e2e/konfigurator.test.mjs` |
-| davon Seiten | 8 Tests: 31 Seiten × 3 Breiten, alle internen Links, Galerie, Navigation, SEO | `tests/e2e/seiten.test.mjs` |
+| davon Planungshilfen | 12 Unit-Tests (Rechenlogik, Kennzeichnung, keine Preise) und 7 Browser-Tests (Bedienung, Übergabe an den Konfigurator, ohne JavaScript, 320 bis 1440 px, axe, Einbindung) | `tests/unit/tools.test.mjs`, `tests/e2e/planungshilfen.test.mjs` |
+| davon Seiten | 8 Tests: 36 Seiten × 3 Breiten, alle internen Links, Galerie, Navigation, SEO | `tests/e2e/seiten.test.mjs` |
 | davon Bewegung | 6 Tests | `tests/e2e/bewegung.test.mjs` |
 | davon Sicherheit | 9 Tests | `tests/e2e/sicherheit.test.mjs` |
 | Preisraster | 62.374 Kombinationen, 0 Cent Abweichung | `tests/e2e/preis-regression.test.mjs` |
 | Barrierefreiheit (axe-core, WCAG 2.2 A/AA) | 0 Verstöße auf allen Seiten (Desktop und Mobil) und in allen Schritten und Dialogen des Konfigurators | beide Testdateien |
-| Lighthouse, 26 Seiten | Desktop Leistung 100, Mobil 95 bis 99, Barrierefreiheit 100, Best Practices 100, SEO 100 | `docs/LIGHTHOUSE.md` |
-| Cross-Browser | Chrome, Firefox, WebKit je 28 von 28 | `docs/CROSS-BROWSER.md` |
+| Lighthouse, 31 Seiten | Desktop Leistung 100, Mobil 94 bis 99, Barrierefreiheit 100, Best Practices 100, SEO 100 | `docs/LIGHTHOUSE.md` |
+| Cross-Browser | Chrome, Firefox, WebKit je 29 von 29 | `docs/CROSS-BROWSER.md` |
 | Build-Prüfung | keine Fehler (Links, doppelte Titles, H1, Bildmaße) | `npm run build` |
 
-Lighthouse im Einzelnen: Der niedrigste Wert der ersten Messung (Mobil 87) gehörte zum Konfigurator. Ursache und Behebung stehen in `docs/LIGHTHOUSE.md`. Jetzt: Konfigurator Desktop 100, Mobil 96, mit geladener 3D-Ansicht. LCP mobil 2,0 bis 2,6 s, CLS höchstens 0,008, TBT höchstens 155 ms. Das sind Laborwerte gegen die lokale Vorschau. Felddaten gibt es erst nach der Veröffentlichung.
+Lighthouse im Einzelnen: Der niedrigste Wert der ersten Messung (Mobil 87) gehörte zum Konfigurator. Ursache und Behebung stehen in `docs/LIGHTHOUSE.md`. Jetzt: Konfigurator Desktop 100, Mobil 94 bis 96 je nach Lauf (drei Messläufe), mit geladener 3D-Ansicht. Alle anderen Seiten mobil 96 bis 99. LCP mobil höchstens 2,6 s, CLS höchstens 0,008, TBT höchstens 185 ms. Das sind Laborwerte gegen die lokale Vorschau. Felddaten gibt es erst nach der Veröffentlichung.
 
 ## 9. Bewertungsmatrix (0 bis 100)
 
@@ -110,9 +120,10 @@ Eigene Einschätzung des Bauers, keine unabhängige Prüfung. Wo es eine Messung
 | Referenzen und Galerie | 88 | 95 | 96 | 94 | 90 | 99 | 84 | 82 | 95 | 92 |
 | Ratgeber (8 Artikel) | 88 | 94 | 96 | 94 | 93 | 98 | 88 | 88 | 95 | 92 |
 | Kontakt und Anfrageweg | 88 | 93 | 85 | 93 | 95 | 99 | 88 | 92 | 90 | 92 |
-| Konfigurator gesamt | 92 | 93 | 96 | 91 | 95 | 96 | 92 | 90 | 93 | 90 |
+| Konfigurator gesamt | 92 | 93 | 96 | 91 | 95 | 95 | 92 | 90 | 93 | 90 |
 | 3D-Ansicht und Grundriss | 90 | 91 | 93 | 88 | – | 90 | 90 | 88 | 95 | 88 |
 | PDF-Export | 88 | 92 | 94 | 85 | – | 92 | 88 | 90 | 95 | 88 |
+| Planungshilfen (4) | 88 | 93 | 94 | 93 | 93 | 98 | 86 | 85 | 96 | 92 |
 
 Belege und Abzüge je Kategorie:
 
@@ -121,17 +132,19 @@ Belege und Abzüge je Kategorie:
 - **Funktion (85 bis 96):** alle beschriebenen Funktionen automatisch getestet. Abzug Kontakt und Anfrage (85): Der echte Versand ist nur gegen eine Attrappe geprüft, weil keine Testanfrage an echte Empfänger gehen durfte. Abzug 3D: nur eine Reihe von Zellen, Aggregate schematisch.
 - **Mobil (85 bis 94):** drei Breiten plus 320 px automatisch, Sichtprüfung. Abzug: keine echten Geräte, Safari auf iOS ungeprüft (PDF-Download, 3D auf Apple-Grafik), Bildrate der 3D-Ansicht auf schwachen Geräten nicht gemessen.
 - **SEO (90 bis 96):** Lighthouse SEO 100, Metadaten und Schema automatisch geprüft, Adressen geschützt. Abzug: keine Daten aus der Search Console, keine Projektseiten mit Ort und Kunde bei den Referenzen (nicht freigegeben), zwei Ratgeber-Themen fehlen. Platzierungen lassen sich nicht zusagen.
-- **Performance (90 bis 99):** Lighthouse Desktop 100, Mobil 95 bis 99. Abzug 3D: Labor rendert WebGL in Software. Feldwerte fehlen.
+- **Performance (90 bis 99):** Lighthouse Desktop 100, Mobil 94 bis 99. Abzug 3D: Labor rendert WebGL in Software. Feldwerte fehlen.
 - **Conversion (84 bis 92):** Konfigurator und Angebot von jeder Seite erreichbar, klare CTAs, Telefon klickbar. Abzug: Wirkung nicht messbar ohne Besucherdaten, keine Statistik aktiv, bei den Referenzen fehlen Kundenstimmen und Projektdaten (nicht erfunden).
 - **Fachlichkeit (82 bis 92):** nur belegte Aussagen, keine erfundenen Zahlen. Abzug: Die neuen Texte (vier Ratgeber, Leistungsseiten) sind nicht noch einmal von Hakan gegengelesen. Paneelstärke hat keine Preiswirkung, mehrzellige Anlagen ohne Trennwandlogik, Referenzen ohne Projektangaben.
 - **Sicherheit (90 bis 95):** `docs/SICHERHEIT.md`, 9 Tests. Abzug: Captcha des Formulardienstes aus, E-Mail-Adresse im Formularziel lesbar, Antwort-Header bei GitHub Pages nicht steuerbar, `npm audit` nicht ausgeführt. Konfigurator: Preis entsteht im Browser (statisches Hosting, bewusst).
 - **Wartbarkeit (88 bis 92):** Generator mit zentraler Konfiguration, Katalog des Konfigurators in einer Datei, Tests, Dokumentation. Abzug: dichter Code-Stil mit langen Zeilen, Preiskern muss nach einer Preisänderung lokal neu verschleiert werden, generiertes HTML ist eingecheckt.
 
+- **Planungshilfen:** Rechenlogik vollständig getestet, Lighthouse und axe wie die übrigen Seiten. Abzug Fachlichkeit (85): Die Werkzeuge bleiben bewusst schmal, der Stromverbrauchsrechner liefert ohne Aggregatdaten keinen Verbrauch, die Regeln sind nicht von Hakan gegengelesen. Abzug Conversion: Wirkung ohne Besucherdaten nicht messbar.
+
 Unter 95 bleiben damit vor allem Punkte, die sich ohne Freigaben, echte Geräte, Besucherdaten oder weitere Fotos nicht anheben lassen.
 
 ## 10. Änderungsübersicht
 
-Gegenüber `a6dbd88`: 11 Commits vor diesem Bericht, 205 geänderte Dateien, davon 139 neu. Ohne Bilder und Screenshots rund 14.900 neue und 3.000 entfernte Zeilen.
+Gegenüber `a6dbd88`: 340 geänderte Dateien, davon 273 neu (darunter rund 190 Screenshots und Vorschaubilder), rund 21.700 neue und 3.000 entfernte Zeilen. Vollständige Liste: `git diff --stat a6dbd88`.
 
 | Commit | Inhalt |
 |---|---|
@@ -145,18 +158,21 @@ Gegenüber `a6dbd88`: 11 Commits vor diesem Bericht, 205 geänderte Dateien, dav
 | `66a539f` | Sicherheitsprüfung, Content-Security-Policy |
 | `26d270c` | Cross-Browser Firefox und WebKit, Preisleiste am Smartphone |
 | `7eda514` | Vorher/Nachher-Screenshots, Fehler aus der Sichtprüfung |
+| `92d04ca` | Abschlussbericht, Deployment und Rollback |
+| danach | P4: Planungshilfen mit Tests, Einbindung, Vorschaubilder, neue Messungen (siehe `git log`) |
 
 Nach Bereichen:
 
 | Bereich | Dateien |
 |---|---|
+| Planungshilfen | `_build/src/tools/` (`logik.js`, `ansicht.js`, `app.js`), gebündelt nach `assets/js/tools.js`, Seiten in `_build/pages/rechner.mjs` |
 | Konfigurator-Quellen | `_build/src/konfigurator/` (`app.js`, `state.js`, `katalog.js`, `plan2d.js`, `scene3d.js`, `pdf.js`), gebündelt nach `assets/js/konfig/` |
 | Preiskern | `assets/js/calc.js` (verschleiert, neu gekapselt, rechnet identisch), `assets/js/calc-ui.js` entfällt |
 | Generator | `_build/build.mjs` (CSP, Prüfungen), `_build/lib.mjs` (Bausteine), `_build/bundle.mjs`, `_build/serve.mjs`, `_build/og.mjs`, `_build/site.config.mjs` |
 | Seiten | alle Dateien in `_build/pages/`, daraus das eingecheckte HTML |
 | Gestaltung | `assets/css/site.css`, `assets/css/calc.css`, `assets/js/main.js`, Icons |
 | Bilder | 24 neue Bilddateien (Vorschaubilder je Seite, zusätzliche Größen), eine Umbenennung (Rampe aus dem Dateinamen) |
-| Tests | `tests/unit/` (2 Dateien), `tests/e2e/` (5 Dateien), `tests/tools/` (Lighthouse, Cross-Browser, Screenshots, SEO-Bericht) |
+| Tests | `tests/unit/` (3 Dateien), `tests/e2e/` (6 Dateien), `tests/tools/` (Lighthouse, Cross-Browser, Screenshots, SEO-Bericht) |
 | Dokumentation | `docs/` (siehe Abschnitt 11) |
 | Unverändert | Impressum, AGB, Datenschutzerklärung (Texte), Formularziel, `CNAME`, alle bestehenden Adressen |
 
@@ -182,7 +198,8 @@ Nach Bereichen:
 
 | Punkt | Stand |
 |---|---|
-| Planungshilfen (Größenfinder, Stromverbrauchsrechner, Paneelstärken-Berater, Kältetechnik-Berater) | **in Arbeit**, folgt als nächste Etappe, siehe `docs/FORTSCHRITT.md` |
+| Planungshilfen: fachliche Gegenprüfung | umgesetzt und getestet, aber die Regeln und Texte sind **nicht von Hakan oder Mert gegengelesen**. Grundlage sind nur bereits veröffentlichte Richtwerte |
+| Stromverbrauch ohne Aggregatdaten | bewusst nicht geschätzt (keine belegten Annahmen zu Laufzeit, Leistungszahl, Türöffnungen, Ware). Der Rechner sagt das offen |
 | Projektplaner für Großkunden | nicht umgesetzt. Großprojekte führen zur Anfrage |
 | Echter Formularversand | **ungeprüft**, nur gegen Attrappe. Test nach Veröffentlichung mit Merts Ja |
 | Bestätigungs-E-Mail an den Anfragenden | nicht umgesetzt (hängt am Formulardienst, Einstellung beim Inhaber des Postfachs) |
@@ -215,7 +232,7 @@ Die Fragen stehen ausformuliert in `docs/OFFENE-FRAGEN.md`. Kurz:
 
 ## 14. Eigenmächtige Entscheidungen
 
-Alle Entscheidungen stehen nummeriert in `docs/ENTSCHEIDUNGEN.md` (1 bis 30). Die wichtigsten:
+Alle Entscheidungen stehen nummeriert in `docs/ENTSCHEIDUNGEN.md` (1 bis 38). Die wichtigsten:
 
 - Preiskern gekapselt und neu verschleiert, Ergebnis identisch (0 Cent).
 - Mehrere Zellen: Summe der Einzelzellen als Richtwert mit Hinweis.
@@ -230,6 +247,7 @@ Alle Entscheidungen stehen nummeriert in `docs/ENTSCHEIDUNGEN.md` (1 bis 30). Di
 - Am Smartphone „Anfragen“ statt „Angebot anfordern“ im letzten Schritt.
 - Paneel-Bestellliste unter 900 px als Karten.
 - Neue Titelfotos für Referenzen und Ratgeber aus dem vorhandenen Bestand.
+- Planungshilfen: fünf neue Adressen unter `/rechner/`, keine Vorgabewerte für Aggregat und Strompreis, keine Einordnung außerhalb der veröffentlichten Richtwerte, Kältetechnik nur als Tendenz, kein Projektplaner für Großkunden.
 
 ## 15. Deployment und Rollback
 

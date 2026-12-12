@@ -30,7 +30,7 @@ const groessenfinder = {
   path: '/rechner/kuehlzelle-groesse/',
   title: 'Größenfinder: Wie groß muss die Kühlzelle sein? | Europaneel',
   description: 'Kühlzelle richtig dimensionieren: Regallänge oder Europaletten eingeben, Innenmaß und Außenmaß berechnen und die Maße direkt in den Konfigurator übernehmen.',
-  updated: UPD, crumbs: [...BASIS, ['Größenfinder', '/rechner/kuehlzelle-groesse/']], js: ['tools.js'], ogPhoto: 'kuehlzelle-offene-tuer-praxis',
+  updated: UPD, crumbs: [...BASIS, ['Größenfinder', '/rechner/kuehlzelle-groesse/']], js: ['tools.js'], bodyClass: 'page-tool', ogPhoto: 'kuehlzelle-offene-tuer-praxis',
   render: () => `${hero({ eyebrow: 'Planungshilfe', title: 'Größenfinder: Wie groß muss die Kühlzelle sein?', lead: 'Sie wissen, wie viele Regalmeter oder Paletten hineinpassen müssen. Der Größenfinder rechnet daraus das Innenmaß und das Außenmaß, das Sie in den Konfigurator übernehmen.' })}
 <section class="sec" aria-labelledby="gf-t"><div class="container">
   ${werkzeug('groesse', 'gf-out', `<h2 id="gf-t">Platzbedarf eingeben</h2>
@@ -96,7 +96,7 @@ const paneelberater = {
   path: '/rechner/paneelstaerke/',
   title: 'Paneelstärken-Berater: 80, 100 oder 120 mm? | Europaneel',
   description: 'Paneelstärke für Kühl- und Tiefkühlzellen einordnen: Solltemperatur und Umgebung eingeben, übliche Stärken und Wärmestrom je Quadratmeter vergleichen.',
-  updated: UPD, crumbs: [...BASIS, ['Paneelstärken-Berater', '/rechner/paneelstaerke/']], js: ['tools.js'], ogPhoto: 'europaneel-lager-bottrop',
+  updated: UPD, crumbs: [...BASIS, ['Paneelstärken-Berater', '/rechner/paneelstaerke/']], js: ['tools.js'], bodyClass: 'page-tool', ogPhoto: 'europaneel-lager-bottrop',
   render: () => `${hero({ eyebrow: 'Planungshilfe', title: 'Paneelstärken-Berater: 80, 100 oder 120 mm?', lead: 'Geben Sie Solltemperatur und Umgebung ein. Der Berater ordnet Ihre Temperatur den üblichen Paneelstärken zu und zeigt, wie viel Wärme je Quadratmeter durch 80, 100 und 120 mm fließt.' })}
 <section class="sec" aria-labelledby="pb-t"><div class="container">
   ${werkzeug('paneel', 'pb-out', `<h2 id="pb-t">Temperaturen eingeben</h2>
@@ -144,7 +144,7 @@ const stromrechner = {
   path: '/rechner/kuehlzelle-stromverbrauch/',
   title: 'Stromverbrauch Kühlzelle berechnen: Schätzwert | Europaneel',
   description: 'Stromverbrauchsrechner für Kühlzellen mit offenen Annahmen: Wärmestrom durch die Hülle abschätzen und Stromkosten aus den Daten Ihres Aggregats berechnen.',
-  updated: UPD, crumbs: [...BASIS, ['Stromverbrauchsrechner', '/rechner/kuehlzelle-stromverbrauch/']], js: ['tools.js'], ogPhoto: 'kuehlanlage-gruen-praxis',
+  updated: UPD, crumbs: [...BASIS, ['Stromverbrauchsrechner', '/rechner/kuehlzelle-stromverbrauch/']], js: ['tools.js'], bodyClass: 'page-tool', ogPhoto: 'kuehlanlage-gruen-praxis',
   render: () => `${hero({ eyebrow: 'Planungshilfe', title: 'Stromverbrauch einer Kühlzelle abschätzen', lead: 'Zwei Rechnungen mit offenen Annahmen: Wie viel Wärme fließt durch die Hülle Ihrer Zelle, und was kostet der Betrieb, wenn Sie die Daten Ihres Aggregats kennen. Beides sind Schätzwerte, keine Zusagen.' })}
 <section class="sec--sm" aria-label="Einordnung"><div class="container container--narrow">${note('Warum es hier keine Pauschalzahl gibt', '<p>Der Stromverbrauch hängt von Temperatur, Umgebung, Türöffnungen, Ware und Aggregat ab. Europaneel nennt deshalb keinen Verbrauch je Kubikmeter. Dieser Rechner zeigt, was sich aus Ihren eigenen Angaben nachvollziehbar ausrechnen lässt, und sagt dazu, was fehlt.</p>', 'red', 'info')}</div></section>
 <section class="sec" aria-labelledby="sr-t1" style="padding-top:0"><div class="container">
@@ -215,7 +215,7 @@ const kaelteberater = {
   path: '/rechner/kaeltetechnik/',
   title: 'Kältetechnik-Berater: Monoblock, Huckepack, Split | Europaneel',
   description: 'Monoblock, Huckepack oder Split? Vier Fragen zu Aufstellort, Abwärme, Geräusch und Kältebedarf zeigen, welche Bauform zu Ihrer Kühlzelle passt und warum.',
-  updated: UPD, crumbs: [...BASIS, ['Kältetechnik-Berater', '/rechner/kaeltetechnik/']], js: ['tools.js'], ogPhoto: 'kuehlanlage-aggregat-schiebetueren',
+  updated: UPD, crumbs: [...BASIS, ['Kältetechnik-Berater', '/rechner/kaeltetechnik/']], js: ['tools.js'], bodyClass: 'page-tool', ogPhoto: 'kuehlanlage-aggregat-schiebetueren',
   render: () => `${hero({ eyebrow: 'Planungshilfe', title: 'Kältetechnik-Berater: Monoblock, Huckepack oder Split?', lead: 'Vier Fragen zu Aufstellort, Abwärme, Geräusch und Kältebedarf. Der Berater zeigt, welche Bauform zu Ihren Angaben passt, und nennt die Gründe. Er wählt kein Gerät aus.' })}
 <section class="sec" aria-labelledby="kb-t"><div class="container">
   ${werkzeug('kaelte', 'kb-out', `<h2 id="kb-t">Vier Fragen</h2>

@@ -154,7 +154,7 @@ for (const name of liste) {
       await p.fill('#gf-rm', '12'); await p.waitForTimeout(200); const nach = await p.textContent('[data-wert="aussen"]');
       await p.screenshot({ path: path.join(shots, `${name}-groessenfinder-390.jpg`), type: 'jpeg', quality: 80 });
       await p.goto(base + '/rechner/kaeltetechnik/', { waitUntil: 'load' }); await p.waitForSelector('form[data-tool][data-bereit]');
-      for (const [n, v] of [['raum', 'kritisch'], ['leise', 'nein'], ['bedarf', 'klein'], ['montage', 'egal']]) await p.locator(`input[name="${n}"][value="${v}"]`).check({ force: true });
+      for (const [n, v] of [['raum', 'kritisch'], ['leise', 'nein'], ['bedarf', 'klein'], ['montage', 'egal']]) await p.locator(`label.choice:has(input[name="${n}"][value="${v}"])`).click(); // Klick auf die sichtbare Beschriftung, wie ein Besucher
       await p.waitForTimeout(200); const t = await p.getAttribute('[data-wert="tendenz"]', 'data-tendenz');
       const sauber = p.errors.length === 0; await p.context().close(); return vor !== nach && t === 'split' && sauber;
     });

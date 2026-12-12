@@ -7,6 +7,9 @@ export function fmt(n, d = 2) {
   return (n < 0 ? '−' : '') + g.replace(/\B(?=(\d{3})+(?!\d))/g, '.') + (k ? ',' + k : '');
 }
 const m = (n) => fmt(n, 2) + ' m';
+export const uFmt = (u) => fmt(u, Math.round(u * 1000) % 10 ? 3 : 2); // 0,20 · 0,25 · 0,175
+export const GEOMETRIE = 'Nur Platzgeometrie. Verdampfer, Stützen, Türschwenkbereich, Fluchtwege und Lasten nicht berücksichtigt. Vor Bestellung Aufmaß und Transportweg prüfen.';
+export const U_HINWEIS = 'Typische Richtwerte für PUR/PIR-Sandwichpaneele dieser Stärke, kein Herstellerwert. Maßgeblich ist das Datenblatt des gelieferten Paneels.';
 const temp = (n) => (n > 0 ? '+' : '') + fmt(n, Number.isInteger(n) ? 0 : 1) + ' °C';
 const spanne = (a, b, d = 0, einheit = '') => (fmt(a, d) === fmt(b, d) ? `rund ${fmt(a, d)}${einheit}` : `rund ${fmt(a, d)} bis ${fmt(b, d)}${einheit}`);
 const zeilen = (rows) => `<dl class="tool__dl">${rows.filter(Boolean).map(([k, v]) => `<div><dt>${k}</dt><dd class="tnum">${v}</dd></div>`).join('')}</dl>`;
@@ -20,6 +23,7 @@ export function ergebnisGroesse(r) {
   return `<p class="tool__kicker">Rechnerisches Ergebnis</p>
 <p class="tool__big tnum" data-wert="aussen">${fmt(r.aussenL, 1)} × ${fmt(r.aussenB, 1)} m</p>
 <p class="tool__sub">Außenmaß Länge × Breite für den Konfigurator, je Seite auf volle 10 cm aufgerundet</p>
+${hinweis(`<b>Nur Platzgeometrie.</b> ${GEOMETRIE.replace('Nur Platzgeometrie. ', '')}`, 'warnung').replace('<p ', '<p data-geometrie ')}
 ${zeilen([
     ['Benötigtes Innenmaß', `${m(r.innenL)} × ${m(r.innenB)}`],
     ['Grundfläche innen', `${fmt(r.innenFlaeche, 2)} m²`],
@@ -31,7 +35,7 @@ ${gross ? hinweis('Mindestens eine Seite ist länger als 30 m. Das ist ein Fall 
 ${r.hinweise.includes('planung') ? hinweis('Ab 12 m Seitenlänge empfehlen wir die persönliche Planung. Sie können die Maße trotzdem im Konfigurator ansehen.') : ''}
 ${r.hinweise.includes('klein') ? hinweis('Der Konfigurator beginnt bei 0,50 m je Seite. Kleinere Maße werden dort auf 0,50 m gesetzt.') : ''}
 <p class="tool__cta"><a class="btn btn--primary" href="${r.link}" data-tool-link>${gross ? 'Projekt anfragen' : 'Mit diesen Maßen konfigurieren'}</a></p>
-<p class="tool__fine">Höhe, Tür, Boden und Paneelstärke wählen Sie im Konfigurator. Die Rechnung berücksichtigt keine Verdampfer, Stützen oder Türschwenkbereiche. Die endgültigen Maße legen wir beim Aufmaß fest.</p>`;
+<p class="tool__fine" data-geometrie-knopf><b>Nur Platzgeometrie:</b> Vor Bestellung Aufmaß und Transportweg prüfen. Höhe, Tür, Boden und Paneelstärke wählen Sie im Konfigurator, die endgültigen Maße legen wir beim Aufmaß fest.</p>`;
 }
 
 /* ------------------------------------------------------------------ Paneelstärken-Berater */
@@ -51,29 +55,32 @@ export function ergebnisPaneel(r) {
 <p class="tool__sub">Solltemperatur ${temp(r.soll)}, Umgebung ${temp(r.umgebung)}${r.keinGefaelle ? '' : `, Temperaturdifferenz ${fmt(r.dT, Number.isInteger(r.dT) ? 0 : 1)} K`}</p>
 <p class="tool__text">${text}</p>
 ${r.keinGefaelle ? hinweis('Die Umgebung ist nicht wärmer als die Zelle. Ein Wärmestrom von außen nach innen lässt sich so nicht berechnen.', 'warnung') : ''}
-<div class="table-wrap"><table class="cmp tool__tab"><caption class="sr-only">Paneelstärken im Vergleich</caption>
-<thead><tr><th scope="col">Stärke</th><th scope="col">Einordnung</th><th scope="col">U-Wert, Größenordnung</th><th scope="col">Wärmestrom je m²</th></tr></thead>
-<tbody>${r.staerken.map((s) => `<tr data-mm="${s.mm}" data-lage="${s.lage}"><th scope="row" class="tnum">${s.mm} mm</th><td>${LAGE[s.lage]}</td><td class="tnum">${fmt(s.u[0], 2)} bis ${fmt(s.u[1], 2)} W/(m²·K)</td><td class="tnum">${s.wm2 ? `${fmt(s.wm2[0], 1)} bis ${fmt(s.wm2[1], 1)} W` : '–'}</td></tr>`).join('')}</tbody></table></div>
+<div class="table-wrap table-wrap--karten"><table class="cmp tool__tab"><caption class="sr-only">Paneelstärken im Vergleich</caption>
+<thead><tr><th scope="col">Stärke</th><th scope="col">Einordnung</th><th scope="col">U-Wert, typischer Richtwert</th><th scope="col">Wärmestrom je m²</th></tr></thead>
+<tbody>${r.staerken.map((s) => `<tr data-mm="${s.mm}" data-lage="${s.lage}"><th scope="row" class="tnum">${s.mm} mm</th><td data-l="Einordnung">${LAGE[s.lage]}</td><td class="tnum" data-l="U-Wert, typischer Richtwert">${fmt(s.u[0], 2)} bis ${fmt(s.u[1], 2)} W/(m²·K)</td><td class="tnum" data-l="Wärmestrom je m²">${s.wm2 ? `${fmt(s.wm2[0], 1)} bis ${fmt(s.wm2[1], 1)} W` : '–'}</td></tr>`).join('')}</tbody></table></div>
 <p class="tool__cta"><a class="btn btn--primary" href="/kalkulator.html?typ=${r.soll < 0 ? 'tief' : 'normal'}" data-tool-link>Paneelstärke im Konfigurator wählen</a></p>
-<p class="tool__fine">Orientierung aus veröffentlichten Richtwerten, keine Auslegung. Welche Stärke für welche Temperatur zugelassen ist, legt der Paneelhersteller fest. Der Richtpreis im Konfigurator bezieht sich auf 100 mm.</p>`;
+<p class="tool__fine">Orientierung, keine Auslegung. ${U_HINWEIS} Welche Stärke für welche Temperatur zugelassen ist, legt der Paneelhersteller fest. Der Richtpreis im Konfigurator bezieht sich auf 100 mm.</p>`;
 }
 
 /* ------------------------------------------------------------------ Wärmestrom durch die Hülle */
 export function ergebnisHuelle(r) {
   if (!r.ok) return FEHLER;
   if (r.keinGefaelle) return `<p class="tool__kicker">Schätzwert</p>${hinweis('Die Umgebung ist nicht wärmer als die Zelle. Ein Wärmestrom von außen nach innen lässt sich so nicht berechnen.', 'warnung')}`;
-  return `<p class="tool__kicker">Schätzwert, nur die Hülle</p>
+  return `<p class="tool__kicker">${r.uEigen ? 'Schätzwert mit Ihrem U-Wert, nur die Hülle' : 'Schätzbereich, nur die Hülle'}</p>
 <p class="tool__big tnum" data-wert="watt">${spanne(r.watt[0], r.watt[1], 0, ' W')}</p>
 <p class="tool__sub">Wärme, die dauerhaft durch Wände, Decke${r.boden ? ' und Boden' : ''} in die Zelle fließt</p>
 ${zeilen([
     ['Wärme je Tag', `${spanne(r.kwhTag[0], r.kwhTag[1], 1, ' kWh')} (Wärme, nicht Strom)`],
     ['Gerechnete Hüllfläche', `${fmt(r.A, 1)} m² (Wände ${fmt(r.flaechen.waende, 1)}, Decke ${fmt(r.flaechen.decke, 1)}${r.boden ? `, Boden ${fmt(r.flaechen.boden, 1)}` : ''})`],
     ['Temperaturdifferenz', `${fmt(r.dT, Number.isInteger(r.dT) ? 0 : 1)} K`],
-    ['U-Wert, Größenordnung', `${fmt(r.u[0], 2)} bis ${fmt(r.u[1], 2)} W/(m²·K) bei ${r.mm} mm`],
+    ['Angenommener U-Wert', r.uEigen ? `${uFmt(r.uAnnahme)} W/(m²·K) (Ihre Eingabe)` : `${uFmt(r.uAnnahme)} W/(m²·K) (Annahme, änderbar)`],
+    !r.uEigen && ['Mit dem Annahmewert gerechnet', `rund ${fmt(r.wattAnnahme, 0)} W`],
+    [r.uEigen ? `Zum Vergleich: typische Richtwerte bei ${r.mm} mm` : `Schätzbereich aus typischen Richtwerten bei ${r.mm} mm`, `${fmt(r.u[0], 2)} bis ${fmt(r.u[1], 2)} W/(m²·K)${r.uEigen ? `, ${spanne(r.wattRichtwert[0], r.wattRichtwert[1], 0, ' W')}` : ''}`],
     r.strom && ['Stromanteil der Hülle je Tag', `${spanne(r.strom.kwhTag[0], r.strom.kwhTag[1], 1, ' kWh')} bei Leistungszahl ${fmt(r.strom.cop, 1)}`],
     r.strom && ['Stromanteil der Hülle je Jahr', spanne(r.strom.kwhJahr[0], r.strom.kwhJahr[1], 0, ' kWh')],
   ])}
 <p class="tool__weg"><b>Rechenweg:</b> Wärmestrom = U-Wert × Hüllfläche × Temperaturdifferenz. ${r.boden ? '' : 'Ohne Bodenelement wird der Boden nicht mitgerechnet. '}Gerechnet wird mit den Außenmaßen.</p>
+<p class="tool__fine" data-u-hinweis>${r.uEigen ? 'Sie rechnen mit einem eigenen U-Wert. Maßgeblich ist das Datenblatt des gelieferten Paneels.' : `Der U-Wert ist eine Annahme: ${U_HINWEIS.charAt(0).toLowerCase() + U_HINWEIS.slice(1)}`}</p>
 ${hinweis('<b>Nicht enthalten:</b> Türöffnungen, warm eingebrachte Ware, Fugen und Tür, Abtauung, Lüfter und Beleuchtung. Der tatsächliche Kältebedarf liegt deshalb höher. Das Ergebnis ist kein Stromverbrauch und keine Auslegung.', 'warnung')}`;
 }
 

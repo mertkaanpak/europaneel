@@ -20,9 +20,9 @@ const lieferKarten = (list, name = 'liefer') => list.map((l) => karte(name, l)).
 
 export default {
   path: '/kalkulator.html',
-  title: 'Kühlzellen-Konfigurator & Kalkulator: Preis online | Europaneel',
-  description: 'Kühlzelle in 3D konfigurieren und Netto-Richtpreis sofort sehen, ohne Registrierung: Maße, Boden, Tür und Kältetechnik wählen, als PDF sichern oder anfragen.',
-  updated: '2026-12-11',
+  title: 'Kühlzellen-Konfigurator & Kalkulator mit Preis | Europaneel',
+  description: 'Kühlzelle in 3D konfigurieren und Netto-Richtpreis sofort sehen, ohne Registrierung: Maße, Boden, Tür und Kältetechnik wählen, als PDF sichern, anfragen.',
+  updated: '2026-12-12',
   pageType: 'WebPage',
   crumbs: [['Kühlzellen-Konfigurator', '/kalkulator.html']],
   css: ['calc.css'],
@@ -133,6 +133,8 @@ export default {
             <p class="khint khint--info" data-wenn="paneel=100" data-paneel-hinweis>Richtpreis nach bestehender Berechnung (Paneelstärke 100 mm).</p>
             <p class="khint khint--info" data-wenn="paneel=80|120" data-paneel-hinweis>Der Richtpreis bezieht sich auf 100 mm. Für 80 mm bzw. 120 mm kann sich der Preis ändern, Angebot nach Prüfung.</p>
             <p class="khint khint--info" data-wenn="paneel=auto" data-paneel-hinweis>Der Richtpreis bezieht sich auf 100 mm Paneelstärke. Welche Stärke zu Ihrer Zelle passt, klären wir im Angebot.</p>
+            <div class="khint khint--warnung ksonder" data-wenn="tk80=true" hidden><p><b>Sonderfall: 80 mm im Tiefkühlbereich.</b> Für den Tiefkühlbereich sind in der Regel dickere Paneele als 80 mm nötig. Ob 80 mm für Ihre Temperatur und Ihren Aufstellort infrage kommen, muss im Angebot geprüft werden. Der Richtpreis ändert sich dadurch nicht.</p>
+              <label class="kcheck"><input type="checkbox" name="tk80ok"><span>Bitte im Angebot prüfen lassen</span></label></div>
             <p class="kfeld__hint">Die Auswahl verändert die Berechnung nicht. Welche Stärke passt, hängt von Temperatur und Umgebung ab. <a href="/ratgeber/paneelstaerke-kuehlzelle/" target="_blank" rel="noopener">Ratgeber Paneelstärke</a></p></fieldset>
           <dl class="kinfo">
             <div><dt>Innenmaße rechnerisch</dt><dd class="tnum" data-text="innen"></dd></div>

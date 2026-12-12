@@ -8,7 +8,7 @@ export default {
   path: '/kaelteaggregate/',
   title: 'Kälteaggregate für Kühlzellen: Monoblock, Split | Europaneel',
   description: 'Kälteaggregate für Kühl- und Tiefkühlzellen: Huckepack, Monoblock und Split im Vergleich. Aufstellung, Abwärme und Kältemittel nach F-Gase-Verordnung.',
-  updated: '2026-12-11',
+  updated: '2026-12-12',
   crumbs: [['Kälteaggregate', '/kaelteaggregate/']],
   service: { name: 'Kälteaggregate für Kühlzellen', type: 'Lieferung von Kälteaggregaten für Kühl- und Tiefkühlzellen' },
   ogPhoto: 'kuehlanlage-aggregat-schiebetueren',

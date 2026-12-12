@@ -33,7 +33,15 @@ function starte(form) {
     if (aus.dataset.h !== html) { aus.dataset.h = html; aus.innerHTML = html; }
   }
   form.addEventListener('input', () => { rechne(); if (!gemeldet) { gemeldet = true; try { if (window.epTrack) window.epTrack('planungshilfe_genutzt', { werkzeug: art }); } catch (err) { /* Messung ist optional */ } } });
-  form.addEventListener('change', rechne);
+  // Annahmewerte (z. B. U-Wert): folgen einer Auswahl, solange der Besucher keinen eigenen Wert eingetragen hat
+  function standards(ev) {
+    const quelle = ev.target && ev.target.name; if (!quelle) return;
+    form.querySelectorAll(`[data-standard-von="${quelle}"]`).forEach((el) => {
+      let map; try { map = JSON.parse(el.getAttribute('data-standard')); } catch (err) { return; }
+      const v = el.value.trim(); if (v === '' || Object.values(map).includes(v)) { el.value = map[ev.target.value] || v; }
+    });
+  }
+  form.addEventListener('change', (ev) => { standards(ev); rechne(); });
   form.addEventListener('focusout', (ev) => { const f = ev.target.closest && ev.target.closest('[data-feld]'); if (f) { beruehrt.add(f.getAttribute('data-feld')); rechne(); } });
   form.addEventListener('submit', (ev) => { ev.preventDefault(); form.querySelectorAll('[data-feld]').forEach((f) => beruehrt.add(f.getAttribute('data-feld'))); rechne(); aus.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
   form.addEventListener('reset', () => { beruehrt.clear(); setTimeout(rechne, 0); });

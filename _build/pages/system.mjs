@@ -19,7 +19,7 @@ const dankeClient = function () {
 export default [
   {
     path: '/danke.html', title: 'Vielen Dank für Ihre Anfrage | Europaneel', description: 'Ihre Anfrage ist bei der Europaneel GmbH eingegangen.',
-    robots: 'noindex', sitemap: false, updated: '2026-12-11',
+    robots: 'noindex', sitemap: false, updated: '2026-12-12',
     render: () => `<section class="sec blueprint danke"><div class="container container--narrow">
   <p class="eyebrow">Anfrage eingegangen</p>
   <h1>Vielen Dank. Ihre Anfrage ist bei uns.</h1>

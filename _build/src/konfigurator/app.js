@@ -2,7 +2,7 @@
 // Preislogik: ausschließlich window.EPKalk (assets/js/calc.js). Diese Datei enthält keine Preise.
 // 3D (three.js) und PDF (jsPDF) werden erst bei Bedarf nachgeladen; ohne beides bleibt alles bedienbar.
 import { SCHRITTE, BEISPIELE, LIMITS, ARTEN, ZELLTYPEN, MAX_ZELLEN, PL_TYPEN, PL_STAERKEN, PL_GRENZEN } from './katalog.js';
-import { STANDARD, ZELLE_STD, PL_STD, normalisiere, ableiten, pruefe, zusammenfassung, preisPositionen, anfrageFelder, titel, plSummen, modus, wand, kodiere, dekodiere, konfigNummer, speichere, lade, loesche, parseMass, fmt } from './state.js';
+import { STANDARD, ZELLE_STD, PL_STD, normalisiere, ableiten, pruefe, zusammenfassung, preisPositionen, anfrageFelder, istTk80, titel, plSummen, modus, wand, kodiere, dekodiere, konfigNummer, speichere, lade, loesche, parseMass, fmt } from './state.js';
 import { grundriss, isometrie } from './plan2d.js';
 
 const root = document.querySelector('[data-kfg]');
@@ -88,6 +88,7 @@ function start() {
       if (!msg) setZ({ [k]: v }, { quelle: e.type === 'input' ? el : null });
       return;
     }
+    if (k === 'tk80ok') return set({ tk80ok: el.checked });
     if (k === 'zub') return set({ zub: $$('input[name="zub"]:checked').map((c) => c.value) });
     if (el.type === 'radio') {
       if (!el.checked) return;
@@ -178,6 +179,7 @@ function start() {
       if (k === 'art') el.checked = el.value === state.art;
       else if (k === 'tuerArt') el.checked = el.value === art;
       else if (k === 'zub') el.checked = state.zub.includes(el.value);
+      else if (k === 'tk80ok') el.checked = state.tk80ok;
       else if (k === 'ztyp') el.checked = el.value === c.typ;
       else if (k === 'boden') { el.checked = (el.value === '1') === c.boden; el.disabled = c.typ === 'tief' && el.value === '0'; el.closest('.kopt').classList.toggle('is-aus', el.disabled); }
       else if (k === 'liefer' || k === 'lieferPl') el.checked = el.value === state.liefer;
@@ -197,7 +199,7 @@ function start() {
       hBox.innerHTML = ho.map((h, i) => `<label class="kseg"><input type="radio" name="hStufe" value="${i}"${i === state.hStufe ? ' checked' : ''}><span class="tnum">${gemischt ? `${f2(h)} / ${f2(hm[i])}` : f2(a.hatBoden ? hm[i] : h)}</span></label>`).join('');
     } else for (const r of $$('input', hBox)) r.checked = +r.value === state.hStufe;
     // Bedingte Bereiche
-    const ist = { tuerArt: art, hatTuer: String(art !== 'keine'), tk: String(c.typ === 'tief'), multi: String(a.multi), art: state.art, mehr: String(state.art === 'mehr'), kaelte: state.kaelte, gemischt: String(gemischt), paneelGewaehlt: String(a.paneelGewaehlt), paneel: state.paneel, kannWeg: String(state.art === 'mehr' && state.zellen.length > 2), hatTief: String(a.hatTief), modus: mod };
+    const ist = { tuerArt: art, hatTuer: String(art !== 'keine'), tk: String(c.typ === 'tief'), multi: String(a.multi), art: state.art, mehr: String(state.art === 'mehr'), kaelte: state.kaelte, gemischt: String(gemischt), paneelGewaehlt: String(a.paneelGewaehlt), paneel: state.paneel, tk80: String(istTk80(state)), kannWeg: String(state.art === 'mehr' && state.zellen.length > 2), hatTief: String(a.hatTief), modus: mod };
     for (const el of $$('[data-wenn]')) { const [k, v] = el.dataset.wenn.split('='); el.hidden = !v.split('|').includes(ist[k]); }
     const txt = {
       aussen: pan ? '' : a.multi ? `${f2(a.gesL)} × ${f2(a.maxB)} × ${f2(a.maxH)} m` : `${f2(c.L)} × ${f2(c.B)} × ${f2(c.H)} m`,
@@ -401,7 +403,16 @@ function start() {
   }
 
   /* ---------- Anfrage: bestehende Formular-Infrastruktur, Konfiguration als Felder ---------- */
+  // Sonderfall 80 mm im Tiefkühlbereich: ohne Bestätigung keine Anfrage. Führt zum Feld und nennt den Grund.
+  function sonderfallOffen() {
+    if (!istTk80(state) || state.tk80ok) return false;
+    geheZu('masse', false);
+    const box = $('input[name="tk80ok"]'); if (box) { box.focus(); box.closest('.ksonder').scrollIntoView({ block: 'center', behavior: 'auto' }); }
+    toast('Sonderfall 80 mm im Tiefkühlbereich: Bitte bestätigen Sie „Bitte im Angebot prüfen lassen“ oder wählen Sie eine andere Paneelstärke.', 9000);
+    return true;
+  }
   function anfrage() {
+    if (sonderfallOffen()) return;
     const form = $('#kfgForm'); const pp = preisPositionen(state, kern); const nr = nummer(); const felder = anfrageFelder(state, kern);
     const v = (n, val) => { const el = form.elements[n]; if (el) el.value = val; };
     for (const k in felder) v(k, felder[k]);

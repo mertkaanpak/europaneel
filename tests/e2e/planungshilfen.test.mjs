@@ -68,7 +68,7 @@ test('Paneelstärken-Berater: Bereiche, Tabelle, Hinweise außerhalb der Richtwe
 test('Stromverbrauchsrechner: Schätzwert der Hülle, Stromkosten nur aus eigenen Angaben, Annahmen sichtbar', async () => {
   const p = await oeffne('/rechner/kuehlzelle-stromverbrauch/');
   assert.equal(await text(p, '#sr-out1 [data-wert="watt"]'), 'rund 148 bis 181 W');
-  assert.match(await text(p, '#sr-out1'), /Schätzwert, nur die Hülle/); assert.match(await text(p, '#sr-out1'), /Nicht enthalten:/); assert.match(await text(p, '#sr-out1'), /kein Stromverbrauch und keine Auslegung/);
+  assert.match(await text(p, '#sr-out1'), /Schätzbereich, nur die Hülle/); assert.match(await text(p, '#sr-out1'), /Nicht enthalten:/); assert.match(await text(p, '#sr-out1'), /kein Stromverbrauch und keine Auslegung/);
   await p.locator('label.choice:has(input[name="boden"][value="nein"])').click();
   assert.equal(await text(p, '#sr-out1 [data-wert="watt"]'), 'rund 120 bis 146 W'); assert.match(await text(p, '#sr-out1'), /Ohne Bodenelement wird der Boden nicht mitgerechnet/);
   await p.selectOption('#sr-p', '120'); assert.equal(await text(p, '#sr-out1 [data-wert="watt"]'), 'rund 113 bis 120 W');
@@ -83,7 +83,7 @@ test('Stromverbrauchsrechner: Schätzwert der Hülle, Stromkosten nur aus eigene
   await p.fill('#sr-st', '30'); assert.match(await text(p, '#sr-out2'), /Bitte prüfen Sie die markierten Eingaben/);
   // Annahmen stehen auf der Seite
   const seite = await p.evaluate(() => document.querySelector('main').textContent);
-  for (const t of ['Annahmen und Grenzen', 'U-Wert × Hüllfläche × Temperaturdifferenz', 'Spannweiten aus technischen Datenblättern mehrerer Paneelhersteller', 'Einen Verbrauch zusagen. Alle Ergebnisse sind Schätzwerte']) assert.ok(seite.includes(t), t);
+  for (const t of ['Annahmen und Grenzen', 'U-Wert × Hüllfläche × Temperaturdifferenz', 'kein Herstellerwert', 'Maßgeblich ist das Datenblatt des gelieferten Paneels', 'Einen Verbrauch zusagen. Alle Ergebnisse sind Schätzwerte']) assert.ok(seite.includes(t), t);
   assert.deepEqual(p.errors, []); await p.context().close();
 });
 
@@ -152,4 +152,48 @@ test('Planungshilfen: Einbindung in Menü, Mobilmenü, Fuß, Ratgeber und Leistu
   await q.goto(e.base + '/rechner/', { waitUntil: 'load' }); await q.click('.tool-card >> nth=3'); await q.waitForURL(/kaeltetechnik/);
   assert.equal(await q.locator('.crumbs a[href="/rechner/"]').count(), 1, 'Brotkrume zurück zur Übersicht');
   await q.context().close();
+});
+
+test('Korrekturrunde 5: U-Wert sichtbar und änderbar, folgt der Paneelstärke, eigener Wert rechnet exakt; keine Quellenbehauptung', async () => {
+  const p = await oeffne('/rechner/kuehlzelle-stromverbrauch/');
+  assert.equal(await p.inputValue('#sr-uw'), '0,20'); assert.ok(await p.locator('#sr-uw').isVisible());
+  assert.match(await text(p, '#sr-out1'), /Angenommener U-Wert/); assert.match(await text(p, '#sr-out1'), /0,20 W\/\(m²·K\) \(Annahme, änderbar\)/); assert.match(await text(p, '#sr-out1 [data-u-hinweis]'), /kein Herstellerwert/);
+  await p.selectOption('#sr-p', '120'); assert.equal(await p.inputValue('#sr-uw'), '0,175'); assert.equal(await text(p, '#sr-out1 [data-wert="watt"]'), 'rund 140 bis 148 W');
+  await p.selectOption('#sr-p', '100'); assert.equal(await p.inputValue('#sr-uw'), '0,20');
+  await p.fill('#sr-uw', '0,3'); assert.equal(await text(p, '#sr-out1 [data-wert="watt"]'), 'rund 247 W'); assert.match(await text(p, '#sr-out1'), /Schätzwert mit Ihrem U-Wert/); assert.match(await text(p, '#sr-out1'), /Ihre Eingabe/);
+  await p.selectOption('#sr-p', '80'); assert.equal(await p.inputValue('#sr-uw'), '0,3', 'eigener Wert bleibt beim Wechsel der Stärke');
+  await p.fill('#sr-uw', '9'); await p.locator('#sr-uw').blur(); assert.match(await text(p, '#sr-out1'), /Bitte prüfen Sie die markierten Eingaben/);
+  await p.fill('#sr-uw', ''); assert.equal(await text(p, '#sr-out1 [data-wert="watt"]'), 'rund 189 bis 222 W');
+  for (const s of ['/rechner/', '/rechner/paneelstaerke/', '/rechner/kuehlzelle-stromverbrauch/', '/sandwichpaneele/', '/ratgeber/paneelstaerke-kuehlzelle/']) {
+    await p.goto(e.base + s); const t = await p.evaluate(() => document.querySelector('main').textContent);
+    assert.doesNotMatch(t, /Datenblättern mehrerer|aus Herstellerangaben|mit Quelle veröffentlicht/, s);
+    if (s !== '/rechner/') assert.match(t, /kein Herstellerwert/, s);
+  }
+  assert.deepEqual(p.errors, []); await p.context().close();
+});
+
+test('Korrekturrunde 5: Größenfinder nennt die Grenzen direkt am Ergebnis und am Übergabe-Button', async () => {
+  for (const view of ['desktop', 'mobil']) {
+    const p = await oeffne('/rechner/kuehlzelle-groesse/', view);
+    const SATZ = 'Nur Platzgeometrie. Verdampfer, Stützen, Türschwenkbereich, Fluchtwege und Lasten nicht berücksichtigt. Vor Bestellung Aufmaß und Transportweg prüfen.';
+    assert.equal((await text(p, '#gf-out [data-geometrie]')).trim(), SATZ);
+    assert.match(await text(p, '#gf-out [data-geometrie-knopf]'), /Nur Platzgeometrie: Vor Bestellung Aufmaß und Transportweg prüfen\./);
+    const r = await p.evaluate(() => { const b = (s) => document.querySelector(s).getBoundingClientRect(); return { gross: b('#gf-out [data-wert="aussen"]'), hinweis: b('#gf-out [data-geometrie]'), knopf: b('#gf-out [data-tool-link]'), amKnopf: b('#gf-out [data-geometrie-knopf]') }; });
+    assert.ok(r.hinweis.top > r.gross.top && r.hinweis.top - r.gross.bottom < 120, 'Hinweis direkt unter dem Ergebnis'); assert.ok(r.amKnopf.top - r.knopf.bottom < 40 && r.amKnopf.top >= r.knopf.bottom, 'Hinweis direkt unter dem Button');
+    await p.fill('#gf-rm', '9'); assert.equal((await text(p, '#gf-out [data-geometrie]')).trim(), SATZ, 'bleibt nach neuer Rechnung');
+    await p.context().close();
+  }
+});
+
+test('Korrekturrunde 5: Übersicht zeigt die vier Werkzeuge im ersten Bildschirm (1440 × 900 und 1280 × 720)', async () => {
+  for (const view of ['desktop', 'laptop']) {
+    const p = await oeffne('/rechner/', view);
+    const r = await p.evaluate(() => [...document.querySelectorAll('.phero .tool-quick a')].map((a) => ({ href: a.getAttribute('href'), unten: a.getBoundingClientRect().bottom, sichtbar: a.offsetParent !== null })));
+    assert.deepEqual(r.map((x) => x.href), ['/rechner/kuehlzelle-groesse/', '/rechner/paneelstaerke/', '/rechner/kuehlzelle-stromverbrauch/', '/rechner/kaeltetechnik/']);
+    for (const x of r) assert.ok(x.sichtbar && x.unten <= (view === 'desktop' ? 900 : 720), `${view}: ${x.href} endet bei ${Math.round(x.unten)} px`);
+    await p.context().close();
+  }
+  const m = await oeffne('/rechner/', 'mobil'); assert.equal(await m.locator('.phero .tool-quick a').count(), 4);
+  for (const a of await m.locator('.phero .tool-quick a').all()) assert.ok((await a.boundingBox()).height >= 44);
+  await m.context().close();
 });

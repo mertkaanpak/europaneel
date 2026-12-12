@@ -2,16 +2,17 @@
 // Rechenlogik: _build/src/tools/logik.js (getestet in tests/unit/tools.test.mjs), Darstellung: _build/src/tools/ansicht.js.
 // Die Startergebnisse werden hier beim Erzeugen der Seite mit derselben Logik berechnet und stehen im HTML.
 // Grundsatz: keine Preise, keine Aggregat- oder Verbrauchsangaben von Europaneel. Gerechnet wird nur mit den Eingaben
-// des Besuchers und mit Richtwerten, die bereits auf der Website veröffentlicht sind (Quelle jeweils genannt).
+// des Besuchers und mit typischen Richtwerten, die als solche gekennzeichnet sind (kein Herstellerwert, kein Datenblatt belegt).
+// Rollen (SEO): Ratgeber erklärt, Rechner schätzt, Leistungsseite verkauft. Erklärtexte stehen deshalb im Ratgeber, hier nur kurz.
 import { pageHero, secHead, faq, related, ctaBand, note, icon, linkArrow, cmp } from '../lib.mjs';
-import { groesse, paneel, huelle, stromkosten, kaelte, U_WERTE } from '../src/tools/logik.js';
-import { ergebnisGroesse, ergebnisPaneel, ergebnisHuelle, ergebnisStrom, ergebnisKaelte, fmt } from '../src/tools/ansicht.js';
+import { groesse, paneel, huelle, stromkosten, kaelte, U_WERTE, U_MITTE } from '../src/tools/logik.js';
+import { ergebnisGroesse, ergebnisPaneel, ergebnisHuelle, ergebnisStrom, ergebnisKaelte, fmt, uFmt, GEOMETRIE, U_HINWEIS } from '../src/tools/ansicht.js';
 
 const UPD = '2026-12-12';
 const BASIS = [['Planungshilfen', '/rechner/']];
 
 /* ---------- Formular-Bausteine ---------- */
-const zahl = (id, name, label, o = {}) => `<div class="field" data-feld="${name}"><label for="${id}">${label}${o.unit ? ` <span class="unit">${o.unit}</span>` : ''}</label><input class="input tnum" id="${id}" name="${name}" type="text" inputmode="decimal" autocomplete="off" value="${o.value ?? ''}"${o.ph ? ` placeholder="${o.ph}"` : ''} aria-describedby="${id}-e${o.hint ? ` ${id}-h` : ''}">${o.hint ? `<span class="hint" id="${id}-h">${o.hint}</span>` : ''}<span class="err" id="${id}-e">${o.err}</span></div>`;
+const zahl = (id, name, label, o = {}) => `<div class="field" data-feld="${name}"><label for="${id}">${label}${o.unit ? ` <span class="unit">${o.unit}</span>` : ''}</label><input class="input tnum" id="${id}" name="${name}" type="text" inputmode="decimal" autocomplete="off" value="${o.value ?? ''}"${o.attrs ? ' ' + o.attrs : ''}${o.ph ? ` placeholder="${o.ph}"` : ''} aria-describedby="${id}-e${o.hint ? ` ${id}-h` : ''}">${o.hint ? `<span class="hint" id="${id}-h">${o.hint}</span>` : ''}<span class="err" id="${id}-e">${o.err}</span></div>`;
 const wahl = (name, legend, opts, o = {}) => `<fieldset class="field" data-feld="${name}"><legend>${legend}</legend><div class="choices">${opts.map(([v, l, c]) => `<label class="choice"><input type="radio" name="${name}" value="${v}"${c ? ' checked' : ''}><span>${l}</span></label>`).join('')}</div>${o.hint ? `<span class="hint">${o.hint}</span>` : ''}</fieldset>`;
 const auswahl = (id, name, label, opts, o = {}) => `<div class="field" data-feld="${name}"><label for="${id}">${label}</label><select class="select" id="${id}" name="${name}">${opts.map(([v, l, c]) => `<option value="${v}"${c ? ' selected' : ''}>${l}</option>`).join('')}</select>${o.hint ? `<span class="hint">${o.hint}</span>` : ''}</div>`;
 const fuss = (text) => `<div class="tool__foot"><p>${text}</p><button type="reset" class="btn btn--outline btn--sm">Zurücksetzen</button></div>`;
@@ -29,7 +30,7 @@ const G_START = { modus: 'regal', regalMeter: '6', regalTiefe: '0,5', gang: '0,9
 const groessenfinder = {
   path: '/rechner/kuehlzelle-groesse/',
   title: 'Größenfinder: Wie groß muss die Kühlzelle sein? | Europaneel',
-  description: 'Kühlzelle richtig dimensionieren: Regallänge oder Europaletten eingeben, Innenmaß und Außenmaß berechnen und die Maße direkt in den Konfigurator übernehmen.',
+  description: 'Kühlzelle richtig dimensionieren: Regallänge oder Europaletten eingeben, Innen- und Außenmaß berechnen und die Maße in den Konfigurator übernehmen.',
   updated: UPD, crumbs: [...BASIS, ['Größenfinder', '/rechner/kuehlzelle-groesse/']], js: ['tools.js'], bodyClass: 'page-tool', ogPhoto: 'kuehlzelle-offene-tuer-praxis',
   render: () => `${hero({ eyebrow: 'Planungshilfe', title: 'Größenfinder: Wie groß muss die Kühlzelle sein?', lead: 'Sie wissen, wie viele Regalmeter oder Paletten hineinpassen müssen. Der Größenfinder rechnet daraus das Innenmaß und das Außenmaß, das Sie in den Konfigurator übernehmen.' })}
 <section class="sec" aria-labelledby="gf-t"><div class="container">
@@ -57,20 +58,21 @@ const groessenfinder = {
       ${auswahl('gf-p', 'paneel', 'Paneelstärke für die Rechnung', PANEEL_OPT, { hint: 'Außenmaß = Innenmaß + 2 × Stärke' })}
       ${auswahl('gf-typ', 'typ', 'Kühlart', [['normal', 'Kühlzelle (Plus)', true], ['tief', 'Tiefkühlzelle']])}
     </div>
-    ${fuss('Regaltiefe, Gangbreite und Abstände sind Beispielwerte. Bitte tragen Sie Ihre eigenen Maße ein.')}`,
+    ${fuss(`Regaltiefe, Gangbreite und Abstände sind Beispielwerte. Bitte tragen Sie Ihre eigenen Maße ein. ${GEOMETRIE}`)}`,
   ergebnisGroesse(groesse(G_START)), 'Größenfinder')}
 </div></section>
 <section class="sec sec--surface" aria-labelledby="gf-a"><div class="container">
-  ${secHead({ eyebrow: 'Transparenz', id: 'gf-a', title: 'So rechnet der Größenfinder', text: 'Reine Geometrie aus Ihren Angaben. Es fließen keine Annahmen von uns über Ihre Ware oder Ihre Abläufe ein.' })}
+  ${secHead({ eyebrow: 'Transparenz', id: 'gf-a', title: 'So rechnet der Größenfinder', text: 'Reine Platzgeometrie aus Ihren Angaben. Es fließen keine Annahmen von uns über Ihre Ware oder Ihre Abläufe ein. Vor einer Bestellung stehen deshalb immer Aufmaß und die Prüfung des Transportwegs.' })}
   ${annahmen([
     'Regale: Die Regallänge wird auf eine oder beide Längswände verteilt. Die Breite ergibt sich aus Regaltiefe und Gang.',
-    'Europaletten: Grundmaß 1,20 × 0,80 m nach DIN EN 13698-1, quer zur Wand gestellt, eine Lage, mit Ihrem Abstand ringsum.',
+    'Europaletten: Grundmaß 1,20 × 0,80 m, quer zur Wand gestellt, eine Lage, mit Ihrem Abstand ringsum.',
     'Außenmaß = Innenmaß plus zweimal die gewählte Paneelstärke, je Seite auf volle 10 cm aufgerundet. So rechnet auch der Konfigurator die Innenmaße.',
     'Regaltiefe, Gangbreite und Abstand sind Beispielwerte zum Start und keine Empfehlung.',
   ], [
     'Die Höhe bestimmen: Sie wählen sie im Konfigurator aus den verfügbaren Paneelhöhen.',
     'Platz für Verdampfer, Stützen, Türschwenkbereich oder Fluchtwege einplanen. Das klären wir beim Aufmaß.',
-    'Etwas über Kühllast, Tragfähigkeit von Regalen oder Boden aussagen.',
+    'Lasten berücksichtigen: Kühllast, Tragfähigkeit von Regalen, Boden und Untergrund.',
+    'Den Transport- und Einbringweg prüfen: Türbreiten, Kurven, Treppen.',
     'Das Aufmaß vor Ort ersetzen. Verbindlich sind die Maße im schriftlichen Angebot.',
   ])}
 </div></section>
@@ -97,26 +99,26 @@ const paneelberater = {
   title: 'Paneelstärken-Berater: 80, 100 oder 120 mm? | Europaneel',
   description: 'Paneelstärke für Kühl- und Tiefkühlzellen einordnen: Solltemperatur und Umgebung eingeben, übliche Stärken und Wärmestrom je Quadratmeter vergleichen.',
   updated: UPD, crumbs: [...BASIS, ['Paneelstärken-Berater', '/rechner/paneelstaerke/']], js: ['tools.js'], bodyClass: 'page-tool', ogPhoto: 'europaneel-lager-bottrop',
-  render: () => `${hero({ eyebrow: 'Planungshilfe', title: 'Paneelstärken-Berater: 80, 100 oder 120 mm?', lead: 'Geben Sie Solltemperatur und Umgebung ein. Der Berater ordnet Ihre Temperatur den üblichen Paneelstärken zu und zeigt, wie viel Wärme je Quadratmeter durch 80, 100 und 120 mm fließt.' })}
+  render: () => `${hero({ eyebrow: 'Planungshilfe', title: 'Paneelstärken-Berater: 80, 100 oder 120 mm?', lead: 'Geben Sie Solltemperatur und Umgebung ein. Der Berater ordnet Ihre Temperatur den üblichen Paneelstärken zu und rechnet mit typischen Richtwerten aus, wie viel Wärme je Quadratmeter durch 80, 100 und 120 mm fließt.' })}
 <section class="sec" aria-labelledby="pb-t"><div class="container">
   ${werkzeug('paneel', 'pb-out', `<h2 id="pb-t">Temperaturen eingeben</h2>
     <div class="tool__row">
       ${zahl('pb-s', 'soll', 'Solltemperatur in der Zelle', { unit: 'in °C', value: P_START.soll, err: 'Bitte −40 bis +20 °C eingeben.', hint: 'Tiefkühlung zum Beispiel −18' })}
       ${zahl('pb-u', 'umgebung', 'Temperatur am Aufstellort', { unit: 'in °C', value: P_START.umgebung, err: 'Bitte −10 bis +45 °C eingeben.', hint: 'wärmster Fall, zum Beispiel im Sommer' })}
     </div>
-    <p>Entscheidend ist die Differenz zwischen beiden Temperaturen. Neben einer warmen Küche arbeitet dieselbe Zelle gegen eine größere Differenz als in einem kühlen Lager.</p>
+    <p>Gerechnet wird mit der Differenz beider Temperaturen. Warum sie zählt und was der U-Wert aussagt, erklärt der <a href="/ratgeber/paneelstaerke-kuehlzelle/">Ratgeber Paneelstärke</a>.</p>
     ${fuss('Die Startwerte sind ein Beispiel. Bitte tragen Sie Ihre eigenen Temperaturen ein.')}`,
   ergebnisPaneel(paneel(P_START)), 'Paneelstärken-Berater')}
 </div></section>
 <section class="sec sec--surface" aria-labelledby="pb-a"><div class="container">
-  ${secHead({ eyebrow: 'Transparenz', id: 'pb-a', title: 'So ordnet der Berater ein', text: 'Die Einordnung folgt den Richtwerten aus unserem Ratgeber. Sie ist eine Orientierung und keine Auslegung.' })}
+  ${secHead({ eyebrow: 'Transparenz', id: 'pb-a', title: 'So ordnet der Berater ein', text: 'Die Einordnung folgt den üblichen Orientierungswerten aus unserem Ratgeber. Sie ist eine Orientierung und keine Auslegung.' })}
   ${annahmen([
-    'Übliche Stärken: Pluskühlung (ca. 0 bis +8 °C) 60 bis 100 mm, Tiefkühlung (ca. −18 bis −25 °C) 100 bis 150 mm. Orientierungswerte aus technischen Datenblättern mehrerer Paneelhersteller.',
-    `U-Werte als Größenordnung: 80 mm ${fmt(U_WERTE[80][0])} bis ${fmt(U_WERTE[80][1])}, 100 mm ${fmt(U_WERTE[100][0])} bis ${fmt(U_WERTE[100][1])}, 120 mm ${fmt(U_WERTE[120][0])} bis ${fmt(U_WERTE[120][1])} W/(m²·K). Dieselben Spannweiten wie auf der Seite <a href="/sandwichpaneele/">Sandwichpaneele</a>.`,
+    'Übliche Stärken: Pluskühlung (ca. 0 bis +8 °C) 60 bis 100 mm, Tiefkühlung (ca. −18 bis −25 °C) 100 bis 150 mm. Übliche Orientierungswerte, kein Herstellerwert.',
+    `U-Werte als typische Richtwerte: 80 mm ${fmt(U_WERTE[80][0])} bis ${fmt(U_WERTE[80][1])}, 100 mm ${fmt(U_WERTE[100][0])} bis ${fmt(U_WERTE[100][1])}, 120 mm ${fmt(U_WERTE[120][0])} bis ${fmt(U_WERTE[120][1])} W/(m²·K). ${U_HINWEIS}`,
     'Wärmestrom je Quadratmeter = U-Wert × Temperaturdifferenz.',
-    'Europaneel bietet Kühlzellen in 80, 100 und 120 mm an. Der Richtpreis im Konfigurator bezieht sich auf 100 mm.',
+    'Kühlzellen von Europaneel gibt es mit 80, 100 und 120 mm Paneelstärke. Der Richtpreis im Konfigurator bezieht sich auf 100 mm.',
   ], [
-    'Die Freigabe des Paneelherstellers ersetzen. Sie legt fest, welche Stärke für welche Temperatur zugelassen ist.',
+    'Das Datenblatt und die Freigabe des Paneelherstellers ersetzen. Sie legen fest, welcher U-Wert gilt und welche Stärke für welche Temperatur zugelassen ist.',
     'Kondensat, Taupunkt und Fugen beurteilen.',
     'Temperaturen zwischen den üblichen Bereichen oder unter −25 °C einordnen. Dort prüfen wir im Angebot.',
     'Einen Preisunterschied zwischen den Stärken nennen. Den erhalten Sie mit dem Angebot.',
@@ -125,8 +127,8 @@ const paneelberater = {
 <section class="sec" aria-labelledby="pb-f"><div class="container container--narrow">
   ${secHead({ eyebrow: 'Fragen', id: 'pb-f', title: 'Häufige Fragen zur Paneelstärke', stack: true })}
   ${faq([
-    { q: 'Warum zeigt der Berater eine Spanne und keinen festen Wert?', a: 'Der U-Wert hängt vom Dämmkern, der Fugenausbildung und der Berechnungsmethode des Herstellers ab. Die Spanne zeigt die Größenordnung. Den genauen Wert nennt das Datenblatt des jeweiligen Paneels.' },
-    { q: 'Ist die dickste Stärke immer die beste Wahl?', a: 'Dickere Paneele lassen weniger Wärme durch, kosten aber mehr und nehmen innen etwas Platz. Sinnvoll ist die Stärke, die zu Temperatur und Umgebung passt.' },
+    { q: 'Warum zeigt der Berater eine Spanne und keinen festen Wert?', a: 'Der U-Wert hängt vom Dämmkern, der Fugenausbildung und der Berechnungsmethode ab. Die Spanne sind typische Richtwerte, kein Herstellerwert. Den maßgeblichen Wert nennt das Datenblatt des gelieferten Paneels.' },
+    { q: 'Ist die dickste Stärke immer die beste Wahl?', a: 'Nicht zwingend. Mehr Dämmung senkt den Wärmestrom, kostet aber mehr und verkleinert bei gleichem Außenmaß den Innenraum. Es zählt, was Temperatur und Umgebung verlangen.' },
     { q: 'Welche Stärken gibt es für Paneele im Einzelverkauf?', a: '<p>Sandwichpaneele erhalten Sie als Wand- und Dachpaneel in 40, 60, 80, 100 und 120 mm. Die Positionen stellen Sie in der <a href="/kalkulator.html?modus=paneele">Paneel-Bestellliste</a> zusammen.</p>' },
   ])}
 </div></section>
@@ -139,11 +141,11 @@ ${ctaBand()}`,
 };
 
 /* ================================================================== 3 Wärmestrom und Stromkosten */
-const H_START = { L: '3', B: '2,5', H: '2,2', paneel: '100', boden: 'ja', soll: '4', umgebung: '25', cop: '' };
+const H_START = { L: '3', B: '2,5', H: '2,2', paneel: '100', uwert: uFmt(U_MITTE[100]), boden: 'ja', soll: '4', umgebung: '25', cop: '' };
 const stromrechner = {
   path: '/rechner/kuehlzelle-stromverbrauch/',
   title: 'Stromverbrauch Kühlzelle berechnen: Schätzwert | Europaneel',
-  description: 'Stromverbrauchsrechner für Kühlzellen mit offenen Annahmen: Wärmestrom durch die Hülle abschätzen und Stromkosten aus den Daten Ihres Aggregats berechnen.',
+  description: 'Stromverbrauchsrechner für Kühlzellen mit offenen Annahmen: Wärmestrom durch die Hülle als Schätzbereich, Stromkosten aus den Daten Ihres Aggregats.',
   updated: UPD, crumbs: [...BASIS, ['Stromverbrauchsrechner', '/rechner/kuehlzelle-stromverbrauch/']], js: ['tools.js'], bodyClass: 'page-tool', ogPhoto: 'kuehlanlage-gruen-praxis',
   render: () => `${hero({ eyebrow: 'Planungshilfe', title: 'Stromverbrauch einer Kühlzelle abschätzen', lead: 'Zwei Rechnungen mit offenen Annahmen: Wie viel Wärme fließt durch die Hülle Ihrer Zelle, und was kostet der Betrieb, wenn Sie die Daten Ihres Aggregats kennen. Beides sind Schätzwerte, keine Zusagen.' })}
 <section class="sec--sm" aria-label="Einordnung"><div class="container container--narrow">${note('Warum es hier keine Pauschalzahl gibt', '<p>Der Stromverbrauch hängt von Temperatur, Umgebung, Türöffnungen, Ware und Aggregat ab. Europaneel nennt deshalb keinen Verbrauch je Kubikmeter. Dieser Rechner zeigt, was sich aus Ihren eigenen Angaben nachvollziehbar ausrechnen lässt, und sagt dazu, was fehlt.</p>', 'red', 'info')}</div></section>
@@ -157,6 +159,7 @@ const stromrechner = {
       ${zahl('sr-h', 'H', 'Höhe außen', { unit: 'in m', value: H_START.H, err: 'Bitte 1,8 bis 6 m eingeben.' })}
       ${auswahl('sr-p', 'paneel', 'Paneelstärke', PANEEL_OPT)}
     </div>
+    ${zahl('sr-uw', 'uwert', 'Angenommener U-Wert', { unit: 'in W/(m²·K), änderbar', value: H_START.uwert, attrs: `data-standard-von="paneel" data-standard='${JSON.stringify(Object.fromEntries(Object.entries(U_MITTE).map(([mm, u]) => [mm, uFmt(u)])))}'`, err: 'Bitte 0,05 bis 1 eingeben oder leer lassen.', hint: 'Annahme: Mittelwert typischer Richtwerte für PUR/PIR-Sandwichpaneele dieser Stärke, kein Herstellerwert. Kennen Sie das Datenblatt Ihres Paneels, tragen Sie dessen Wert ein.' })}
     ${wahl('boden', 'Bodenelement', [['ja', 'mit gedämmtem Boden', true], ['nein', 'ohne Bodenelement']], { hint: 'Ohne Bodenelement wird der Boden nicht mitgerechnet.' })}
     <div class="tool__row">
       ${zahl('sr-s', 'soll', 'Solltemperatur', { unit: 'in °C', value: H_START.soll, err: 'Bitte −40 bis +20 °C eingeben.' })}
@@ -181,7 +184,8 @@ const stromrechner = {
   ${secHead({ eyebrow: 'Transparenz', id: 'sr-a', title: 'Annahmen und Grenzen', text: 'Alle Annahmen stehen hier offen. Was nicht belegt ist, rechnet das Werkzeug nicht.' })}
   ${annahmen([
     'Wärmestrom durch die Hülle = U-Wert × Hüllfläche × Temperaturdifferenz, rund um die Uhr.',
-    `U-Wert als Spanne je Paneelstärke: 80 mm ${fmt(U_WERTE[80][0])} bis ${fmt(U_WERTE[80][1])}, 100 mm ${fmt(U_WERTE[100][0])} bis ${fmt(U_WERTE[100][1])}, 120 mm ${fmt(U_WERTE[120][0])} bis ${fmt(U_WERTE[120][1])} W/(m²·K). Spannweiten aus technischen Datenblättern mehrerer Paneelhersteller, siehe <a href="/sandwichpaneele/">Sandwichpaneele</a>.`,
+    `U-Wert als sichtbare Annahme: Voreingestellt ist der Mittelwert der typischen Richtwerte je Paneelstärke (80 mm ${fmt(U_WERTE[80][0])} bis ${fmt(U_WERTE[80][1])}, 100 mm ${fmt(U_WERTE[100][0])} bis ${fmt(U_WERTE[100][1])}, 120 mm ${fmt(U_WERTE[120][0])} bis ${fmt(U_WERTE[120][1])} W/(m²·K)). ${U_HINWEIS} Sie können den Wert ändern.`,
+    'Mit dem voreingestellten Annahmewert erscheint das Ergebnis als Schätzbereich über die ganze Spanne. Mit einem eigenen U-Wert wird genau damit gerechnet.',
     'Hüllfläche aus den Außenmaßen: vier Wände, Decke und mit Bodenelement auch der Boden.',
     'Stromanteil der Hülle nur, wenn Sie die Leistungszahl Ihres Aggregats eintragen: Wärme geteilt durch Leistungszahl.',
     'Stromkosten = Leistungsaufnahme × Laufzeit je Tag × 365 Tage × Ihr Strompreis.',
@@ -190,6 +194,7 @@ const stromrechner = {
     'Abtauung, Rahmenheizung, Lüfter und Beleuchtung einrechnen.',
     'Den Wärmeeintrag über einen ungedämmten Boden berechnen.',
     'Die Laufzeit Ihres Aggregats vorhersagen oder ein Aggregat auslegen. Dafür brauchen wir Ihre Angaben im Angebot.',
+    'Den U-Wert Ihres Paneels kennen. Ohne Datenblatt bleibt er eine Annahme.',
     'Einen Verbrauch zusagen. Alle Ergebnisse sind Schätzwerte.',
   ])}
 </div></section>
@@ -213,7 +218,7 @@ ${ctaBand()}`,
 const frage = (name, legend, opts) => `<fieldset class="field" data-feld="${name}"><legend>${legend}</legend><div class="choices">${opts.map(([v, l]) => `<label class="choice"><input type="radio" name="${name}" value="${v}"><span>${l}</span></label>`).join('')}</div></fieldset>`;
 const kaelteberater = {
   path: '/rechner/kaeltetechnik/',
-  title: 'Kältetechnik-Berater: Monoblock, Huckepack, Split | Europaneel',
+  title: 'Kältetechnik-Berater: Monoblock oder Split? | Europaneel',
   description: 'Monoblock, Huckepack oder Split? Vier Fragen zu Aufstellort, Abwärme, Geräusch und Kältebedarf zeigen, welche Bauform zu Ihrer Kühlzelle passt und warum.',
   updated: UPD, crumbs: [...BASIS, ['Kältetechnik-Berater', '/rechner/kaeltetechnik/']], js: ['tools.js'], bodyClass: 'page-tool', ogPhoto: 'kuehlanlage-aggregat-schiebetueren',
   render: () => `${hero({ eyebrow: 'Planungshilfe', title: 'Kältetechnik-Berater: Monoblock, Huckepack oder Split?', lead: 'Vier Fragen zu Aufstellort, Abwärme, Geräusch und Kältebedarf. Der Berater zeigt, welche Bauform zu Ihren Angaben passt, und nennt die Gründe. Er wählt kein Gerät aus.' })}
@@ -229,12 +234,12 @@ const kaelteberater = {
   ergebnisKaelte(kaelte({})), 'Kältetechnik-Berater')}
 </div></section>
 <section class="sec sec--surface" aria-labelledby="kb-v"><div class="container">
-  ${secHead({ eyebrow: 'Bauformen', id: 'kb-v', title: 'Monoblock, Huckepack und Split kurz erklärt', text: 'Alle drei Bauformen kühlen zuverlässig. Sie unterscheiden sich darin, wo die Technik sitzt, wohin die Abwärme geht und wie aufwendig die Installation ist.' })}
+  ${secHead({ eyebrow: 'Bauformen', id: 'kb-v', title: 'Monoblock, Huckepack und Split kurz erklärt', text: 'Die Kurzfassung zum Vergleichen. Ausführlich erklärt der Ratgeber die drei Bauformen.' })}
   <div data-reveal>${cmp(['', 'Huckepack', 'Monoblock', 'Split'], [
     ['Aufbau', 'steckerfertig, in die Zellenwand eingehängt', 'kompakt, geschlossener Kältekreis ab Werk', 'Verflüssigungssatz außen, Verdampfer in der Zelle'],
     ['Abwärme', 'in den Aufstellraum', 'in den Aufstellraum', 'am Standort des Verflüssigungssatzes'],
-    ['Installation', 'gering, keine Kältemittelleitungen vor Ort', 'gering, keine Kältemittelleitungen vor Ort', 'höher, Leitungen durch zertifiziertes Fachpersonal'],
-    ['Typisch für', 'kleinere und mittlere Zellen', 'kleinere und mittlere Zellen', 'großen Kältebedarf, warme Aufstellräume, Kühlhäuser'],
+    ['Installation', 'gering, keine Kältemittelleitungen vor Ort', 'gering, keine Kältemittelleitungen vor Ort', 'höher, Leitungen nur durch Fachpersonal'],
+    ['Typisch für', 'kleinere und mittlere Zellen', 'kleinere und mittlere Zellen', 'viel Kältebedarf, warme Räume, Kühlhäuser'],
   ], { label: 'Vergleich der Aggregat-Bauformen' })}</div>
   <div class="mt-l">${annahmen([
     'Für Split spricht: ein kleiner, warmer oder schlecht belüfteter Aufstellraum, ein leiser Aufstellort, großer Kältebedarf.',
@@ -253,7 +258,7 @@ const kaelteberater = {
   ${faq([
     { q: 'Nennt der Berater ein konkretes Aggregat?', a: 'Nein. Er zeigt eine Tendenz zur Bauform. Das passende Aggregat nennen wir im schriftlichen Angebot, nachdem Maße, Solltemperatur, Ware, Türöffnungen und Aufstellort bekannt sind.' },
     { q: 'Was ist der Unterschied zwischen Huckepack und Monoblock?', a: 'Beide sind steckerfertig und kommen ohne Kältemittelleitungen vor Ort aus. Das Huckepack-Gerät wird in die Zellenwand eingehängt, der Monoblock ist ein kompaktes Gerät mit werkseitig gefülltem, geschlossenem Kältekreis. Bei beiden bleibt die Abwärme im Aufstellraum.' },
-    { q: 'Ist die Kältetechnik im Richtpreis des Konfigurators enthalten?', a: 'Nein. Der Konfigurator zeigt einen Richtpreis für Paneele und Tür. Die Kältetechnik bieten wir separat an.' },
+    { q: 'Ist die Kältetechnik im Richtpreis des Konfigurators enthalten?', a: 'Nein. Im Richtpreis stecken Paneele und Tür. Für die Kältetechnik erhalten Sie ein eigenes Angebot.' },
   ])}
 </div></section>
 <section class="sec--sm"><div class="container">${related([
@@ -266,17 +271,19 @@ ${ctaBand({ lead: 'secondary', secondaryHref: '/kontakt.html?projekt=aggregat#an
 
 /* ================================================================== Übersicht */
 export const WERKZEUGE = [
-  { p: groessenfinder, ic: 'ruler-dimension-line', name: 'Größenfinder', text: 'Aus Regalmetern oder Europaletten das Innen- und Außenmaß berechnen und in den Konfigurator übernehmen.', kann: 'Rechnet: Geometrie aus Ihren Maßen' },
-  { p: paneelberater, ic: 'layers', name: 'Paneelstärken-Berater', text: 'Solltemperatur und Umgebung eingeben, übliche Stärken sehen und 80, 100 und 120 mm vergleichen.', kann: 'Rechnet: Wärmestrom je m² aus veröffentlichten U-Wert-Spannen' },
-  { p: stromrechner, ic: 'zap', name: 'Stromverbrauchsrechner', text: 'Wärmestrom durch die Hülle abschätzen und Stromkosten aus den Daten Ihres Aggregats berechnen.', kann: 'Schätzwert, alle Annahmen sichtbar' },
-  { p: kaelteberater, ic: 'fan', name: 'Kältetechnik-Berater', text: 'Vier Fragen zu Aufstellort, Abwärme, Geräusch und Kältebedarf: Monoblock, Huckepack oder Split?', kann: 'Zeigt eine Tendenz, wählt kein Gerät' },
+  { p: groessenfinder, ic: 'ruler-dimension-line', name: 'Größenfinder', text: 'Aus Regalmetern oder Europaletten das Innen- und Außenmaß berechnen und in den Konfigurator übernehmen.', kann: 'Rechnet: Geometrie aus Ihren Maßen', kurz: 'Maße aus Regalmetern oder Paletten' },
+  { p: paneelberater, ic: 'layers', name: 'Paneelstärken-Berater', text: 'Solltemperatur und Umgebung eingeben, übliche Stärken sehen und 80, 100 und 120 mm vergleichen.', kann: 'Rechnet: Wärmestrom je m² aus typischen Richtwerten', kurz: '80, 100 oder 120 mm einordnen' },
+  { p: stromrechner, ic: 'zap', name: 'Stromverbrauchsrechner', text: 'Wärmestrom durch die Hülle abschätzen und Stromkosten aus den Daten Ihres Aggregats berechnen.', kann: 'Schätzwert, alle Annahmen sichtbar', kurz: 'Wärmestrom und Stromkosten schätzen' },
+  { p: kaelteberater, ic: 'fan', name: 'Kältetechnik-Berater', text: 'Vier Fragen zu Aufstellort, Abwärme, Geräusch und Kältebedarf: Monoblock, Huckepack oder Split?', kann: 'Zeigt eine Tendenz, wählt kein Gerät', kurz: 'Monoblock, Huckepack oder Split' },
 ];
 const hub = {
   path: '/rechner/',
   title: 'Rechner und Berater für die Kühlzellen-Planung | Europaneel',
   description: 'Vier Planungshilfen für Kühlzellen: Größenfinder, Paneelstärken-Berater, Stromverbrauchsrechner und Kältetechnik-Berater. Kostenlos, ohne Registrierung.',
   updated: UPD, pageType: 'CollectionPage', crumbs: BASIS, ogPhoto: 'kuehlanlage-mehrzellig-montage',
-  render: () => `${pageHero({ eyebrow: 'Planungshilfen', title: 'Rechner und Berater für die Kühlzellen-Planung', lead: 'Vier Werkzeuge für die Fragen vor der Anfrage: Wie groß, welche Paneelstärke, welche Kältetechnik und was fließt an Wärme durch die Hülle. Alle rechnen im Browser, ohne Registrierung, mit offenen Annahmen.', ctas: {} })}
+  render: () => `${pageHero({ eyebrow: 'Planungshilfen', title: 'Rechner und Berater für die Kühlzellen-Planung', lead: 'Vier Werkzeuge für die Fragen vor der Anfrage: Wie groß, welche Paneelstärke, welche Kältetechnik und was fließt an Wärme durch die Hülle. Alle rechnen im Browser, ohne Registrierung, mit offenen Annahmen.', ctas: false,
+    aside: `<nav class="tool-quick" aria-label="Die vier Planungshilfen"><ul>${WERKZEUGE.map((w) => `<li><a href="${w.p.path}"><span class="tool-quick__ic">${icon(w.ic)}</span><span><b>${w.name}</b><small>${w.kurz}</small></span>${icon('arrow-right')}</a></li>`).join('')}</ul></nav>`,
+    after: `<p class="tool-quick__cta">${linkArrow('Direkt zum Kühlzellen-Konfigurator', '/kalkulator.html')}</p>` })}
 <section class="sec" aria-labelledby="rh-t"><div class="container">
   ${secHead({ eyebrow: 'Übersicht', id: 'rh-t', title: 'Vier Planungshilfen', text: 'Jedes Werkzeug sagt dazu, worauf es beruht und was es nicht kann. Preise sehen Sie im Konfigurator, verbindlich ist das schriftliche Angebot.' })}
   <div class="tool-cards">${WERKZEUGE.map((w, i) => `<a class="card card--link tool-card" href="${w.p.path}" data-reveal${i % 2 ? ' data-reveal-d="1"' : ''}><span class="card__icon">${icon(w.ic)}</span><h3>${w.name}</h3><p>${w.text}</p><p class="tool-card__kann">${w.kann}</p><span class="link-arrow">Öffnen${icon('arrow-right')}</span></a>`).join('')}</div>
@@ -284,7 +291,7 @@ const hub = {
 <section class="sec sec--surface" aria-labelledby="rh-g"><div class="container container--narrow">
   ${secHead({ eyebrow: 'Grundsätze', id: 'rh-g', title: 'Was diese Werkzeuge leisten und was nicht', stack: true })}
   <ul class="checks" data-reveal>
-    <li>${icon('circle-check')}<span>Sie rechnen nur mit Ihren Eingaben und mit Richtwerten, die auf dieser Website mit Quelle veröffentlicht sind.</span></li>
+    <li>${icon('circle-check')}<span>Sie rechnen nur mit Ihren Eingaben und mit typischen Richtwerten, die als Annahme gekennzeichnet sind. Herstellerwerte ersetzen sie nicht.</span></li>
     <li>${icon('circle-check')}<span>Jedes Ergebnis ist als rechnerischer Wert, Schätzwert oder Tendenz gekennzeichnet.</span></li>
     <li>${icon('circle-check')}<span>Es werden keine Daten übertragen oder gespeichert.</span></li>
     <li>${icon('circle-check')}<span>Sie ersetzen weder das Aufmaß noch die Auslegung der Kältetechnik noch das schriftliche Angebot.</span></li>

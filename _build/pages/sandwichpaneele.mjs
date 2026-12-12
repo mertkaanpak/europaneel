@@ -29,7 +29,7 @@ export default {
   path: '/sandwichpaneele/',
   title: 'Kühlraumpaneele: Sandwichpaneele ab Lager | Europaneel',
   description: 'Kühlraumpaneele für Kühlzellen und Kühlhäuser: Wand- und Dachpaneele in 40 bis 120 mm ab Lager Bottrop. Bestellliste online zusammenstellen.',
-  updated: '2026-12-11',
+  updated: '2026-12-12',
   crumbs: [['Sandwichpaneele', '/sandwichpaneele/']],
   service: { name: 'Sandwichpaneele für Kühlräume', type: 'Lieferung von Sandwichpaneelen für Kühlzellen und Kühlhäuser' },
   ogPhoto: 'europaneel-lager-bottrop',
@@ -105,7 +105,7 @@ ${konfigBand({
       ['PUR (Polyurethan)', 'ca. 0,022–0,025 W/(m·K)', 'je nach Produkt etwa Euroklasse E bis B', 'häufigster Kern für Kühl- und Tiefkühlzellen'],
       ['PIR (Polyisocyanurat)', 'etwas besser als PUR', 'bis B-s1,d0, verkohlt statt zu schmelzen', 'bei erhöhten Brandschutzanforderungen'],
       ['Mineralwolle', 'ca. 0,039 W/(m·K)', 'A2-s1,d0 (nichtbrennbar)', 'Brandabschnitte, Trennwände mit Feuerwiderstand'],
-    ], { label: 'Vergleich der Dämmkerne', note: 'Richtwerte aus Herstellerangaben; je nach Produkt abweichend. Für den gleichen U-Wert muss ein Mineralwollpaneel deutlich dicker sein als ein PUR- oder PIR-Paneel.' })}</div>
+    ], { label: 'Vergleich der Dämmkerne', note: 'Typische Richtwerte je Dämmkern, kein Herstellerwert; je nach Produkt abweichend. Maßgeblich ist das Datenblatt des gelieferten Paneels. Für den gleichen U-Wert muss ein Mineralwollpaneel deutlich dicker sein als ein PUR- oder PIR-Paneel.' })}</div>
   </div>
 </section>
 
@@ -118,12 +118,12 @@ ${konfigBand({
       <p class="mt-m">${linkArrow('Welche Stärke für welche Temperatur? Zum Ratgeber', '/ratgeber/paneelstaerke-kuehlzelle/')}</p>
       <p class="mt-s">${linkArrow('Stärken vergleichen: Paneelstärken-Berater', '/rechner/paneelstaerke/')}</p>
     </div>
-    <div data-reveal data-reveal-d="1">${cmp(['Paneelstärke', 'U-Wert (Größenordnung)'], [
+    <div data-reveal data-reveal-d="1">${cmp(['Paneelstärke', 'U-Wert (typischer Richtwert)'], [
       ['80 mm', 'ca. 0,23–0,27 W/(m²·K)'],
       ['100 mm', 'ca. 0,18–0,22 W/(m²·K)'],
       ['120 mm', 'ca. 0,17–0,18 W/(m²·K)'],
       ['150 mm', 'ca. 0,12–0,15 W/(m²·K)'],
-    ], { label: 'Paneelstärke und U-Wert', note: 'Spannweiten aus technischen Datenblättern mehrerer Paneelhersteller; Werte unterscheiden sich je nach Kern, Fugenausbildung und Berechnungsmethode. Die Tabelle dient der Einordnung. Im Einzelverkauf führen wir 40 bis 120 mm.' })}</div>
+    ], { label: 'Paneelstärke und U-Wert', note: 'Typische Richtwerte für PUR/PIR-Sandwichpaneele dieser Stärke, kein Herstellerwert; maßgeblich ist das Datenblatt des gelieferten Paneels. Die Werte unterscheiden sich je nach Kern, Fugenausbildung und Berechnungsmethode. Die Tabelle dient der Einordnung. Im Einzelverkauf führen wir 40 bis 120 mm.' })}</div>
   </div>
 </section>
 

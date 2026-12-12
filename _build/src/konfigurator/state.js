@@ -16,6 +16,7 @@ export const STANDARD = Object.freeze({
   weitere: 0, kaelte: 'beratung', ort: '', strom: '', oeffnung: '',
   zub: [], liefer: 'montage',
   pl: [],
+  tk80ok: false, // Sonderfall 80 mm im Tiefkühlbereich: Besucher hat „Bitte im Angebot prüfen lassen“ bestätigt (keine Preiswirkung)
 });
 export const PL_STD = Object.freeze({ t: 'wand', mm: 80, l: 3, n: 1 });
 
@@ -76,6 +77,8 @@ export function normalisiere(roh, kern) {
   s.zellen = zellen;
   s.hStufe = Math.min(kern.hoehen(true).length - 1, Math.max(0, parseInt(s.hStufe, 10) || 0));
   s.paneel = has(PANEELE, String(s.paneel)) ? String(s.paneel) : 'auto';
+  // Bestätigung gilt nur, solange der Sonderfall besteht (Tiefkühlbereich und 80 mm)
+  s.tk80ok = (s.tk80ok === true || s.tk80ok === 'true') && s.paneel === '80' && zellen.some((z) => z.typ === 'tief');
   s.weitere = Math.min(4, Math.max(0, parseInt(s.weitere, 10) || 0));
   if (!has(KAELTE, s.kaelte)) s.kaelte = 'beratung';
   if (!has(AUFSTELLORT, s.ort)) s.ort = '';
@@ -183,12 +186,15 @@ export function pruefe(s, kern) {
       if (temp < -25) h.push({ art: 'info', feld: 'masse', z: z.i, text: `${pre}Temperaturen unter −25 °C prüfen wir technisch gesondert.` });
     }
   }
-  if (a.hatTief && s.paneel === '80') h.push({ art: 'warnung', feld: 'masse', text: 'Für den Tiefkühlbereich sind in der Regel dickere Paneele als 80 mm nötig. Wir prüfen die Paneelstärke im Angebot.' });
+  if (a.hatTief && s.paneel === '80') h.push({ art: 'warnung', feld: 'masse', sonderfall: 'tk80', text: `Sonderfall: 80 mm im Tiefkühlbereich. Für den Tiefkühlbereich sind in der Regel dickere Paneele als 80 mm nötig. Ob 80 mm infrage kommen, hängt von Temperatur, Aufstellort und dem gelieferten Paneel ab. ${s.tk80ok ? 'Prüfung im Angebot ist vorgemerkt.' : 'Bitte im Angebot prüfen lassen.'}` });
   if (a.ohneBoden) h.push({ art: 'info', feld: 'masse', text: 'Ohne Bodenelement steht die Zelle auf Ihrem vorhandenen Boden. Er sollte eben und tragfähig sein.' });
   if (a.hatTief) h.push({ art: 'info', feld: 'technik', text: 'Tiefkühlbereich: Türrahmenheizung, Druckausgleich, Unterfrierschutz und Sicherheitseinrichtungen prüfen wir technisch im Angebot. Sie sind im Richtpreis nicht enthalten.' });
   if (a.multi) h.push({ art: 'info', feld: 'masse', text: 'Mehrzellige Anlage: Jede Zelle wird mit eigenen Wänden dargestellt und für den Richtwert einzeln gerechnet. Gemeinsame Trennwände und Verbindungen planen wir im Angebot.' });
   return h;
 }
+
+/** Sonderfall: mindestens ein Tiefkühlbereich und 80 mm Paneelstärke gewählt. Preis und Rechenlogik bleiben unberührt. */
+export const istTk80 = (s) => s.paneel === '80' && s.zellen.some((z) => z.typ === 'tief');
 
 const artText = (s) => lab(ARTEN, s.art);
 
@@ -222,6 +228,7 @@ export function zusammenfassung(s, kern) {
     }
   }
   z.push(['Aufbau', 'Paneelstärke', !a.paneelGewaehlt ? `Noch offen, Beratung durch Europaneel (Richtpreis bezieht sich auf ${RICHTPREIS_MM} mm)` : a.tMm === RICHTPREIS_MM ? `${RICHTPREIS_MM} mm (Grundlage des Richtpreises)` : `${a.tMm} mm (Richtpreis bezieht sich auf ${RICHTPREIS_MM} mm, Preis kann sich ändern, Angebot nach Prüfung)`, 'masse']);
+  if (istTk80(s)) z.push(['Aufbau', 'Sonderfall', `80 mm im Tiefkühlbereich: ${s.tk80ok ? 'Bitte im Angebot prüfen lassen (vom Kunden bestätigt)' : 'Prüfung im Angebot nötig (noch nicht bestätigt)'}`, 'masse']);
   if (s.weitere) z.push(['Aufbau', 'Weitere Türen', `${s.weitere} (Auf Anfrage)`, 'tuer']);
   z.push(['Kältetechnik', 'Kältetechnik', lab(KAELTE, s.kaelte) + (s.kaelte === 'ohne' ? '' : ' (Auf Anfrage)'), 'technik']);
   if (s.ort) z.push(['Kältetechnik', 'Aufstellort der Anlage', lab(AUFSTELLORT, s.ort), 'technik']);

@@ -8,7 +8,7 @@ export default {
   path: '/kuehlzellen-montage/',
   title: 'Kühlzellen-Montage & Planung deutschlandweit | Europaneel',
   description: 'Aufmaß, Planung, Lieferung und Montage von Kühlzellen deutschlandweit: in der Regel innerhalb von 1–2 Wochen, übliche Zellen meist an einem Tag montiert.',
-  updated: '2026-12-11',
+  updated: '2026-12-12',
   crumbs: [['Planung & Montage', '/kuehlzellen-montage/']],
   service: { name: 'Planung und Montage von Kühlzellen', type: 'Aufmaß, Planung, Lieferung und Montage von Kühlzellen und Kühlhäusern' },
   ogPhoto: 'kuehlanlage-mehrzellig-montage',

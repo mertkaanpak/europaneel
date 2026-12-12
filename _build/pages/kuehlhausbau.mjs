@@ -8,7 +8,7 @@ export default {
   path: '/kuehlhausbau/',
   title: 'Kühlhausbau: Kühlhäuser planen & bauen lassen | Europaneel',
   description: 'Kühlhausbau für Industrie, Logistik und Lebensmittelbetriebe: mehrzellige Kühlanlagen und Kühllager in Hallen, geplant, geliefert und montiert.',
-  updated: '2026-12-11',
+  updated: '2026-12-12',
   crumbs: [['Kühlhausbau', '/kuehlhausbau/']],
   service: { name: 'Kühlhausbau', type: 'Planung und Bau von Kühlhäusern und mehrzelligen Kühlanlagen' },
   ogPhoto: 'kuehlanlage-mehrzellig-hochformat',

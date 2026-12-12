@@ -11,7 +11,7 @@ export default {
   path: '/kuehlhaustueren/',
   title: 'Kühlraumtüren & Kühlhaustüren ab Lager | Europaneel',
   description: 'Kühlraumtüren und Kühlhaustüren ab Lager Bottrop: 9 Drehtür- und 14 Schiebetürformate, Anschlag links oder rechts, mit oder ohne Schwelle.',
-  updated: '2026-12-11',
+  updated: '2026-12-12',
   crumbs: [['Kühlhaustüren', '/kuehlhaustueren/']],
   service: { name: 'Kühlhaustüren und Isoliertüren', type: 'Lieferung und Montage von Kühlhaustüren' },
   ogPhoto: 'kuehlzelle-anthrazit-schiebetuer',

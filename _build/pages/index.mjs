@@ -25,7 +25,7 @@ export default {
   bodyClass: 'home',
   title: 'Kühlraumbau bundesweit: Kühlzellen & Kühlhäuser | Europaneel',
   description: 'Europaneel plant, liefert und montiert Kühlzellen, Tiefkühlzellen und Kühlhäuser deutschlandweit, in der Regel in 1–2 Wochen. Richtpreis online berechnen.',
-  updated: '2026-12-11',
+  updated: '2026-12-12',
   pageType: 'WebPage',
   ogPhoto: 'kuehlanlage-rot-praxis',
   render() {

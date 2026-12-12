@@ -398,7 +398,7 @@ test('Bewegung reduziert: keine laufenden Animationen im Konfigurator', async ()
 
 test('SEO der Seite: Title, Description, Canonical, eine H1, strukturierte Daten ohne Preis/Bewertung', async () => {
   const html = fs.readFileSync(path.join(ROOT, 'kalkulator.html'), 'utf8');
-  assert.match(html, /<title>Kühlzellen-Konfigurator &amp; Kalkulator: Preis online \| Europaneel<\/title>/);
+  assert.match(html, /<title>Kühlzellen-Konfigurator &amp; Kalkulator mit Preis \| Europaneel<\/title>/);
   assert.match(html, /<link rel="canonical" href="https:\/\/www\.europaneel\.de\/kalkulator\.html">/);
   assert.equal((html.match(/<h1[\s>]/g) || []).length, 1);
   const ld = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
@@ -471,4 +471,49 @@ test('Paneel-Bestellliste: Auswahlfelder zeigen ihre Beschriftung vollständig (
     assert.ok((await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)) <= 1, `${view}: kein Überlauf`);
     await zu(p);
   }
+});
+
+test('Korrekturrunde 5: 3D-Steuerleiste mobil vollständig erreichbar (390, 360, 320 px), nichts abgeschnitten, kein Wischen nötig', async () => {
+  for (const breite of [390, 360, 320]) {
+    const p = await oeffne({ width: breite, height: 844 }); await warte3d(p);
+    assert.equal(await p.evaluate(() => document.querySelector('[data-view="3d"]').dataset.modus), '3d');
+    const r = await p.evaluate(() => {
+      const bar = document.querySelector('.kview__bar'), vw = document.documentElement.clientWidth, bb = bar.getBoundingClientRect();
+      const chips = [...bar.querySelectorAll('.kchip')].filter((c) => c.offsetParent).map((c) => { const b = c.getBoundingClientRect(); return { t: c.textContent, l: b.left, r: b.right, top: Math.round(b.top), h: b.height, abgeschnitten: c.scrollWidth > c.clientWidth + 1 }; });
+      const canvas = document.querySelector('.kview__canvas').getBoundingClientRect();
+      return { vw, chips, scrollbar: bar.scrollWidth > bar.clientWidth + 1, zeilen: new Set(chips.map((c) => c.top)).size, ueberBild: bb.top < canvas.bottom - 1, bildHoehe: canvas.height, ueberlauf: document.documentElement.scrollWidth - vw };
+    });
+    assert.deepEqual(r.chips.map((c) => c.t), ['Perspektive', 'Front', 'Von oben', 'Innen', 'Maße', 'Tür öffnen', 'Transparent', 'Schnitt', 'Explosion'], `${breite}: alle neun Schaltflächen sichtbar`);
+    for (const c of r.chips) { assert.ok(c.l >= 0 && c.r <= r.vw + 0.5, `${breite}: „${c.t}“ ragt aus dem Bild (${Math.round(c.l)}–${Math.round(c.r)})`); assert.equal(c.abgeschnitten, false, `${breite}: „${c.t}“ abgeschnitten`); assert.ok(c.h >= 36, `${breite}: „${c.t}“ zu klein`); }
+    assert.equal(r.scrollbar, false, `${breite}: Leiste muss nicht gewischt werden`); assert.equal(r.ueberBild, false, `${breite}: Leiste verdeckt das Bild nicht`);
+    assert.ok(r.zeilen <= (breite >= 390 ? 2 : 3), `${breite}: ${r.zeilen} Zeilen`); assert.ok(r.bildHoehe >= 180, `${breite}: Bildhöhe ${r.bildHoehe}`); assert.ok(r.ueberlauf <= 1, `${breite}: Überlauf`);
+    // Bedienung: letzte Schaltfläche der Leiste lässt sich antippen
+    await p.locator('.kchip[data-schalter="explosion"]').tap(); assert.equal(await p.getAttribute('.kchip[data-schalter="explosion"]', 'aria-pressed'), 'true');
+    await p.locator('.kchip[data-kamera="innen"]').tap(); assert.equal(await p.getAttribute('.kchip[data-kamera="innen"]', 'aria-pressed'), 'true');
+    assert.deepEqual(p.errors, []); await zu(p);
+  }
+});
+
+test('Korrekturrunde 5: Tiefkühlung mit 80 mm ist Sonderfall mit Bestätigung, Preis unverändert, Anfrage erst nach Bestätigung', async () => {
+  const p = await oeffne();
+  await p.evaluate(() => { window.EPKonfig.setze({ art: 'tief', zellen: [{ typ: 'tief', boden: true, L: 3, B: 2.5 }], paneel: '100' }); window.EPKonfig.geheZu('masse'); });
+  const p100 = await preis(p); assert.equal(await p.locator('.ksonder').isVisible(), false);
+  await p.locator('input[name="paneel"][value="80"]').check({ force: true });
+  assert.ok(await p.locator('.ksonder').isVisible()); assert.match(await p.locator('.ksonder').textContent(), /Sonderfall: 80 mm im Tiefkühlbereich/); assert.match(await p.locator('.ksonder label').textContent(), /Bitte im Angebot prüfen lassen/);
+  assert.equal(await preis(p), p100, 'Preis unverändert');
+  // ohne Bestätigung: keine Anfrage, Besucher wird zum Feld geführt
+  await p.evaluate(() => window.EPKonfig.geheZu('abschluss')); await p.click('.kaktionen [data-akt="anfrage"]');
+  assert.equal(await p.evaluate(() => window.EPKonfig.schritt()), 'masse'); assert.equal(await p.evaluate(() => document.activeElement.name), 'tk80ok');
+  assert.equal(await p.evaluate(() => { const d = document.querySelector('dialog[open]'); return !!(d && d.querySelector('#kfgForm')); }), false, 'Anfragedialog bleibt zu');
+  await p.locator('input[name="tk80ok"]').check(); assert.equal(await p.evaluate(() => window.EPKonfig.zustand().tk80ok), true); assert.equal(await preis(p), p100);
+  await p.evaluate(() => window.EPKonfig.geheZu('abschluss'));
+  assert.match(await p.locator('.kfg__panel').textContent(), /80 mm im Tiefkühlbereich: Bitte im Angebot prüfen lassen \(vom Kunden bestätigt\)/);
+  await p.click('.kaktionen [data-akt="anfrage"]');
+  assert.match(await p.inputValue('#kfgForm [name="Konfiguration_Details"]'), /Sonderfall: 80 mm im Tiefkühlbereich: Bitte im Angebot prüfen lassen \(vom Kunden bestätigt\)/);
+  await p.keyboard.press('Escape');
+  // andere Stärke oder Pluskühlung: Sonderfall und Bestätigung entfallen
+  await p.evaluate(() => { window.EPKonfig.geheZu('masse'); }); await p.locator('input[name="paneel"][value="120"]').check({ force: true });
+  assert.equal(await p.locator('.ksonder').isVisible(), false); assert.equal(await p.evaluate(() => window.EPKonfig.zustand().tk80ok), false);
+  await p.evaluate(() => window.EPKonfig.setze({ art: 'normal', zellen: [{ typ: 'normal', boden: false, L: 3, B: 2.5 }], paneel: '80' })); assert.equal(await p.locator('.ksonder').isVisible(), false);
+  assert.deepEqual(p.errors, []); await zu(p);
 });

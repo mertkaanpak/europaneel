@@ -41,7 +41,7 @@ export default {
   path: '/referenzen/',
   title: 'Referenzen: Kühlzellen- & Kühlhausprojekte | Europaneel',
   description: 'Referenzen von Europaneel: mehrzellige Kühlanlagen, Kühlzellen mit Schiebe- und Drehtüren, montierte Kälteaggregate. Echte Fotos, nach Merkmal filterbar.',
-  updated: '2026-12-11',
+  updated: '2026-12-12',
   pageType: 'CollectionPage',
   crumbs: [['Referenzen', '/referenzen/']],
   ogPhoto: 'kuehlzellen-schiebetueren-halle',

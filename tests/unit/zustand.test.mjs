@@ -158,3 +158,19 @@ test('Richtpreis gilt für 100 mm: Kennzeichnung je Paneelstärke, Betrag identi
     assert.match(S.anfrageFelder(s, K).Preisuebersicht, /Paneelstärke 100 mm/);
   }
 });
+
+test('Korrekturrunde 5: 80 mm im Tiefkühlbereich ist ein Sonderfall mit Bestätigung, Preis unverändert', () => {
+  const tk80 = N({ art: 'tief', paneel: '80' }), tk100 = N({ art: 'tief', paneel: '100' }), plus80 = N({ art: 'normal', paneel: '80' });
+  assert.equal(S.istTk80(tk80), true); assert.equal(S.istTk80(tk100), false); assert.equal(S.istTk80(plus80), false);
+  // Bestätigung gilt nur, solange der Sonderfall besteht
+  assert.equal(N({ art: 'tief', paneel: '80', tk80ok: true }).tk80ok, true);
+  assert.equal(N({ art: 'tief', paneel: '100', tk80ok: true }).tk80ok, false);
+  assert.equal(N({ art: 'normal', paneel: '80', tk80ok: true }).tk80ok, false);
+  const h = S.pruefe(tk80, K).find((x) => x.sonderfall === 'tk80'); assert.ok(h); assert.match(h.text, /Sonderfall: 80 mm im Tiefkühlbereich/); assert.match(h.text, /Bitte im Angebot prüfen lassen/);
+  const zeile = (s) => S.zusammenfassung(s, K).find((z) => z[1] === 'Sonderfall');
+  assert.match(zeile(tk80)[2], /noch nicht bestätigt/); assert.match(zeile(N({ art: 'tief', paneel: '80', tk80ok: true }))[2], /Bitte im Angebot prüfen lassen \(vom Kunden bestätigt\)/); assert.equal(zeile(tk100), undefined);
+  assert.match(S.anfrageFelder(N({ art: 'tief', paneel: '80', tk80ok: true }), K).Konfiguration_Details, /Sonderfall: 80 mm im Tiefkühlbereich/);
+  // Preis: 80 mm, 100 mm, bestätigt oder nicht: identisch
+  const preis = (s) => S.preisPositionen(s, K).gesamtText ?? JSON.stringify(S.preisPositionen(s, K).positionen);
+  assert.equal(preis(tk80), preis(tk100)); assert.equal(preis(N({ art: 'tief', paneel: '80', tk80ok: true })), preis(tk100));
+});

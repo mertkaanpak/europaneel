@@ -88,8 +88,9 @@ export const chip = (t, v = '') => `<span class="chip${v ? ' chip--' + v : ''}">
 export function spec(rows, caption) {
   return `<table class="spec">${caption ? `<caption>${caption}</caption>` : ''}<tbody>${rows.map(([k, v]) => `<tr><th scope="row">${k}</th><td>${v}</td></tr>`).join('')}</tbody></table>`;
 }
+/* Vergleichstabelle. Unter 600 px wird jede Zeile zu einer Karte (CSS), der Spaltenname steht dann über jedem Wert (data-l). */
 export function cmp(head, rows, o = {}) {
-  return `<div class="table-wrap"${o.label ? ` role="region" aria-label="${esc(o.label)}" tabindex="0"` : ''}><table class="cmp">${o.caption ? `<caption class="sr-only">${o.caption}</caption>` : ''}<thead><tr>${head.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr><th scope="row">${r[0]}</th>${r.slice(1).map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${o.note ? `<p class="table-note">${o.note}</p>` : ''}`;
+  return `<div class="table-wrap table-wrap--karten"${o.label ? ` role="region" aria-label="${esc(o.label)}" tabindex="0"` : ''}><table class="cmp">${o.caption ? `<caption class="sr-only">${o.caption}</caption>` : ''}<thead><tr>${head.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr><th scope="row">${r[0]}</th>${r.slice(1).map((c, i) => `<td${strip(head[i + 1] || '') ? ` data-l="${esc(strip(head[i + 1]))}"` : ''}>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${o.note ? `<p class="table-note">${o.note}</p>` : ''}`;
 }
 
 /* FAQ – sichtbar als details/summary, automatisch als FAQPage-Schema */
@@ -135,7 +136,7 @@ export function pageHero(o) {
   const crumbs = CUR && CUR.page ? renderCrumbs(CUR.page) : '';
   if (CUR) CUR.crumbsDone = true;
   const media = o.photo ? fig(o.photo, { n: 1, cap: o.cap, eager: true, corners: true, ratio: o.ratio || '43', pos: o.pos, alt: o.alt, sizes: '(min-width: 1240px) 620px, (min-width: 1024px) 50vw, 100vw' }) : (o.aside || '');
-  return `<section class="phero blueprint" aria-labelledby="page-t">${crumbs}<div class="container"><div class="phero__grid${o.photo ? '' : ' phero__grid--text'}"><div>`
+  return `<section class="phero blueprint" aria-labelledby="page-t">${crumbs}<div class="container"><div class="phero__grid${o.photo ? '' : o.aside ? ' phero__grid--aside' : ' phero__grid--text'}"><div>`
     + `${o.eyebrow ? `<p class="eyebrow">${o.eyebrow}</p>` : ''}<h1 id="page-t">${o.title}</h1>${o.lead ? `<p class="lead">${o.lead}</p>` : ''}`
     + `${o.ctas === false ? '' : ctas(o.ctas || {})}${o.after || ''}</div>${media}</div></div></section>`;
 }

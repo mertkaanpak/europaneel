@@ -3,16 +3,19 @@
 // Grundsatz: Es wird nur gerechnet, was sich aus den Eingaben des Besuchers und aus bereits auf der Website
 // veröffentlichten Richtwerten ergibt. Keine Preise, keine Aggregatdaten, keine Verbrauchs-Pauschalen.
 
-/** Größenordnung des U-Werts in W/(m²·K) je Paneelstärke: dieselben Spannweiten wie die Tabelle auf /sandwichpaneele/
- *  („Spannweiten aus technischen Datenblättern mehrerer Paneelhersteller“). Nur die Stärken der Kühlzellen (80/100/120 mm). */
+/** Typische Richtwerte des U-Werts in W/(m²·K) für PUR/PIR-Sandwichpaneele je Paneelstärke: dieselben Zahlen wie die Tabelle
+ *  auf /sandwichpaneele/. KEIN Herstellerwert und im Projekt nicht durch ein Datenblatt belegt (Korrekturrunde 5, 12.12.2026):
+ *  Maßgeblich ist immer das Datenblatt des gelieferten Paneels. Nur die Stärken der Kühlzellen (80/100/120 mm). */
 export const U_WERTE = Object.freeze({ 80: [0.23, 0.27], 100: [0.18, 0.22], 120: [0.17, 0.18] });
+/** Annahmewert des Stromrechners je Stärke: Mittelwert der jeweiligen Richtwert-Spanne (sichtbar und vom Besucher änderbar). */
+export const U_MITTE = Object.freeze(Object.fromEntries(Object.entries(U_WERTE).map(([mm, [a, b]]) => [mm, Math.round((a + b) / 2 * 1000) / 1000])));
 export const STAERKEN = Object.freeze([80, 100, 120]);
 /** Übliche Paneelstärken nach Temperaturbereich: dieselben Richtwerte wie der Ratgeber /ratgeber/paneelstaerke-kuehlzelle/. */
 export const BEREICHE = Object.freeze({
   plus: { von: 0, bis: 8, ueblich: [60, 100], label: 'Pluskühlung, ca. 0 bis +8 °C' },
   tk: { von: -25, bis: -18, ueblich: [100, 150], label: 'Tiefkühlung, ca. −18 bis −25 °C' },
 });
-/** Europalette nach DIN EN 13698-1: 1.200 × 800 mm. */
+/** Europalette, Grundmaß 1.200 × 800 mm. */
 export const EUROPALETTE = Object.freeze({ l: 1.2, b: 0.8 });
 /** Eingabegrenzen des Konfigurators (Außenmaß je Seite), siehe _build/src/konfigurator/katalog.js. */
 export const AUSSEN = Object.freeze({ min: 0.5, max: 30, planung: 12 });
@@ -104,6 +107,8 @@ export function paneel(e) {
 /**
  * Wärmestrom durch Wände, Decke und (mit Bodenelement) Boden: Q = U × A × ΔT, gerechnet mit den Außenmaßen.
  * Ohne Bodenelement wird der Boden nicht mitgerechnet. Nicht enthalten: Türöffnungen, Ware, Fugen, Abtauung, Lüfter, Licht.
+ * uwert: sichtbarer Annahmewert in W/(m²·K). Leer oder gleich dem Mittelwert der Richtwert-Spanne → Ergebnis als Schätzbereich
+ * über die ganze Spanne. Eigener Wert (z. B. aus dem Datenblatt) → Ergebnis mit genau diesem Wert, Spanne nur zum Vergleich.
  * Optional cop (Leistungszahl laut Datenblatt): rechnet den Wärmestrom der Hülle in einen Stromanteil um.
  */
 export function huelle(e) {
@@ -117,16 +122,21 @@ export function huelle(e) {
   if (!STAERKEN.includes(mm)) fehler.push('paneel');
   const copText = String(e.cop ?? '').trim(); const cop = copText === '' ? null : zahl(copText);
   if (cop !== null && !zwischen(cop, 0.5, 8)) fehler.push('cop');
+  const uText = String(e.uwert ?? '').trim(); const uEin = uText === '' ? null : zahl(uText);
+  if (uEin !== null && !zwischen(uEin, 0.05, 1)) fehler.push('uwert');
   if (fehler.length) return { ok: false, fehler };
   const boden = e.boden === true || e.boden === '1' || e.boden === 'ja';
   const waende = 2 * (L + B) * H, decke = L * B, bodenFl = boden ? L * B : 0;
   const A = r2(waende + decke + bodenFl), dT = r2(umg - soll);
   if (dT <= 0) return { ok: true, fehler, A, dT, boden, mm, keinGefaelle: true };
-  const [u0, u1] = U_WERTE[mm];
-  const watt = [Math.round(u0 * A * dT), Math.round(u1 * A * dT)];
+  const [u0, u1] = U_WERTE[mm]; const mitte = U_MITTE[mm];
+  const uAnnahme = uEin === null ? mitte : uEin; const uEigen = Math.abs(uAnnahme - mitte) > 1e-9;
+  const spanne = uEigen ? [uAnnahme, uAnnahme] : [u0, u1];
+  const watt = spanne.map((u) => Math.round(u * A * dT));
+  const wattRichtwert = [Math.round(u0 * A * dT), Math.round(u1 * A * dT)], wattAnnahme = Math.round(uAnnahme * A * dT);
   const kwhTag = watt.map((w) => r2(w * 24 / 1000));
   const strom = cop ? { cop, kwhTag: kwhTag.map((k) => r2(k / cop)), kwhJahr: kwhTag.map((k) => Math.round(k / cop * 365)) } : null;
-  return { ok: true, fehler, A, flaechen: { waende: r2(waende), decke: r2(decke), boden: r2(bodenFl) }, dT, boden, mm, u: [u0, u1], watt, kwhTag, strom, keinGefaelle: false };
+  return { ok: true, fehler, A, flaechen: { waende: r2(waende), decke: r2(decke), boden: r2(bodenFl) }, dT, boden, mm, u: [u0, u1], uAnnahme, uEigen, watt, wattAnnahme, wattRichtwert, kwhTag, strom, keinGefaelle: false };
 }
 
 /** Stromkosten aus den Daten des Aggregats: Leistungsaufnahme (kW) × Laufzeit (h/Tag) × 365 × Strompreis (ct/kWh). */

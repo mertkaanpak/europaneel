@@ -7,7 +7,7 @@ export default {
   path: '/tiefkuehlzellen/',
   title: 'Tiefkühlzellen nach Maß für Gewerbe & Gastro | Europaneel',
   description: 'Tiefkühlzellen mit isoliertem Boden, Tiefkühltür und passender Kältetechnik, geplant für Ware bei −18 °C und kälter. Richtpreis sofort im Konfigurator.',
-  updated: '2026-12-11',
+  updated: '2026-12-12',
   crumbs: [['Tiefkühlzellen', '/tiefkuehlzellen/']],
   service: { name: 'Tiefkühlzellen nach Maß', type: 'Planung, Lieferung und Montage von Tiefkühlzellen' },
   ogPhoto: 'kuehlzelle-monoblock-werkstatt',

@@ -9,7 +9,7 @@ export default {
   path: '/kuehlzellen/',
   title: 'Kühlzellen nach Maß: planen, liefern, montieren | Europaneel',
   description: 'Kühlzelle nach Maß kaufen: mit oder ohne Boden, Dreh- oder Schiebetür, Kältetechnik und Montage bundesweit. Richtpreis sofort im Konfigurator berechnen.',
-  updated: '2026-12-11',
+  updated: '2026-12-12',
   crumbs: [['Kühlzellen', '/kuehlzellen/']],
   service: { name: 'Kühlzellen nach Maß', type: 'Planung, Lieferung und Montage von Kühlzellen' },
   ogPhoto: 'kuehlzelle-anthrazit-fliesenboden',

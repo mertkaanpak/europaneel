@@ -182,6 +182,9 @@ html:not(.js) .kfg-js{display:none}
 .kzbox__t b{font-family:var(--font-head);font-weight:800;font-size:1rem}
 .khint{position:relative;font-size:.86rem;line-height:1.5;padding:.7rem .9rem .7rem 1rem;border-radius:var(--r-sm);background:var(--surface);border-left:3px solid var(--steel-400);color:var(--steel-700);margin:0 0 .6rem}
 .khint--warnung{background:#fff6e5;border-left-color:#b86e00;color:#5b3a00}
+.ksonder p{margin:0 0 .6rem}
+.kcheck{display:flex;align-items:center;gap:.6rem;min-height:44px;font-weight:600;color:inherit;cursor:pointer}
+.kcheck input{width:22px;height:22px;flex:none;accent-color:var(--ink)}
 .khint--info{background:var(--frost-50);border-left-color:var(--frost);color:#123f66}
 [data-hinweise]:not(:empty){margin-bottom:1.1rem}
 .kinfo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:0;border:1px solid var(--k-line);border-radius:var(--r-sm);overflow:hidden}
@@ -321,9 +324,12 @@ html:not(.js) .kfg-js{display:none}
   .kfg__steps ol{gap:2px}
   .kfg__jetzt{display:block;font-size:.8rem;font-weight:600;color:var(--steel-700);margin-top:6px}
   .kfg__top{margin-bottom:10px;align-items:flex-start}
-  .kview{height:clamp(210px,58vw,300px)}
-  .kview__bar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;justify-content:flex-start}
-  .kview__bar::-webkit-scrollbar{display:none}
+  /* 3D-Ansicht am Smartphone: Die Steuerleiste steht unter dem Bild und bricht um. Jede Schaltfläche ist ohne Wischen erreichbar. */
+  .kview{--kvh:clamp(210px,58vw,300px);height:var(--kvh)}
+  .kview:not(.kview--plan){height:auto;padding-top:var(--kvh)}
+  .kview:not(.kview--plan) :is(.kview__canvas,.kview__iso){inset:0 0 auto;height:var(--kvh)}
+  .kview:not(.kview--plan) .kview__iso{padding-bottom:18px}
+  .kview__bar{position:static;justify-content:flex-start;background:#fff;border-top:1px solid var(--k-line)}
   .kview__zoom{flex-direction:row;top:8px;right:8px}
   .kfg__stats,.kfg__disc{display:none}
   .kfg__main{gap:10px}
@@ -334,8 +340,8 @@ html:not(.js) .kfg-js{display:none}
   .kfg__panel{padding:16px 14px}
   .kopts--2,.kbsp,.kgrp--2,.kgrp--3,.incl--calc{grid-template-columns:minmax(0,1fr)}
   .kview__bar{padding:8px;gap:5px}
-  .kview__bar .kview__grp{flex-wrap:nowrap;flex:none}
-  .kchip{white-space:nowrap;flex:none;min-height:38px}
+  .kview__grp{display:contents}
+  .kchip{white-space:nowrap;flex:none;min-height:38px;padding-inline:.5rem;font-size:.76rem}
   .kinfo{grid-template-columns:minmax(0,1fr)}
   .kinfo>div{border-left:0;border-top:1px solid var(--k-line);display:flex;justify-content:space-between;gap:1rem;align-items:baseline}
   .kinfo>div:first-child{border-top:0}

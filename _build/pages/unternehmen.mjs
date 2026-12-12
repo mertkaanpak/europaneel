@@ -9,7 +9,7 @@ export default {
   path: '/unternehmen/',
   title: 'Über uns: Europaneel GmbH, Kühlraumbau in Bottrop',
   description: 'Europaneel aus Bottrop plant, liefert und montiert Kühlzellen, Kühlhäuser, Isoliertüren und Paneele, mit Lager und Werkstatt am Rhein-Herne-Kanal.',
-  updated: '2026-12-11',
+  updated: '2026-12-12',
   pageType: 'AboutPage',
   crumbs: [['Unternehmen', '/unternehmen/']],
   ogPhoto: 'europaneel-standort-bottrop',

@@ -169,3 +169,83 @@ test('SEO je Seite: Title, Description, Canonical, Open Graph, Brotkrumen, struk
   for (const s of ['danke.html', '404.html']) assert.match(fs.readFileSync(path.join(ROOT, s), 'utf8'), /<meta name="robots" content="noindex/);
   assert.deepEqual(fehler, []);
 });
+
+/* ------------------------------------------------------------------ Korrekturrunde 5 (12.12.2026) */
+test(`Korrekturrunde 5: schmale Geräte 320 und 360 px, alle ${SEITEN.length} Seiten ohne seitlichen Überlauf`, async () => {
+  const fehler = [];
+  for (const breite of [320, 360]) {
+    const p = await e.page({ width: breite, height: 700 }, { reducedMotion: 'reduce' });
+    for (const s of SEITEN) {
+      await p.goto(e.base + s, { waitUntil: 'load' });
+      if (s === '/kalkulator.html') await p.waitForFunction(() => window.EPKonfig, null, { timeout: 15000 });
+      const r = await p.evaluate(() => { const de = document.documentElement, vw = de.clientWidth; return { ueberlauf: de.scrollWidth - vw, breit: [...document.querySelectorAll('main :is(.btn, table, .btn-row, h1, h2, h3, p, li, .eyebrow, .chip, label, input, select)')].filter((el) => { const b = el.getBoundingClientRect(); return b.width > 0 && b.right > vw + 1 && !el.closest('[hidden],dialog,.table-wrap,.gfilter,.sr-only,.kfg__stage,.kp__stage,.glow') && getComputedStyle(el).position !== 'fixed'; }).slice(0, 3).map((el) => el.tagName + '.' + String(el.className).slice(0, 30)) }; });
+      if (r.ueberlauf > 1 || r.breit.length) fehler.push(`${s} [${breite}]: Überlauf ${r.ueberlauf}px ${r.breit.join(', ')}`);
+    }
+    await p.context().close();
+  }
+  assert.deepEqual(fehler, []);
+});
+
+test('Korrekturrunde 5: Tabellen unter 600 px als Karten, jede Spalte lesbar, kein verstecktes Seitwärts-Wischen (320, 360, 390 px)', async () => {
+  const fehler = []; let tabellen = 0;
+  for (const breite of [320, 360, 390]) {
+    const p = await e.page({ width: breite, height: 800 }, { reducedMotion: 'reduce' });
+    for (const s of SEITEN) {
+      await p.goto(e.base + s, { waitUntil: 'load' });
+      const r = await p.evaluate(() => {
+        const vw = document.documentElement.clientWidth; const out = [];
+        for (const w of document.querySelectorAll('main .table-wrap')) {
+          if (!w.offsetParent) continue; const t = w.querySelector('table'); const kopf = [...t.querySelectorAll('thead th')].map((th) => th.textContent.trim());
+          const zellen = [...t.querySelectorAll('tbody td')];
+          out.push({
+            wischen: w.scrollWidth > w.clientWidth + 1, rechts: Math.round(t.getBoundingClientRect().right), vw,
+            abgeschnitten: zellen.filter((c) => { const b = c.getBoundingClientRect(); return b.width === 0 || b.right > vw + 1 || b.left < -1 || getComputedStyle(c).display === 'none'; }).length,
+            ohneName: zellen.filter((c) => { const i = c.cellIndex; return kopf[i] && c.dataset.l !== kopf[i]; }).length,
+            nameSichtbar: zellen.filter((c) => c.dataset.l).every((c) => getComputedStyle(c, '::before').content.includes(c.dataset.l.slice(0, 6))),
+          });
+        }
+        return out;
+      });
+      tabellen += r.length;
+      r.forEach((t, i) => { if (t.wischen || t.rechts > t.vw + 1 || t.abgeschnitten || t.ohneName || !t.nameSichtbar) fehler.push(`${s} [${breite}] Tabelle ${i + 1}: ${JSON.stringify(t)}`); });
+    }
+    await p.context().close();
+  }
+  assert.ok(tabellen >= 30, `nur ${tabellen} Tabellen geprüft`); assert.deepEqual(fehler, []);
+  // ab 600 px bleibt die Tabelle eine Tabelle
+  const d = await e.page('tablet'); await d.goto(e.base + '/sandwichpaneele/');
+  assert.equal(await d.evaluate(() => getComputedStyle(document.querySelector('main .cmp')).display), 'table'); await d.context().close();
+});
+
+test('Korrekturrunde 5: SEO-Längen (Title höchstens 60, Description höchstens 155), llms.txt passt zu robots.txt, Sitemap-Datum, alte Bildadressen', async () => {
+  const fehler = []; const dek = (t) => t.replace(/&amp;/g, '&').replace(/&quot;/g, '"');
+  for (const s of SITEMAP) {
+    const html = fs.readFileSync(path.join(ROOT, s.endsWith('/') ? s.slice(1) + 'index.html' : s.slice(1)), 'utf8');
+    const t = dek((html.match(/<title>([^<]+)<\/title>/) || [])[1] || ''), d = dek((html.match(/<meta name="description" content="([^"]+)"/) || [])[1] || '');
+    if (t.length > 60) fehler.push(`${s}: Title ${t.length} Zeichen`); if (d.length > 155) fehler.push(`${s}: Description ${d.length} Zeichen`);
+    if (/^\p{Extended_Pictographic}/u.test(t)) fehler.push(`${s}: Emoji im Title`);
+  }
+  // llms.txt listet keinen Pfad, den robots.txt für KI-Suche und KI-Assistenten sperrt
+  const robots = fs.readFileSync(path.join(ROOT, 'robots.txt'), 'utf8'), llms = fs.readFileSync(path.join(ROOT, 'llms.txt'), 'utf8');
+  const block = robots.split(/\n\s*\n/).find((b) => /User-agent: OAI-SearchBot/.test(b)); const gesperrt = [...block.matchAll(/^Disallow: (\S+)/gm)].map((m) => m[1]);
+  assert.ok(gesperrt.includes('/kalkulator.html'));
+  for (const u of [...llms.matchAll(/\]\(https:\/\/www\.europaneel\.de([^)]*)\)/g)].map((m) => m[1])) for (const g of gesperrt) if (u.startsWith(g)) fehler.push(`llms.txt listet gesperrten Pfad ${u}`);
+  assert.ok((llms.match(/\]\(https:\/\/www\.europaneel\.de/g) || []).length >= SITEMAP.length - 1, 'llms.txt listet die übrigen Seiten');
+  // Sitemap: lastmod jeder in diesem Relaunch geänderten Seite ist nicht älter als der Relaunch
+  const sm = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
+  for (const m of sm.matchAll(/<loc>https:\/\/www\.europaneel\.de([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/g)) if (m[2] < '2026-12-11') fehler.push(`Sitemap ${m[1]}: lastmod ${m[2]}`);
+  assert.equal((sm.match(/<lastmod>/g) || []).length, SITEMAP.length);
+  // alte Bildadressen der Live-Seite antworten weiter, werden aber auf keiner Seite verwendet
+  const p = await e.page('desktop');
+  for (const g of ['480', '800', '1200']) for (const f of ['webp', 'avif']) { const r = await p.request.get(`${e.base}/assets/img/kuehlzelle-drehtuer-auffahrrampe-${g}.${f}`); if (r.status() !== 200) fehler.push(`alte Bildadresse ${g}.${f}: ${r.status()}`); }
+  await p.context().close();
+  for (const s of SEITEN) { const html = fs.readFileSync(path.join(ROOT, s.endsWith('/') ? s.slice(1) + 'index.html' : s.slice(1)), 'utf8'); if (/auffahrrampe/i.test(html)) fehler.push(`${s}: verwendet alte Bildadresse`); if (/Rampe/i.test(html.replace(/<script[\s\S]*?<\/script>/g, ''))) fehler.push(`${s}: Wort „Rampe“`); }
+  assert.deepEqual(fehler, []);
+});
+
+test('Korrekturrunde 5: Kontaktseite mit echtem Standortfoto im Kopf, Formular bleibt im ersten Bildschirm erreichbar', async () => {
+  const p = await e.page('desktop'); await p.goto(e.base + '/kontakt.html', { waitUntil: 'load' });
+  const r = await p.evaluate(() => { const i = document.querySelector('.phero img'); return { src: i && i.currentSrc, alt: i && i.alt, ok: i && i.complete && i.naturalWidth > 0, cap: (document.querySelector('.phero figcaption') || {}).textContent }; });
+  assert.match(r.src, /\/assets\/img\/europaneel-standort-bottrop-/); assert.ok(r.ok); assert.ok(r.alt.length > 10); assert.match(r.cap, /Bottrop/);
+  await p.context().close();
+});

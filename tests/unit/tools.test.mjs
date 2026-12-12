@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { zahl, groesse, paneel, huelle, stromkosten, kaelte, U_WERTE, STAERKEN, BEREICHE, EUROPALETTE } from '../../_build/src/tools/logik.js';
+import { zahl, groesse, paneel, huelle, stromkosten, kaelte, U_WERTE, U_MITTE, STAERKEN, BEREICHE, EUROPALETTE } from '../../_build/src/tools/logik.js';
 import { fmt, ergebnisGroesse, ergebnisPaneel, ergebnisHuelle, ergebnisStrom, ergebnisKaelte, FEHLER, STROM_LEER, KAELTE_LEER } from '../../_build/src/tools/ansicht.js';
 
 const ROOT = path.resolve(import.meta.dirname, '../..');
@@ -136,7 +136,7 @@ test('Ergebnisdarstellung: als Schätzwert, Tendenz oder rechnerisch gekennzeich
     ...[['belueftet', 'nein', 'klein', 'einfach'], ['kritisch', 'ja', 'gross', 'egal'], ['kritisch', 'nein', 'klein', 'einfach'], ['aussen', 'nein', 'klein', 'egal']].map(([raum, leise, bedarf, montage]) => ergebnisKaelte(kaelte({ raum, leise, bedarf, montage }))),
   ];
   for (const html of alle) {
-    assert.match(html, /Rechnerisches Ergebnis|Einordnung|Schätzwert|Tendenz, keine Auslegung/, 'Kennzeichnung fehlt');
+    assert.match(html, /Rechnerisches Ergebnis|Einordnung|Schätzwert|Schätzbereich|Tendenz, keine Auslegung/, 'Kennzeichnung fehlt');
     assert.doesNotMatch(html, /<script|onerror|javascript:/i);
     assert.doesNotMatch(html, /Rampe|Anfahrschutz|WhatsApp|garantier|zertifiziert nach|Lieferzeit/i);
     assert.doesNotMatch(html, /\bR290\b|\bR134a\b|Kälteleistung von|kW Kälteleistung/i, 'keine Gerätedaten');
@@ -155,9 +155,9 @@ test('Ergebnisdarstellung: als Schätzwert, Tendenz oder rechnerisch gekennzeich
 
 test('Seiten der Planungshilfen: Startergebnis steht im HTML, Annahmen sichtbar, kein Preis, Sitemap und Menü', () => {
   const seite = (p) => fs.readFileSync(path.join(ROOT, p, 'index.html'), 'utf8');
-  const g = seite('rechner/kuehlzelle-groesse'); assert.match(g, /data-wert="aussen">3,2 × 2,1 m</); assert.match(g, /So rechnet der Größenfinder/); assert.match(g, /DIN EN 13698-1/);
+  const g = seite('rechner/kuehlzelle-groesse'); assert.match(g, /data-wert="aussen">3,2 × 2,1 m</); assert.match(g, /So rechnet der Größenfinder/); assert.doesNotMatch(g, /DIN EN 13698/); assert.match(g, /data-geometrie[ >]/); assert.match(g, /data-geometrie-knopf/); assert.match(g, /Nur Platzgeometrie\. Verdampfer, Stützen, Türschwenkbereich, Fluchtwege und Lasten nicht berücksichtigt\. Vor Bestellung Aufmaß und Transportweg prüfen\./);
   const p = seite('rechner/paneelstaerke'); assert.match(p, /data-wert="bereich">Pluskühlung</); assert.match(p, /Orientierung und keine Auslegung/);
-  const s = seite('rechner/kuehlzelle-stromverbrauch'); assert.match(s, /Schätzwert, nur die Hülle/); assert.match(s, /Annahmen und Grenzen/); assert.match(s, /Warum es hier keine Pauschalzahl gibt/);
+  const s = seite('rechner/kuehlzelle-stromverbrauch'); assert.match(s, /Schätzbereich, nur die Hülle/); assert.match(s, /name="uwert"[^>]*value="0,20"|value="0,20"[^>]*name="uwert"/, 'U-Wert als sichtbarer Annahmewert'); assert.match(s, /kein Herstellerwert/); for (const h of [g, p, s]) assert.doesNotMatch(h, /Datenblättern mehrerer|Herstellerangaben|mit Quelle veröffentlicht/, 'keine Quellenbehauptung'); assert.match(s, /Annahmen und Grenzen/); assert.match(s, /Warum es hier keine Pauschalzahl gibt/);
   assert.doesNotMatch(s.replace(/<script[\s\S]*?<\/script>/g, ''), /value="(0,[0-9]+|[0-9]+)"[^>]*name="(kw|stunden|preis)"|name="(kw|stunden|preis)"[^>]*value="[0-9]/, 'keine Vorgabewerte für Aggregat und Strompreis');
   const k = seite('rechner/kaeltetechnik'); assert.match(k, /Beantworten Sie die vier Fragen/); assert.match(k, /Er wählt kein Gerät aus/); assert.doesNotMatch(k, /type="radio"[^>]*checked/, 'keine Antwort vorausgewählt');
   const hub = seite('rechner'); for (const u of ['/rechner/kuehlzelle-groesse/', '/rechner/paneelstaerke/', '/rechner/kuehlzelle-stromverbrauch/', '/rechner/kaeltetechnik/']) assert.ok(hub.includes(`href="${u}"`), u);
@@ -166,4 +166,23 @@ test('Seiten der Planungshilfen: Startergebnis steht im HTML, Annahmen sichtbar,
   const start = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8'); assert.ok((start.match(/href="\/rechner\/"/g) || []).length >= 3, 'Menü, Mobilmenü und Fuß verlinken die Planungshilfen');
   const rg = seite('ratgeber'); assert.ok(rg.includes('href="/rechner/kaeltetechnik/"'));
   for (const [artikel, ziel] of [['ratgeber/paneelstaerke-kuehlzelle', '/rechner/paneelstaerke/'], ['ratgeber/kuehlzelle-stromverbrauch', '/rechner/kuehlzelle-stromverbrauch/'], ['ratgeber/monoblock-oder-split', '/rechner/kaeltetechnik/'], ['ratgeber/kuehlzelle-planen', '/rechner/kuehlzelle-groesse/']]) assert.ok(seite(artikel).includes(`class="toolband"`) && seite(artikel).includes(`href="${ziel}"`), `${artikel} verweist auf ${ziel}`);
+});
+
+test('Korrekturrunde 5: U-Wert als sichtbare Annahme (Mittelwert der Spanne), Ergebnis als Schätzbereich, eigener Wert rechnet exakt', () => {
+  assert.deepEqual({ ...U_MITTE }, { 80: 0.25, 100: 0.2, 120: 0.175 });
+  for (const mm of [80, 100, 120]) assert.ok(Math.abs(U_MITTE[mm] - (U_WERTE[mm][0] + U_WERTE[mm][1]) / 2) < 1e-9, 'Mittelwert, keine neue Zahl');
+  const basis = { L: '3', B: '2,5', H: '2,2', paneel: '100', boden: 'ja', soll: '4', umgebung: '25' };
+  const ohne = huelle(basis), std = huelle({ ...basis, uwert: '0,20' }), eigen = huelle({ ...basis, uwert: '0,3' });
+  // Standardwert oder leer: Schätzbereich über die ganze Spanne, identisch zur bisherigen Rechnung (148 bis 181 W)
+  assert.deepEqual(ohne.watt, [148, 181]); assert.deepEqual(std.watt, ohne.watt); assert.equal(std.uEigen, false); assert.equal(std.uAnnahme, 0.2); assert.equal(std.wattAnnahme, Math.round(0.2 * ohne.A * 21));
+  // eigener Wert: genau damit gerechnet, Richtwert-Spanne nur zum Vergleich
+  assert.equal(eigen.uEigen, true); assert.deepEqual(eigen.watt, [Math.round(0.3 * ohne.A * 21), Math.round(0.3 * ohne.A * 21)]); assert.deepEqual(eigen.wattRichtwert, [148, 181]);
+  assert.deepEqual(huelle({ ...basis, uwert: '5' }).fehler, ['uwert']); assert.deepEqual(huelle({ ...basis, uwert: 'abc' }).fehler, ['uwert']);
+  const a = ergebnisHuelle(std), b = ergebnisHuelle(eigen);
+  assert.match(a, /Schätzbereich, nur die Hülle/); assert.match(a, /0,20 W\/\(m²·K\) \(Annahme, änderbar\)/); assert.match(a, /kein Herstellerwert/); assert.match(a, /Datenblatt des gelieferten Paneels/);
+  assert.match(b, /Schätzwert mit Ihrem U-Wert/); assert.match(b, /0,30 W\/\(m²·K\) \(Ihre Eingabe\)/);
+  assert.match(ergebnisPaneel(paneel({ soll: '4', umgebung: '25' })), /kein Herstellerwert/);
+  const gf = ergebnisGroesse(groesse({ modus: 'regal', regalMeter: '6', regalTiefe: '0,5', gang: '0,9', anordnung: 'beidseitig', paneel: '100' }));
+  assert.match(gf, /Nur Platzgeometrie\.<\/b> Verdampfer, Stützen, Türschwenkbereich, Fluchtwege und Lasten nicht berücksichtigt\. Vor Bestellung Aufmaß und Transportweg prüfen\./);
+  assert.ok(gf.indexOf('data-geometrie-knopf') > gf.indexOf('data-tool-link'), 'Hinweis direkt am Übergabe-Button');
 });

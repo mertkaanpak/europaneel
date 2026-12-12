@@ -1,4 +1,4 @@
-import { icon, pageHero, secHead, mapBlock, faq, pic, WA, WA_HREF, waText } from '../lib.mjs';
+import { icon, pageHero, secHead, mapBlock, faq, WA, WA_HREF, waText } from '../lib.mjs';
 import { SITE } from '../site.config.mjs';
 
 const field = (id, label, input, o = {}) => `<div class="field${o.full ? ' full' : ''}"><label for="${id}">${label}${o.req ? ' <span class="req" aria-hidden="true">*</span>' : ''}</label>${input}${o.hint ? `<span class="hint" id="${id}-h">${o.hint}</span>` : ''}${o.req ? `<span class="err" id="${id}-e">${o.err || 'Bitte ausfüllen.'}</span>` : ''}</div>`;
@@ -9,8 +9,9 @@ export default {
   path: '/kontakt.html',
   title: 'Kontakt & Projektanfrage | Europaneel Bottrop',
   description: `Europaneel GmbH in Bottrop: Projekt anfragen, Telefon +49 2041 / 777 9191, E-Mail${waText(', WhatsApp')} und Anfahrt. Sie erhalten ein schriftliches Angebot${waText('', ' für Ihr Projekt')}.`,
-  updated: '2026-11-17',
+  updated: '2026-12-12',
   pageType: 'ContactPage',
+  bodyClass: 'page-kontakt',
   crumbs: [['Kontakt', '/kontakt.html']],
   render() {
     return `${pageHero({
@@ -18,6 +19,7 @@ export default {
       title: 'Projekt anfragen',
       lead: 'Beschreiben Sie Ihr Vorhaben. Je mehr wir wissen, desto genauer wird unser Angebot. Lieber direkt sprechen? Wir sind Montag bis Freitag von 9 bis 17 Uhr erreichbar.',
       ctas: false,
+      photo: 'europaneel-standort-bottrop', cap: 'Firmengelände der Europaneel GmbH am Rhein-Herne-Kanal in Bottrop',
       after: `<p class="mt-m"><a class="tel-line" href="${SITE.phone.href}" data-track-pos="kontakt-hero">${icon('phone')}${SITE.phone.display}</a></p>`,
     })}
 

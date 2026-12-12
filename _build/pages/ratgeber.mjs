@@ -7,7 +7,8 @@ import { WERKZEUGE } from './rechner.mjs';
 import { icon, pageHero, serviceHero, articleBody, readingTime, cmp, checks, note, faq, related, ctaBand, konfigBand, secHead, mediaCard, imgAlt } from '../lib.mjs';
 
 const PUB = '2026-10-05';   // Erstveröffentlichung der vier ersten Artikel
-const UPD = '2026-12-11';   // Überarbeitung und neue Artikel
+const UPD = '2026-12-12';   // letzte Überarbeitung (Korrekturrunde 5)
+const NEU = '2026-12-11';   // Erstveröffentlichung der neuen Artikel
 const meta = (html) => `<p class="meta-line"><span>${icon('clock')}${readingTime(html)} Min. Lesezeit</span><span>${icon('calendar-check')}Stand: Dezember 2026</span><span>${icon('building-2')}Europaneel GmbH</span></p>`;
 
 // Verweis auf eine Planungshilfe (/rechner/) im Fließtext
@@ -120,7 +121,7 @@ ${cmp(['Temperaturbereich (Raum)', 'Übliche Paneelstärken', 'Hinweis'], [
   ['Pluskühlung, ca. 0 bis +8 °C', '60–100 mm', 'je nach Umgebung und Nutzung'],
   ['Tiefkühlung, ca. −18 bis −25 °C', '100–150 mm', 'je nach Paneelsystem und Herstellerfreigabe'],
   ['Tiefere Temperaturen, unter −25 °C', 'nach Herstellerfreigabe', 'technische Prüfung im Einzelfall'],
-], { label: 'Paneelstärke nach Temperaturbereich', note: 'Orientierungswerte aus technischen Datenblättern mehrerer Paneelhersteller, keine Auslegung. Welche Stärke für welche Temperatur zugelassen ist, legt der jeweilige Hersteller fest.' })}
+], { label: 'Paneelstärke nach Temperaturbereich', note: 'Übliche Orientierungswerte für PUR/PIR-Sandwichpaneele, kein Herstellerwert und keine Auslegung. Maßgeblich ist das Datenblatt des gelieferten Paneels. Welche Stärke für welche Temperatur zugelassen ist, legt der jeweilige Hersteller fest.' })}
 ${werkzeug('Paneelstärken-Berater', 'Solltemperatur und Umgebung eingeben und 80, 100 und 120 mm mit dem Wärmestrom je Quadratmeter vergleichen.', '/rechner/paneelstaerke/', 'Berater öffnen')}
 <h2 id="europaneel">Welche Stärken Europaneel anbietet</h2>
 <p>Für <a href="/kuehlzellen/">Kühlzellen</a> und <a href="/tiefkuehlzellen/">Tiefkühlzellen</a> stehen bei uns 80, 100 und 120 mm zur Wahl. Im Konfigurator können Sie die Stärke auswählen oder offen lassen. Der Richtpreis bezieht sich auf 100 mm. Für 80 mm bzw. 120 mm kann sich der Preis ändern, das Angebot erstellen wir nach Prüfung. Für den Tiefkühlbereich sind in der Regel dickere Paneele als 80 mm nötig, das prüfen wir im Angebot.</p>
@@ -250,14 +251,14 @@ ${konfig('Was eine Kühlzelle in Ihren Maßen als Richtpreis kostet, sehen Sie s
 
 /* ------------------------------------------------------------------ 5 Monoblock oder Split */
 const aggregat = article({
-  path: '/ratgeber/monoblock-oder-split/', short: 'Monoblock oder Split?', topic: 'Kältetechnik', photo: 'kuehlanlage-aggregat-schiebetueren', published: UPD,
+  path: '/ratgeber/monoblock-oder-split/', short: 'Monoblock oder Split?', topic: 'Kältetechnik', photo: 'kuehlanlage-aggregat-schiebetueren', published: NEU,
   teaser: 'Wo die Technik sitzt, wohin die Abwärme geht und wie aufwendig die Installation ist: die drei Bauformen im Vergleich.',
-  title: 'Monoblock oder Split? Aggregat für die Kühlzelle | Europaneel',
+  title: 'Monoblock oder Split? Aggregat für Kühlzellen | Europaneel',
   description: 'Monoblock, Huckepack oder Split: Wo die Kältetechnik sitzt, wohin die Abwärme geht, wie aufwendig die Installation ist und wann welche Bauform passt.',
   h1: 'Monoblock, Huckepack oder Split? Welches Kälteaggregat zur Kühlzelle passt',
-  lead: 'Alle drei Bauformen kühlen zuverlässig. Sie unterscheiden sich darin, wo die Technik sitzt, wohin die Abwärme geht und wie aufwendig die Installation ist. Dieser Artikel ordnet die Unterschiede ein. Die Auslegung selbst gehört in die Fachplanung.',
+  lead: 'Alle drei Bauformen kühlen zuverlässig. Der Unterschied liegt im Aufstellort der Technik, im Weg der Abwärme und im Aufwand für die Installation. Dieser Artikel ordnet die Unterschiede ein. Die Auslegung selbst gehört in die Fachplanung.',
   body: () => `
-${note('Kurz gesagt', '<p>Für kleinere und mittlere Zellen sind steckerfertige Huckepack- oder Monoblock-Geräte meist die einfachste Lösung. Bei großem Kältebedarf, warmen Aufstellräumen oder wenn die Abwärme nach draußen soll, ist eine Split-Lösung sinnvoll.</p>', 'red', 'info')}
+${note('Kurz gesagt', '<p>Kleinere und mittlere Zellen kommen meist mit einem steckerfertigen Huckepack- oder Monoblock-Gerät aus, das ist der einfachste Weg. Eine Split-Lösung lohnt sich, wenn der Kältebedarf groß ist, der Aufstellraum warm ist oder die Abwärme ins Freie soll.</p>', 'red', 'info')}
 <h2 id="bauformen">Die drei Bauformen</h2>
 <h3 id="huckepack">Huckepack</h3>
 <p>Ein steckerfertiges Gerät, das in die Zellenwand eingehängt wird. Vor Ort werden keine Kältemittelleitungen verlegt. Die Abwärme geht in den Raum, in dem die Zelle steht.</p>
@@ -269,19 +270,19 @@ ${note('Kurz gesagt', '<p>Für kleinere und mittlere Zellen sind steckerfertige 
 ${cmp(['', 'Huckepack', 'Monoblock', 'Split'], [
   ['Aufbau', 'steckerfertig, in die Zellenwand eingehängt', 'kompakt, geschlossener Kältekreis ab Werk', 'Verflüssigungssatz außen, Verdampfer in der Zelle'],
   ['Abwärme', 'in den Aufstellraum', 'in den Aufstellraum', 'am Standort des Verflüssigungssatzes'],
-  ['Installation', 'gering, keine Kältemittelleitungen vor Ort', 'gering, keine Kältemittelleitungen vor Ort', 'höher, Leitungen durch zertifiziertes Fachpersonal'],
-  ['Typisch für', 'kleinere und mittlere Zellen', 'kleinere und mittlere Zellen', 'großen Kältebedarf, warme Aufstellräume, Kühlhäuser'],
+  ['Installation', 'gering, keine Kältemittelleitungen vor Ort', 'gering, keine Kältemittelleitungen vor Ort', 'höher, Kältemittelleitungen verlegt zertifiziertes Fachpersonal'],
+  ['Typisch für', 'kleinere und mittlere Zellen', 'kleinere und mittlere Zellen', 'hoher Kältebedarf, warmer Aufstellraum, Kühlhaus'],
 ], { label: 'Vergleich der Aggregat-Bauformen' })}
 ${werkzeug('Kältetechnik-Berater', 'Vier Fragen zu Aufstellort, Abwärme, Geräusch und Kältebedarf zeigen, welche Bauform zu Ihren Angaben passt.', '/rechner/kaeltetechnik/', 'Berater öffnen')}
 <h2 id="auswahl">Woran sich die Wahl entscheidet</h2>
 <h3 id="kaeltebedarf">Kältebedarf</h3>
 <p>Volumen, Solltemperatur, Häufigkeit der Türöffnungen und die Menge täglich eingelagerter Ware bestimmen, wie viel Kälteleistung nötig ist. Das Volumen allein reicht für die Auswahl nicht aus. Deshalb nennt der Konfigurator kein Aggregatmodell, sondern nimmt Ihren Wunsch und die Randbedingungen für das Angebot auf.</p>
 <h3 id="aufstellort">Aufstellort und Abwärme</h3>
-<p>Steckerfertige Geräte geben ihre Wärme an den Raum ab, in dem die Zelle steht. Der Raum muss gut belüftet sein, sonst heizt er sich auf und das Aggregat arbeitet ineffizient. Wo es leise sein muss oder kein Platz für die Abwärme ist, kann ein außen aufgestellter Verflüssigungssatz die bessere Lösung sein.</p>
+<p>Ein steckerfertiges Gerät gibt seine Wärme in den Aufstellraum der Zelle ab. Ohne ausreichende Belüftung wird dieser Raum wärmer, und das Aggregat arbeitet weniger wirtschaftlich. Soll es am Aufstellort leise bleiben oder fehlt der Platz für die Abwärme, kommt ein außen aufgestellter Verflüssigungssatz infrage.</p>
 <h3 id="tiefkuehlung">Tiefkühlung</h3>
-<p>Tiefkühlaggregate müssen den Verdampfer regelmäßig abtauen. Das gehört zur Auslegung genauso wie die Wahl des Kältemittels. Mehr zum Minusbereich unter <a href="/tiefkuehlzellen/">Tiefkühlzellen</a>.</p>
+<p>Im Tiefkühlbereich vereist der Verdampfer und wird deshalb regelmäßig abgetaut. Abtauung und Kältemittel werden bei der Auslegung mit festgelegt. Mehr zum Minusbereich unter <a href="/tiefkuehlzellen/">Tiefkühlzellen</a>.</p>
 <h2 id="fgase">Kältemittel und F-Gase-Verordnung</h2>
-<p>Die EU-Verordnung über fluorierte Treibhausgase (EU) 2024/573 begrenzt den Einsatz klimaschädlicher Kältemittel schrittweise. Neue in sich geschlossene Kälteanlagen mit fluorierten Gasen mit einem Treibhauspotenzial (GWP) von 150 oder mehr dürfen seit dem 1. Januar 2025 nicht mehr in Verkehr gebracht werden. Für weitere Anlagen wie Split-Systeme gelten entsprechende Verbote erst ab 2030. Bestehende Anlagen dürfen weiter betrieben werden. In steckerfertigen Geräten kommen deshalb zunehmend natürliche Kältemittel wie Propan (R290) zum Einsatz. Diese Übersicht ersetzt keine Rechtsberatung.</p>
+<p>Welche Kältemittel in neuen Geräten zulässig sind, regelt die F-Gase-Verordnung (EU) 2024/573. Sie schränkt klimaschädliche Kältemittel schrittweise ein, weshalb steckerfertige Geräte heute häufig mit natürlichen Kältemitteln wie Propan (R290) arbeiten. Bestehende Anlagen dürfen weiter betrieben werden. Die Fristen im Einzelnen stehen auf der Seite <a href="/kaelteaggregate/">Kälteaggregate</a>. Diese Übersicht ersetzt keine Rechtsberatung.</p>
 <h2 id="angaben">Welche Angaben wir für das Angebot brauchen</h2>
 ${checks([
   'Maße der Zelle und gewünschte Solltemperatur',
@@ -294,9 +295,9 @@ ${checks([
 <p>Im Konfigurator geben Sie Bauform, Aufstellort, Stromanschluss und Türöffnungen als Wunsch an oder wählen „Beratung gewünscht“. Das passende Aggregat nennen wir im schriftlichen Angebot, zusammen mit Zelle, Tür, Lieferung und Montage. Die Bauformen und unser Angebot finden Sie unter <a href="/kaelteaggregate/">Kälteaggregate</a>.</p>
 ${konfig('Zelle konfigurieren und die gewünschte Kältetechnik gleich mit angeben. Die Kältetechnik ist im Richtpreis nicht enthalten.')}`,
   faq: [
-    { q: 'Ist das Aggregat im Richtpreis des Konfigurators enthalten?', a: 'Nein. Der Konfigurator zeigt einen Richtpreis für Paneele und Tür. Das passende Aggregat bieten wir separat an.' },
-    { q: 'Wohin geht die Abwärme?', a: 'Bei Huckepack- und Monoblock-Geräten in den Raum, in dem die Zelle steht. Er muss daher gut belüftet sein. Bei Split-Anlagen dorthin, wo der Verflüssigungssatz aufgestellt wird, zum Beispiel im Freien.' },
-    { q: 'Kann ein vorhandenes Aggregat weiter genutzt werden?', a: 'Das hängt von Zustand, Leistung und Kältemittel ab. Bestehende Anlagen dürfen grundsätzlich weiter betrieben werden. Ob das Gerät zur neuen oder erweiterten Zelle passt, prüfen wir im Einzelfall.' },
+    { q: 'Zeigt der Konfigurator einen Preis für die Kältetechnik?', a: 'Nein. Der Richtpreis umfasst Paneele und Tür. Die Kältetechnik nehmen wir dort als Wunsch auf und bieten sie nach Prüfung Ihrer Angaben schriftlich an.' },
+    { q: 'Wohin geht die Abwärme?', a: 'Huckepack- und Monoblock-Geräte erwärmen den Aufstellraum der Zelle, der deshalb gut belüftet sein muss. Bei einer Split-Anlage fällt die Wärme am Verflüssigungssatz an, der zum Beispiel im Freien steht.' },
+    { q: 'Lässt sich ein vorhandenes Aggregat an einer neuen Zelle weiterverwenden?', a: 'Das entscheiden Zustand, Leistung und Kältemittel des Geräts. Bestehende Anlagen dürfen grundsätzlich weiter betrieben werden. Ob das Gerät zur neuen oder erweiterten Zelle passt, prüfen wir im Einzelfall.' },
   ],
   related: [
     { href: '/kaelteaggregate/', tag: 'Kältetechnik', title: 'Kälteaggregate', text: 'Huckepack, Monoblock und Split bei Europaneel.' },
@@ -307,7 +308,7 @@ ${konfig('Zelle konfigurieren und die gewünschte Kältetechnik gleich mit angeb
 
 /* ------------------------------------------------------------------ 6 Tür planen */
 const tuer = article({
-  path: '/ratgeber/kuehlraumtuer-planen/', short: 'Kühlraumtür planen', topic: 'Türen', photo: 'kuehlzelle-anthrazit-schiebetuer', published: UPD,
+  path: '/ratgeber/kuehlraumtuer-planen/', short: 'Kühlraumtür planen', topic: 'Türen', photo: 'kuehlzelle-anthrazit-schiebetuer', published: NEU,
   teaser: 'Drehtür oder Schiebetür, Durchgangsbreite nach Transportmittel, Anschlag, Schwelle und die Tür für den Tiefkühlbereich.',
   title: 'Kühlraumtür planen: Drehtür oder Schiebetür? | Europaneel',
   description: 'Kühlraumtür planen: Drehtür oder Schiebetür, Durchgangsbreite nach Transportmittel, Anschlag links oder rechts, Schwelle und Tür für den Tiefkühlbereich.',
@@ -319,31 +320,31 @@ const tuer = article({
 ${cmp(['', 'Drehtür', 'Schiebetür'], [
   ['Öffnung', 'schwenkt nach außen', 'gleitet seitlich an der Wand entlang'],
   ['Platzbedarf', 'Schwenkbereich vor der Tür', 'freie Wandfläche neben der Öffnung'],
-  ['Breiten ab Lager', '75 bis 120 cm', '150 bis 250 cm'],
+  ['Übliche Breiten', '75 bis 120 cm', '150 bis 250 cm, auf Anfrage'],
   ['Verkehr', 'Personen, Rollwagen', 'Rollwagen, Hubwagen, Stapler'],
   ['Typischer Einsatz', 'kleinere und mittlere Zellen', 'Kühllager, Kühlhäuser, mehrzellige Anlagen'],
 ], { label: 'Vergleich Drehtür und Schiebetür' })}
 <h2 id="breite">2. Durchgangsbreite nach Transportmittel</h2>
 <p>Überlegen Sie, was regelmäßig durch die Tür muss. Für Personen mit Kisten und für Rollwagen genügt in der Regel eine Drehtür. Wo Hubwagen oder Stapler fahren, sind die breiten Öffnungen einer Schiebetür die bessere Wahl. Messen Sie das breiteste Transportmittel samt Ladung und planen Sie Bewegungsraum ein. Eine zu schmale Tür bremst jeden Arbeitstag.</p>
-<p>Ab Lager führen wir neun Drehtürformate von 75 × 175 bis 120 × 220 cm und vierzehn Schiebetürformate von 150 × 200 bis 250 × 250 cm (Breite × Höhe). Die vollständige Liste steht unter <a href="/kuehlhaustueren/">Kühlhaustüren</a>. Sondermaße sind auf Anfrage möglich. Achten Sie darauf, dass die Türhöhe zur Wandhöhe der Zelle passt.</p>
+<p>Drehtüren wählen Sie im Konfigurator in neun Formaten von 75 × 175 bis 120 × 220 cm (Breite × Höhe). Schiebetüren bieten wir auf Anfrage an, Format und Verfügbarkeit nennen wir im Angebot. Die Formatübersicht steht unter <a href="/kuehlhaustueren/">Kühlhaustüren</a>. Sondermaße sind auf Anfrage möglich. Achten Sie darauf, dass die Türhöhe zur Wandhöhe der Zelle passt.</p>
 <h2 id="anschlag">3. Anschlag links oder rechts</h2>
-<p>Der Anschlag bezeichnet die Seite, an der die Türbänder sitzen. Am eindeutigsten ist die Angabe von außen gesehen: Sitzen die Bänder links, ist die Tür links angeschlagen. Wählen Sie die Seite so, dass die geöffnete Tür den Laufweg nicht versperrt. Wir liefern beide Varianten.</p>
+<p>Mit Anschlag ist die Seite gemeint, auf der die Bänder der Tür montiert sind. Geben Sie ihn mit Blick von außen auf die Tür an: Bänder links bedeutet Anschlag links. Wählen Sie die Seite so, dass die geöffnete Tür den Laufweg nicht versperrt. Wir liefern beide Varianten.</p>
 <h2 id="schwelle">4. Mit oder ohne Schwelle</h2>
-<p>Eine Schwelle verbessert den unteren Abschluss. Wo Rollwagen und Hubwagen durchfahren, ist eine schwellenlose Ausführung oft praktischer. Hat die Zelle ein Bodenelement, liegt der Zellenboden höher als der Hallenboden, der Zugang erfolgt dann über eine Schwelle. Ohne Bodenelement ist der Zugang ebenerdig.</p>
+<p>Eine Schwelle verbessert den unteren Abschluss. Fahren Rollwagen oder Hubwagen durch die Tür, ist die Ausführung ohne Schwelle häufig die praktischere. Hat die Zelle ein Bodenelement, liegt der Zellenboden höher als der Hallenboden, der Zugang erfolgt dann über eine Schwelle. Ohne Bodenelement ist der Zugang ebenerdig.</p>
 <h2 id="tiefkuehl">5. Türen für den Tiefkühlbereich</h2>
-<p>Alle Türen, die wir anbieten, sind auch für den Tiefkühlbereich lieferbar. Für den Minusbereich werden Türen üblicherweise mit Rahmenheizung ausgeführt, damit die Dichtungen nicht anfrieren. Dazu gehört ein Druckausgleichsventil in der Zelle: Nach dem Schließen kühlt die eingeströmte Luft ab und zieht sich zusammen, das Ventil gleicht den Unterdruck aus, damit sich die Tür leicht öffnen lässt. Die Tiefkühl-Ausstattung nennen wir im Angebot. Mehr unter <a href="/tiefkuehlzellen/">Tiefkühlzellen</a>.</p>
+<p>Jede Tür aus unserem Programm gibt es auch in der Ausführung für den Tiefkühlbereich. Für den Minusbereich werden Türen üblicherweise mit Rahmenheizung ausgeführt, damit die Dichtungen nicht anfrieren. Dazu gehört ein Druckausgleichsventil in der Zelle: Nach dem Schließen kühlt die eingeströmte Luft ab und zieht sich zusammen, das Ventil gleicht den Unterdruck aus, damit sich die Tür leicht öffnen lässt. Die Tiefkühl-Ausstattung nennen wir im Angebot. Mehr unter <a href="/tiefkuehlzellen/">Tiefkühlzellen</a>.</p>
 <h2 id="sicherheit">Sicherheit und Kälteverlust</h2>
-<p>Nach DIN 8986 müssen sich Kühlraumtüren jederzeit von innen öffnen lassen, auch wenn sie von außen verschlossen sind. Türen und Fugen gehören außerdem zu den größten Wärmeeinträgen einer Kühlzelle. Intakte Dichtungen und kurze Öffnungszeiten halten die Verluste klein. Bei häufigem Öffnen hilft ein Streifenvorhang hinter der Tür, den Sie im Konfigurator als Zubehör vormerken können (Preis auf Anfrage).</p>
+<p>Eine Kühlraumtür muss sich jederzeit von innen öffnen lassen, auch wenn sie von außen verschlossen ist. Welche Sicherheitseinrichtungen darüber hinaus nötig sind, ist je nach Anlage, Aufstellung und Hersteller zu prüfen; wir klären das im Angebot. Jede Türöffnung lässt außerdem warme Luft in die Zelle. Dichtungen in gutem Zustand und kurze Öffnungszeiten begrenzen diesen Verlust. Bei häufigem Öffnen hilft ein Streifenvorhang hinter der Tür, den Sie im Konfigurator als Zubehör vormerken können (Preis auf Anfrage).</p>
 <h2 id="konfigurator">Tür im Konfigurator platzieren</h2>
 <p>Im Konfigurator wählen Sie Bauart und Format, legen die Wand, die Position und den Anschlag fest und sehen die Tür in der 3D-Ansicht und im Grundriss. Drehtüren sind mit ihrem Aufpreis im Richtpreis enthalten, Schiebetüren und weitere Türen bieten wir auf Anfrage an.</p>
 ${konfig('Tür auswählen, auf der Wand verschieben und den Richtpreis sofort sehen.')}`,
   faq: [
-    { q: 'Kann ich eine Kühlhaustür einzeln kaufen?', a: 'Ja. Sie können Türen aus unserer Lagerliste auch ohne Zelle anfragen, zur Lieferung oder zur Abholung in Bottrop.' },
-    { q: 'Brauche ich für eine Tiefkühlzelle eine besondere Tür?', a: 'Die Tür wird für den Minusbereich ausgeführt, üblicherweise mit Rahmenheizung, damit Dichtungen nicht anfrieren. Alle Türen aus unserem Programm sind auch für den Tiefkühlbereich lieferbar.' },
+    { q: 'Kann ich eine Kühlhaustür einzeln kaufen?', a: 'Ja, Türen bieten wir auch ohne Zelle an. Format und Verfügbarkeit nennen wir auf Anfrage, die Tür wird geliefert oder in Bottrop abgeholt.' },
+    { q: 'Welche Tür gehört an eine Tiefkühlzelle?', a: 'Die Tür wird für den Minusbereich ausgeführt, üblicherweise mit Rahmenheizung, damit Dichtungen nicht anfrieren. Alle Türen aus unserem Programm sind auch für den Tiefkühlbereich lieferbar.' },
     { q: 'Sind Türen im Richtpreis des Konfigurators enthalten?', a: 'Drehtüren können Sie im Konfigurator direkt auswählen, ihr Aufpreis ist im Richtpreis enthalten. Schiebetüren bieten wir auf Anfrage an.' },
   ],
   related: [
-    { href: '/kuehlhaustueren/', tag: 'Komponenten', title: 'Kühlhaustüren ab Lager', text: '9 Drehtür- und 14 Schiebetürformate.' },
+    { href: '/kuehlhaustueren/', tag: 'Komponenten', title: 'Kühlhaustüren', text: 'Formate, Ausführungen und Anfrage.' },
     { href: '/ratgeber/kuehlzelle-planen/', tag: 'Ratgeber', title: 'Kühlzelle planen', text: 'Checkliste vor dem Aufmaß.' },
     { href: '/kuehlzellen/', tag: 'Lösungen', title: 'Kühlzellen nach Maß', text: 'Zelle und Tür als Einheit planen.' },
   ],
@@ -351,9 +352,9 @@ ${konfig('Tür auswählen, auf der Wand verschieben und den Richtpreis sofort se
 
 /* ------------------------------------------------------------------ 7 Stromverbrauch */
 const strom = article({
-  path: '/ratgeber/kuehlzelle-stromverbrauch/', short: 'Stromverbrauch', topic: 'Energie', photo: 'kuehlanlage-gruen-praxis', published: UPD,
+  path: '/ratgeber/kuehlzelle-stromverbrauch/', short: 'Stromverbrauch', topic: 'Energie', photo: 'kuehlanlage-gruen-praxis', published: NEU,
   teaser: 'Dämmung, Temperaturdifferenz, Türöffnungen, Ware und Aufstellort: die Einflussgrößen, ohne Fantasiezahlen.',
-  title: 'Stromverbrauch einer Kühlzelle: wovon er abhängt | Europaneel',
+  title: 'Stromverbrauch Kühlzelle: wovon er abhängt | Europaneel',
   description: 'Wie viel Strom braucht eine Kühlzelle? Die Einflussgrößen im Überblick: Dämmung, Temperaturdifferenz, Türöffnungen, eingelagerte Ware und Aufstellort.',
   h1: 'Wie viel Strom braucht eine Kühlzelle?',
   lead: 'Eine ehrliche Antwort kommt ohne Pauschalzahl aus. Der Stromverbrauch einer Kühlzelle ergibt sich aus der Wärme, die in die Zelle gelangt, und aus der Kältetechnik, die sie wieder abführt. Dieser Artikel erklärt die Einflussgrößen und woran Sie selbst drehen können.',
@@ -400,7 +401,7 @@ ${konfig('Zelle konfigurieren und Angaben zu Temperatur, Türöffnungen und Aufs
 
 /* ------------------------------------------------------------------ 8 Häufige Fehler */
 const fehler = article({
-  path: '/ratgeber/kuehlzelle-fehler-vermeiden/', short: 'Häufige Fehler', topic: 'Planung', photo: 'kuehlzelle-tuerreihe-praxis', pos: 'center 40%', published: UPD,
+  path: '/ratgeber/kuehlzelle-fehler-vermeiden/', short: 'Häufige Fehler', topic: 'Planung', photo: 'kuehlzelle-tuerreihe-praxis', pos: 'center 40%', published: NEU,
   teaser: 'Acht typische Stolperfallen von der Paneelstärke bis zum Einbringweg, und wie Sie sie vor der Bestellung ausräumen.',
   title: 'Kühlzelle kaufen: 8 häufige Fehler vermeiden | Europaneel',
   description: 'Acht häufige Fehler bei Planung und Kauf einer Kühlzelle: zu dünne Paneele, fehlender Boden, Abwärme, zu schmale Tür, Einbringweg. So vermeiden Sie sie.',
@@ -420,9 +421,9 @@ const fehler = article({
 <h2 id="einbringung">6. Einbringweg nicht bedacht</h2>
 <p>Die Paneele werden einzeln angeliefert und vor Ort montiert. Passen sie nicht durch Zufahrt, Türen, Treppenhaus oder Aufzug, steht die Montage. Prüfen Sie den Weg vom Lieferfahrzeug bis zum Aufstellort und halten Sie eine Fläche zum Ablegen frei.</p>
 <h2 id="abstand">7. Kein Abstand zu Wand und Decke</h2>
-<p>Zu Gebäudewänden und zur Decke sehen Hersteller einen Abstand vor, zum Beispiel mindestens 50 mm bei Plus- und 100 mm bei Minustemperaturen, damit Luft zirkulieren kann. Wer das Außenmaß der Zelle exakt auf die Raummaße legt, hat diesen Abstand nicht. Rechnen Sie ihn bei Länge, Breite und Höhe ein.</p>
+<p>Zu Gebäudewänden und zur Decke braucht die Zelle Abstand, damit Luft zirkulieren kann. Wie viel, ist je nach Anlage, Aufstellung und Hersteller zu prüfen; wir klären das im Angebot. Wer das Außenmaß der Zelle exakt auf die Raummaße legt, hat diesen Abstand nicht. Rechnen Sie ihn bei Länge, Breite und Höhe ein.</p>
 <h2 id="anschluesse">8. Strom, Kondenswasser und Sicherheit zu spät geklärt</h2>
-<p>Das Aggregat braucht einen passenden Stromanschluss, den eine Elektrofachkraft herstellt. Der Verdampfer erzeugt Kondenswasser, das abgeleitet werden muss. Und die Tür muss sich nach DIN 8986 jederzeit von innen öffnen lassen. Je nach Größe und Temperatur kommen Sicherheitseinrichtungen hinzu, die im Angebot geprüft werden. Die Temperaturüberwachung und ihre Dokumentation liegen beim Betreiber.</p>
+<p>Das Aggregat braucht einen passenden Stromanschluss, den eine Elektrofachkraft herstellt. Der Verdampfer erzeugt Kondenswasser, das abgeleitet werden muss. Und die Tür muss sich jederzeit von innen öffnen lassen. Je nach Größe und Temperatur kommen Sicherheitseinrichtungen hinzu, die im Angebot geprüft werden. Die Temperaturüberwachung und ihre Dokumentation liegen beim Betreiber.</p>
 <h2 id="vorgehen">So gehen Sie sicher vor</h2>
 ${checks([
   'Ware, Solltemperatur und Öffnungsrhythmus notieren',

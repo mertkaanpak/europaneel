@@ -139,6 +139,8 @@ Allow: /
 Sitemap: ${SITE.url}/sitemap.xml
 `);
 // llms.txt: kurze, sachliche Übersicht für KI-Assistenten (nur Fakten aus der Konfiguration, keine Versprechen).
+// Abgestimmt mit robots.txt: Was dort für KI-Suche und KI-Assistenten gesperrt ist (Konfigurator), wird hier nicht als Seite gelistet.
+const KI_GESPERRT = ['/kalkulator.html', '/kalkulator', '/assets/js/'];
 write('llms.txt', `# ${SITE.legalName}
 
 > Kühlzellen, Tiefkühlzellen, Kühlhausbau, Sandwichpaneele, Kühlraumtüren und Kälteaggregate für Gewerbekunden. Firmensitz mit Lager in ${SITE.address.zip} ${SITE.address.city} (${SITE.address.street}), Lieferung und Montage bundesweit. Kühlraumbau ${SITE.facts.years.value}.
@@ -146,7 +148,7 @@ write('llms.txt', `# ${SITE.legalName}
 Hinweise: Preise nennt die Website nur als unverbindlichen Netto-Richtpreis im Kühlzellen-Konfigurator (Paneele und Tür, bezogen auf 100 mm Paneelstärke). Kältetechnik, Lieferung, Montage und Zubehör werden angeboten. Verbindlich ist nur das schriftliche Angebot. Kontakt: ${SITE.phone.display}, ${SITE.email}, ${SITE.hours.text}. Nutzungsvorbehalt nach § 44b UrhG: kein Text- und Data-Mining, kein KI-Training.
 
 ## Seiten
-${indexable.map((p) => `- [${p.title.replace(/ [|] Europaneel$/, '')}](${SITE.url}${p.path}): ${p.description}`).join('\n')}
+${indexable.filter((p) => !KI_GESPERRT.some((g) => p.path.startsWith(g))).map((p) => `- [${p.title.replace(/ [|] Europaneel$/, '')}](${SITE.url}${p.path}): ${p.description}`).join('\n')}
 `);
 // Maschinenlesbarer TDM-Vorbehalt (W3C TDMRep)
 write('.well-known/tdmrep.json', JSON.stringify([{ location: '/', 'tdm-reservation': 1 }], null, 2) + '\n');
